@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { ROOT } from "../tools/lib.mjs";
 import { readRegistry } from "../tools/build-data.mjs";
 import { score, rank, deleet, tokenHit, isUnder } from "../tools/lookalike.mjs";
-import { evaluate, hashName, queriesFor, loadSeen, markDelivered, rotate } from "../tools/ct-watch.mjs";
+import { evaluate, hashName, queriesFor, loadSeen, markDelivered, rotate, realBodies } from "../tools/ct-watch.mjs";
 
 const bodies = readRegistry();
 const scoreOf = (name) => score(name, bodies);
@@ -33,13 +33,13 @@ test("names that borrow a brand are caught, with the right body", () => {
   const cases = [
     ["moi-kw-fines.example", "moi"],
     ["moi.gov.kw.pay.example", "moi"],
-    ["secure-boubyan-login.top", "boubyan"],
-    ["nbkkuwait.example", "nbk"],
-    ["nbk0nline.example", "nbk"],
-    ["my-kfh-account.example", "kfh"],
-    ["gulfbank-verify.xyz", "gulf-bank"],
+    ["secure-demobankb-login.top", "demo-bank-b"],
+    ["demobankakuwait.example", "demo-bank-a"],
+    ["dba0nline.example", "demo-bank-a"],
+    ["my-dbb-account.example", "demo-bank-b"],
+    ["demobankb-verify.xyz", "demo-bank-b"],
     ["sahel-gov-kw.xyz", "paci"],
-    ["zain-recharge-kw.top", "zain"],
+    ["demotela-recharge-kw.top", "demo-telecom-a"],
     ["kuwaitpost-fees.example", "moc"]
   ];
   for (const [name, expected] of cases) {
@@ -52,10 +52,10 @@ test("names that borrow a brand are caught, with the right body", () => {
 
 test("innocent names that merely share letters are left alone", () => {
   const innocent = [
-    "thinkingcap.example",
-    "stickers.example",
-    "kibble.example",
-    "nbkwealth.ch",
+    "headband.example",
+    "goodtalk.example",
+    "oddball.example",
+    "dbawealth.ch",
     "compost-heap.example",
     "random-site.example",
     "mofongo-recipes.example"
@@ -73,18 +73,18 @@ test("the strongest signal is an official domain used as a label", () => {
 });
 
 test("swapped characters are read back to the brand", () => {
-  assert.equal(deleet("nbk0nline"), "nbkonline");
-  assert.equal(deleet("b0ubyan"), "boubyan");
+  assert.equal(deleet("dba0nline"), "dbaonline");
+  assert.equal(deleet("dem0banka"), "demobanka");
   assert.equal(deleet("rnoi"), "moi");
-  assert.equal(tokenHit("b0ubyan-kw.example", "boubyan").how, "character-swap");
+  assert.equal(tokenHit("dem0banka-kw.example", "demobanka").how, "character-swap");
 });
 
 test("scoring is pure and repeatable", () => {
-  const first = scoreOf("gulfbank-verify.xyz");
-  const second = scoreOf("gulfbank-verify.xyz");
+  const first = scoreOf("demobankb-verify.xyz");
+  const second = scoreOf("demobankb-verify.xyz");
   assert.deepEqual(first.reasons, second.reasons);
   assert.equal(first.score, second.score);
-  const ordered = rank([scoreOf("nbkkuwait.example"), scoreOf("moi.gov.kw.pay.example")]);
+  const ordered = rank([scoreOf("demobankakuwait.example"), scoreOf("moi.gov.kw.pay.example")]);
   assert.equal(ordered[0].name, "moi.gov.kw.pay.example");
 });
 
@@ -94,7 +94,7 @@ test("subdomains are matched against their parent domain", () => {
 });
 
 test("an innocent name is looked at once and never scored again", () => {
-  const found = [{ name: "kibble.example" }, { name: "random-site.example" }];
+  const found = [{ name: "headband.example" }, { name: "random-site.example" }];
   const first = evaluate(found, bodies, []);
   assert.equal(first.candidates.length, 0);
   assert.equal(first.seen.length, 2, "both names are recorded as seen");
@@ -103,7 +103,7 @@ test("an innocent name is looked at once and never scored again", () => {
 });
 
 test("a candidate is not lost when no review queue received it", () => {
-  const found = [{ name: "moi-kw-fines.example" }, { name: "gulfbank-verify.xyz" }];
+  const found = [{ name: "moi-kw-fines.example" }, { name: "demobankb-verify.xyz" }];
   const first = evaluate(found, bodies, []);
   assert.equal(first.candidates.length, 2);
   const again = evaluate(found, bodies, first.seen);
@@ -111,7 +111,7 @@ test("a candidate is not lost when no review queue received it", () => {
 });
 
 test("once a queue has a candidate, it is not raised twice", () => {
-  const found = [{ name: "moi-kw-fines.example" }, { name: "gulfbank-verify.xyz" }];
+  const found = [{ name: "moi-kw-fines.example" }, { name: "demobankb-verify.xyz" }];
   const first = evaluate(found, bodies, []);
   const afterDelivery = markDelivered(first.seen, first.candidates);
   const second = evaluate(found, bodies, afterDelivery);
@@ -119,13 +119,19 @@ test("once a queue has a candidate, it is not raised twice", () => {
 });
 
 test("the same name twice in one run is raised once", () => {
-  const found = [{ name: "nbkkuwait.example" }, { name: "nbkkuwait.example" }];
+  const found = [{ name: "demobankakuwait.example" }, { name: "demobankakuwait.example" }];
   assert.equal(evaluate(found, bodies, []).candidates.length, 1);
 });
 
-test("queries cover every brand in the registry", () => {
+test("queries cover every real brand in the registry and never a sample", () => {
   const queries = queriesFor(bodies);
-  for (const body of bodies) {
+  for (const body of bodies.filter((b) => b.sample)) {
+    for (const token of body.tokens) {
+      assert.ok(!queries.some((q) => q.includes(token)), `the fictional brand ${token} of ${body.id} must not be queried`);
+    }
+  }
+  assert.ok(!realBodies(bodies).some((b) => b.sample), "the watch only reads real bodies");
+  for (const body of realBodies(bodies)) {
     for (const token of body.tokens) {
       assert.ok(
         queries.some((q) => q.includes(token)),

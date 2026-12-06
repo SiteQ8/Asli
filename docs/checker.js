@@ -14,7 +14,7 @@
   var PHONE_RE = /(?:\+?965[\s-]?)?(?:\d[\s-]?){7,12}\d/g;
   var LATIN = /[a-z]/i;
 
-  /* Words a squatter glues onto a brand name. Used to catch nbkkuwait and moi-kw. */
+  /* Words a squatter glues onto a brand name. Used to catch demobankakuwait and moi-kw. */
   var GLUE = [
     "kuwait", "kw", "q8", "online", "secure", "security", "login", "signin", "verify",
     "verification", "update", "confirm", "account", "accounts", "bank", "banking", "pay",

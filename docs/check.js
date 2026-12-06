@@ -93,6 +93,10 @@
     fNoPolicy: { ar: "لا تخالف الرسالة أي سياسة منشورة في السجل.", en: "It breaks no published policy in the registry." },
     fPressure: { ar: "تستخدم الرسالة الضغط بمهلة أو تهديد أو أمر بالتصرف فورًا.", en: "It uses pressure: a deadline, a threat or an order to act now." },
     fNoPressure: { ar: "لا توجد أساليب ضغط واضحة.", en: "No clear pressure tactics." },
+    fSample: {
+      ar: "بيانات تجريبية: {name} جهة وهمية في السجل وُضعت لتوضيح طريقة عمل الأداة فقط، فنطاقها وأرقامها مختلقة.",
+      en: "Demo data: {name} is a fictional sample body in the registry, kept only to show how the tool works. Its domain and numbers are invented."
+    },
     dataTitle: { ar: "البيانات نفسها مفتوحة", en: "The data itself is open" },
     dataLead: {
       ar: "يستطيع أي بنك أو شركة اتصالات أو مطوّر أن يستهلك الملفات نفسها التي تعمل بها هذه الصفحة.",
@@ -194,7 +198,8 @@
       fetch("data/feed.json", { cache: "no-cache" }).then(function (r) { return r.json(); })
     ]).then(function (both) {
       state.data = { bodies: both[0].bodies || [], feed: both[1] };
-      state.meta = { bodies: (both[0].bodies || []).length, feed: both[1].count || 0 };
+      /* Sample bodies are fictional, so they are not counted as official bodies. */
+      state.meta = { bodies: (both[0].bodies || []).filter(function (b) { return !b.sample; }).length, feed: both[1].count || 0 };
       showDataState();
     }).catch(function () {
       state.data = { bodies: [], feed: { domains: [], numbers: [] } };
@@ -264,6 +269,14 @@
     findings.push(line("info", result.hosts.length ? t("fLinks", { list: result.hosts.join(listSep()) }) : t("fNoLinks")));
     if (result.phones.length) findings.push(line("info", t("fPhones", { list: result.phones.join(listSep()) })));
     findings.push(line("info", result.claimed ? t("fClaim", { name: P(result.claimed.name) }) : t("fNoClaim")));
+
+    /* Say so whenever a fictional sample body takes part in the result. */
+    var samples = [];
+    [result.claimed]
+      .concat(result.official.map(function (o) { return o.body; }))
+      .concat(result.lookalike.map(function (l) { return l.body; }))
+      .forEach(function (b) { if (b && b.sample && samples.indexOf(b) < 0) samples.push(b); });
+    samples.forEach(function (b) { findings.push(line("info", t("fSample", { name: P(b.name) }))); });
 
     if (result.listed.length) findings.push(line("flag", t("fListed", { list: result.listed.join(listSep()) })));
     result.lookalike.forEach(function (l) { findings.push(line("flag", t("fLookalike", { host: l.host, name: P(l.body.name) }))); });

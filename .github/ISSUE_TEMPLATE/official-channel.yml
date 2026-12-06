@@ -11,7 +11,7 @@ body:
     id: body
     attributes:
       label: Which body
-      placeholder: Ministry of Interior, Gulf Bank, Zain, and so on
+      placeholder: Ministry of Interior, Kuwait Post, General Administration of Customs, and so on
     validations:
       required: true
   - type: dropdown

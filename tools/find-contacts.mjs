@@ -4,7 +4,7 @@
 
     node tools/find-contacts.mjs                  print what it finds
     node tools/find-contacts.mjs --out props.json write a proposal file
-    node tools/find-contacts.mjs --id nbk         one body only
+    node tools/find-contacts.mjs --id moi         one body only
 
   It writes a proposal, never the registry. A number that reaches people in a
   scam emergency has to be right, so a human reads the page, decides what the
@@ -57,7 +57,8 @@ function arg(flag, fallback = null) {
 async function main() {
   const only = arg("--id");
   const out = arg("--out");
-  const bodies = readRegistry().filter((b) => !only || b.id === only);
+  /* Sample bodies are fictional, with nothing to fetch. */
+  const bodies = readRegistry().filter((b) => !b.sample && (!only || b.id === only));
   const proposals = [];
 
   for (const body of bodies) {

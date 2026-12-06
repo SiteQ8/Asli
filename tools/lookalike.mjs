@@ -131,7 +131,7 @@ export function score(name, bodies) {
       const at = ("." + host).indexOf("." + domain + ".");
       if (at < 0) continue;
       /*
-        What follows matters. A country variant such as burgan.com.tr is the
+        What follows matters. A country variant such as somebank.com.tr is the
         bank's own, while moi.gov.kw.pay.example puts the official name inside
         somebody else's domain, which is the trick worth catching.
       */

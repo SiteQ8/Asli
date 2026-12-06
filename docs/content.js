@@ -36,8 +36,8 @@
       "nav.index": { ar: "في هذه الصفحة", en: "On this page" },
 
       "hero.kicker": {
-        ar: "الإصدار ٠٫٤، سبتمبر ٢٠٢٦، السجل يضم ٣٦ جهة رسمية وصفحة الفحص تعمل دون اتصال، وتبقى تغذية الاحتيال فارغة حتى أول إدراج مُراجَع",
-        en: "Version 0.4, September 2026. The registry holds 36 official bodies, the check page works with no connection, and the scam feed stays empty until the first reviewed listing"
+        ar: "الإصدار ٠٫٤، سبتمبر ٢٠٢٦، السجل يضم ٢٣ جهة رسمية و٣ جهات تجريبية وهمية وصفحة الفحص تعمل دون اتصال، وتبقى تغذية الاحتيال فارغة حتى أول إدراج مُراجَع",
+        en: "Version 0.4, September 2026. The registry holds 23 official bodies and 3 fictional sample bodies, the check page works with no connection, and the scam feed stays empty until the first reviewed listing"
       },
       "hero.title": { ar: "هل هذه الرسالة أصلية؟", en: "Is this message genuine?" },
       "hero.lead": {
@@ -116,6 +116,10 @@
       "demo.note": {
         ar: "تأتي النماذج للتوضيح فقط، وتستخدم روابطها النطاق المحجوز example فلا تؤدي إلى أي مكان عدا النطاق الرسمي في نموذج سهل، ويعمل العرض بالمحرك نفسه والسجل نفسه اللذين تعمل بهما صفحة الفحص.",
         en: "The samples are illustrative. Their links use the reserved example domain and lead nowhere, apart from the official domain in the Sahel sample. The demo runs on the same checker and the same registry as the check page."
+      },
+      "demo.notice": {
+        ar: "بيانات تجريبية: الرسائل في هذا العرض عينات ثابتة مضمّنة في الشيفرة لتوضيح طريقة عمل الأداة فقط، أما الفحوص فتجري فعليًا بالمحرك الحقيقي والسجل الحقيقي، وتأتي البنوك وشركات الاتصالات في السجل جهات وهمية لذلك كل علاماتها ونطاقاتها وأرقامها مختلقة.",
+        en: "Demo data: the messages in this demo are hardcoded samples that only show how the tool works. The checks themselves run live on the real checker and registry. The banks and telcos in the registry are fictional sample bodies, so every brand, domain and number in them is invented."
       },
       "demo.samples": { ar: "النماذج", en: "Samples" },
       "demo.from": { ar: "المرسل", en: "From" },
@@ -337,18 +341,6 @@
           en: "CITRA alert, reported by ARY News, 18 August 2026"
         },
         url: "https://arynews.tv/kuwait-warns-iphone-users"
-      },
-      {
-        year: 2026,
-        fact: {
-          ar: "يشير بيت التمويل الكويتي إلى أن معظم المواقع المزيفة التي تقف وراء هذه الرسائل مستضافة خارج الكويت.",
-          en: "Kuwait Finance House notes that most of the fake sites behind these messages are hosted outside Kuwait."
-        },
-        source: {
-          ar: "تحذير بيت التمويل الكويتي من الاحتيال، ٢٠٢٦",
-          en: "Kuwait Finance House fraud warning, 2026"
-        },
-        url: "https://www.kfh.com/en/home/Personal/news/2026/fraudulent.html"
       },
       {
         year: 2026,

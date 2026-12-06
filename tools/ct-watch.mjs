@@ -55,9 +55,18 @@ export function loadSeen() {
   return JSON.parse(readFileSync(SEEN_FILE, "utf8"));
 }
 
+/*
+  Sample bodies are fictional, so they are never queried and never scored here.
+  The watch only ever reads brands of the real bodies in the registry, and the
+  registry build refuses real company brands, so the watch cannot bring one back.
+*/
+export function realBodies(bodies) {
+  return bodies.filter((b) => !b.sample);
+}
+
 export function queriesFor(bodies) {
   const out = new Set();
-  for (const body of bodies) {
+  for (const body of realBodies(bodies)) {
     for (const token of body.tokens) {
       if (token.length >= SHORT) out.add("%" + token + "%");
       else out.add("%" + token + "%kuwait%");
@@ -197,7 +206,7 @@ async function main() {
   const fixture = arg("--fixture", null);
   const dryRun = process.argv.includes("--dry-run");
 
-  const bodies = readRegistry();
+  const bodies = realBodies(readRegistry());
   const seenFile = loadSeen();
   let found = [];
   let queriesRun = 0;

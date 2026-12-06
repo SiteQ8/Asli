@@ -39,7 +39,8 @@ async function reach(host) {
   }
 }
 
-const bodies = readRegistry();
+/* Sample bodies are fictional and their .example domains never resolve, so they are skipped. */
+const bodies = readRegistry().filter((b) => !b.sample);
 const jobs = bodies.flatMap((b) => b.domains.map((d) => ({ body: b, domain: d })));
 const results = [];
 

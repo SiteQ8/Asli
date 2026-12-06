@@ -1,27 +1,40 @@
 {
-  "id": "kib",
+  "id": "demo-bank-a",
+  "sample": true,
   "sector": "bank",
   "name": {
-    "ar": "بنك الكويت الدولي",
-    "en": "Kuwait International Bank"
+    "ar": "البنك التجريبي أ",
+    "en": "Demo Bank A"
   },
   "claims": {
     "ar": [
-      "بنك الكويت الدولي"
+      "البنك التجريبي أ"
     ],
     "en": [
-      "kuwait international bank"
+      "demo bank a"
     ]
   },
   "tokens": [
-    "kib"
+    "dba",
+    "demobanka"
   ],
   "domains": [
-    "kib.com"
+    "demobank-a.example"
   ],
   "apps": [],
   "senders": [],
-  "hotlines": [],
+  "hotlines": [
+    {
+      "number": "1234567",
+      "label": {
+        "ar": "رقم تجريبي وليس خطًا حقيقيًا",
+        "en": "Sample number, not a real line"
+      },
+      "source": "https://demobank-a.example/contact",
+      "verified": "2026-12-06",
+      "method": "fictional sample number, made up to show how published numbers are checked"
+    }
+  ],
   "policies": [
     {
       "id": "no-credentials-by-message",
@@ -60,12 +73,11 @@
     }
   ],
   "sources": [
-    "https://kib.com/",
-    "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
+    "https://demobank-a.example/"
   ],
-  "verified": "2026-09-23",
+  "verified": "2026-12-06",
   "note": {
-    "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-    "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
+    "ar": "جهة وهمية للعرض فقط، ونطاقها وأرقامها مختلقة ولا تخص أي جهة قائمة.",
+    "en": "A fictional sample body, kept only to show how the check works. Its domain and numbers are invented and belong to no real organisation."
   }
 }

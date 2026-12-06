@@ -1,6 +1,6 @@
 # Asli | Kuwait's open scam shield
 
-Version 0.4, September 2026. The registry holds 36 official bodies, the check page works with no connection, and the scam feed stays empty until the first reviewed listing
+Version 0.4, September 2026. The registry holds 23 official bodies and 3 fictional sample bodies, the check page works with no connection, and the scam feed stays empty until the first reviewed listing
 
 > This file is generated from the site's content file. Do not edit it by hand.
 
@@ -33,10 +33,6 @@ The evidence below comes from official statements and published reports. Each li
 - In August 2026 CITRA warned iPhone users about an iMessage phishing campaign posing as delivery and postal companies.
 
   [CITRA alert, reported by ARY News, 18 August 2026](https://arynews.tv/kuwait-warns-iphone-users)
-
-- Kuwait Finance House notes that most of the fake sites behind these messages are hosted outside Kuwait.
-
-  [Kuwait Finance House fraud warning, 2026](https://www.kfh.com/en/home/Personal/news/2026/fraudulent.html)
 
 - More than 7 in 10 residents are expatriates: 71.5% at the end of 2025, with Indians alone above one million.
 
@@ -84,6 +80,8 @@ Global scam checkers do not know that the Ministry of Interior never sends traff
 ## See a message checked
 
 Pick a sample. Asli reads it the way the Phase 1 checker will: it pulls out links and claims, compares them with the registry and explains the verdict.
+
+> Demo data: the messages in this demo are hardcoded samples that only show how the tool works. The checks themselves run live on the real checker and registry. The banks and telcos in the registry are fictional sample bodies, so every brand, domain and number in them is invented.
 
 ### Fine by text message
 

@@ -90,6 +90,8 @@ export function buildText(lang) {
   line();
   line(T("demo.lead"));
   line();
+  line(`> ${T("demo.notice")}`);
+  line();
   const verdicts = {
     impersonation: [T("v.impersonation"), T("v.impersonationWhy")],
     official: [T("v.official"), T("v.officialWhy")],

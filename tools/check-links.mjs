@@ -14,7 +14,7 @@ function collect() {
   const urls = new Set([C.site, C.repo]);
   C.evidence.forEach((e) => urls.add(e.url));
   C.trust.forEach((t) => t.url && urls.add(t.url));
-  readRegistry().forEach((b) => {
+  readRegistry().filter((b) => !b.sample).forEach((b) => {
     (b.policies || []).forEach((p) => urls.add(p.source));
     (b.hotlines || []).forEach((h) => urls.add(h.source));
   });

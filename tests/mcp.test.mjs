@@ -56,7 +56,7 @@ test("check_message returns a verdict with the reasoning behind it", async () =>
 test("check_domain separates official, lookalike and unknown", async () => {
   assert.equal((await json("check_domain", { domain: "moi.gov.kw" })).status, "official");
   assert.equal((await json("check_domain", { domain: "services.moi.gov.kw" })).status, "official");
-  assert.equal((await json("check_domain", { domain: "https://nbkkuwait.example/login" })).status, "lookalike");
+  assert.equal((await json("check_domain", { domain: "https://demobankakuwait.example/login" })).status, "lookalike");
   assert.equal((await json("check_domain", { domain: "some-shop.example" })).status, "unknown");
 });
 
@@ -68,13 +68,18 @@ test("official_channels finds a body and never invents a channel", async () => {
   assert.ok(found[0].note.includes("not documented yet"));
 
   const banks = await json("official_channels", { sector: "bank" });
-  assert.ok(banks.length >= 9, `expected the banks, found ${banks.length}`);
-  for (const bank of banks) assert.ok(bank.domains.length, `${bank.id} has no domain`);
+  assert.ok(banks.length >= 2, `expected the sample banks, found ${banks.length}`);
+  for (const bank of banks) {
+    assert.ok(bank.domains.length, `${bank.id} has no domain`);
+    assert.equal(bank.sample, true, `${bank.id} must be flagged as a fictional sample`);
+    assert.ok(bank.demo_data.includes("fictional"), `${bank.id} must carry the demo data notice`);
+  }
 });
 
 test("registry_status reports the counts and where to download the data", async () => {
   const status = await json("registry_status", {});
-  assert.ok(status.registry.bodies >= 25);
+  assert.ok(status.registry.bodies >= 20);
+  assert.ok(status.registry.samples >= 1, "the sample bodies are counted apart");
   assert.equal(typeof status.feed.total, "number");
   assert.ok(status.downloads.every((url) => url.startsWith("https://asli.3li.info/data/")));
   assert.ok(status.listing_rule.includes("two reviewers"));

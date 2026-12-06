@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { ROOT } from "./lib.mjs";
+import { ROOT, brandsIn } from "./lib.mjs";
 
 const OUT = join(ROOT, "docs/data");
 const SITE = "https://asli.3li.info";
@@ -79,6 +79,11 @@ export function committedDate() {
 
 export function build(date = today(), overrides = {}) {
   const bodies = overrides.bodies || readRegistry();
+  /* A real company brand in the registry stops the build, whoever runs it, the watch included. */
+  for (const body of bodies) {
+    const hits = brandsIn(JSON.stringify(body));
+    if (hits.length) throw new Error(`registry/bodies/${body.id}.json names a real company brand (${hits.join(", ")}). Private companies appear only as fictional samples.`);
+  }
   const watch = overrides.watch || readWatch();
   const all = (overrides.feed || readFeed()).map((e) => ({ ...e, id: indicatorId(e) }));
   const feed = all.filter((e) => e.listed <= date && date < e.expires);
@@ -188,7 +193,8 @@ export function build(date = today(), overrides = {}) {
       generated: stamp,
       site: SITE,
       registry: {
-        bodies: bodies.length,
+        bodies: bodies.filter((b) => !b.sample).length,
+        samples: bodies.filter((b) => b.sample).length,
         domains: bodies.reduce((n, b) => n + b.domains.length, 0),
         apps: bodies.reduce((n, b) => n + (b.apps || []).length, 0),
         policies: bodies.reduce((n, b) => n + (b.policies || []).length, 0),

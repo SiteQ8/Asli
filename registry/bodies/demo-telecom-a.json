@@ -1,0 +1,36 @@
+{
+  "id": "demo-telecom-a",
+  "sample": true,
+  "sector": "telecom",
+  "name": {
+    "ar": "شركة الاتصالات التجريبية أ",
+    "en": "Demo Telecom A"
+  },
+  "claims": {
+    "ar": [
+      "شركة الاتصالات التجريبية أ"
+    ],
+    "en": [
+      "demo telecom a"
+    ]
+  },
+  "tokens": [
+    "dta",
+    "demotela"
+  ],
+  "domains": [
+    "demotel-a.example"
+  ],
+  "apps": [],
+  "senders": [],
+  "hotlines": [],
+  "policies": [],
+  "sources": [
+    "https://demotel-a.example/"
+  ],
+  "verified": "2026-12-06",
+  "note": {
+    "ar": "جهة وهمية للعرض فقط، ونطاقها وأرقامها مختلقة ولا تخص أي جهة قائمة.",
+    "en": "A fictional sample body, kept only to show how the check works. Its domain and numbers are invented and belong to no real organisation."
+  }
+}

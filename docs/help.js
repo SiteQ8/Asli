@@ -197,7 +197,8 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var rows = [];
-        (d.bodies || []).forEach(function (body) {
+        /* Sample bodies are fictional, so their made up numbers never appear in this list. */
+        (d.bodies || []).filter(function (body) { return !body.sample; }).forEach(function (body) {
           (body.hotlines || []).forEach(function (line) {
             rows.push(
               h("li", {}, [

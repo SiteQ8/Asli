@@ -42,7 +42,7 @@ a queue nobody reviews.
 | Signal | Points |
 | --- | --- |
 | Carries an official domain as a label, such as `moi.gov.kw.pay.example` | 50 |
-| Brand written with swapped characters, such as `nbk` as `nbk` with a zero | 45 |
+| Brand written with swapped characters, such as `demobanka` written as `dem0banka` | 45 |
 | Brand as a whole label, or glued to a common word | 40 |
 | Brand inside a longer label, for brands of five letters or more | 35 |
 | Action words: login, verify, pay, fine, wallet, customs and so on | 15 each, up to 30 |

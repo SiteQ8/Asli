@@ -115,7 +115,7 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        query: { type: "string", description: "Part of a body's name or id, such as interior, nbk or zain" },
+        query: { type: "string", description: "Part of a body's name or id, such as interior, customs or post" },
         sector: { type: "string", enum: ["government", "bank", "telecom", "association", "courier", "utility"] }
       }
     }
@@ -138,7 +138,12 @@ function feedIndex(feed) {
   };
 }
 
+const SAMPLE_NOTE = "Demo data: this is a fictional sample body, kept only to show how the tool works. Every brand, domain and number in it is invented.";
+
 function summarise(result) {
+  const samples = [result.claimed, ...result.official.map((o) => o.body), ...result.lookalike.map((l) => l.body), ...result.broken.map((b) => b.body)]
+    .filter((b) => b && b.sample)
+    .map((b) => b.name.en);
   return {
     verdict: result.verdict,
     meaning: {
@@ -158,6 +163,7 @@ function summarise(result) {
     numbers_the_body_publishes: result.published,
     numbers_in_message_not_published_by_it: result.unpublishedNumbers,
     pressure_tactics: result.pressure,
+    ...(samples.length ? { demo_data: `Demo data: ${[...new Set(samples)].join(", ")} in this result are fictional sample bodies, kept only to show how the tool works. Every brand, domain and number in them is invented.` } : {}),
     advice:
       result.verdict === "official"
         ? "Use the official app or site directly, and never share a one-time code."
@@ -181,7 +187,7 @@ async function callTool(name, args) {
     for (const body of store.bodies) {
       for (const domain of body.domains) {
         if (Checker.isUnder(host, domain)) {
-          return text({ host, status: "official", body: body.name.en, arabic: body.name.ar, sector: body.sector, verified: body.verified, sources: body.sources });
+          return text({ host, status: "official", body: body.name.en, arabic: body.name.ar, sector: body.sector, verified: body.verified, sources: body.sources, ...(body.sample ? { sample: true, demo_data: SAMPLE_NOTE } : {}) });
         }
       }
     }
@@ -192,7 +198,7 @@ async function callTool(name, args) {
     for (const body of store.bodies) {
       for (const token of body.tokens) {
         if (Checker.imitates(host, token)) {
-          imitated.push({ imitates: body.name.en, brand: token });
+          imitated.push({ imitates: body.name.en, brand: token, ...(body.sample ? { sample: true, demo_data: SAMPLE_NOTE } : {}) });
           break;
         }
       }
@@ -232,6 +238,7 @@ async function callTool(name, args) {
         published_numbers: (b.hotlines || []).map((h) => ({ number: h.number, what: h.label ? h.label.en : null, source: h.source, verified: h.verified })),
         policies: (b.policies || []).map((p) => ({ policy: p.text.en, applies_to: p.channels, source: p.source })),
         verified: b.verified,
+        ...(b.sample ? { sample: true, demo_data: SAMPLE_NOTE } : {}),
         note: "Listed numbers are what the body publishes on its own site, which does not mean they are all of its numbers. Sender names are not documented yet, so their absence means unverified rather than nonexistent."
       }))
     );

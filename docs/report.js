@@ -101,6 +101,11 @@
   var lang = initialLang();
   var state = { channel: "sms", bodies: [], drop: [], last: null };
 
+  /* Sample bodies are fictional, so they are not counted as official bodies. */
+  function officialCount() {
+    return state.bodies.filter(function (b) { return !b.sample; }).length;
+  }
+
   function initialLang() {
     try {
       var q = new URLSearchParams(window.location.search).get("lang");
@@ -153,7 +158,7 @@
       .then(function (d) {
         state.bodies = d.bodies || [];
         node.classList.remove("is-warn");
-        node.textContent = t("ready", { bodies: num(state.bodies.length) });
+        node.textContent = t("ready", { bodies: num(officialCount()) });
       })
       .catch(function () {
         node.classList.add("is-warn");
@@ -300,7 +305,7 @@
     doc.getElementById("lang").setAttribute("lang", lang === "ar" ? "en" : "ar");
     renderChannels();
     if (state.last) render();
-    if (state.bodies.length) doc.getElementById("dataState").textContent = t("ready", { bodies: num(state.bodies.length) });
+    if (state.bodies.length) doc.getElementById("dataState").textContent = t("ready", { bodies: num(officialCount()) });
   }
 
   doc.getElementById("lang").addEventListener("click", function () {

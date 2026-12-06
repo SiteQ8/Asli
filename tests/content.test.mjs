@@ -7,7 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { ROOT, read, loadContent, loadChecker } from "../tools/lib.mjs";
+import { ROOT, read, loadContent, loadChecker, brandsIn } from "../tools/lib.mjs";
 import { readRegistry } from "../tools/build-data.mjs";
 import { buildText, FILES } from "../tools/build-project-md.mjs";
 
@@ -127,6 +127,15 @@ test("no Unicode dashes anywhere in the repository", () => {
     const lines = text.split("\n");
     lines.forEach((line, i) => {
       assert.doesNotMatch(line, dash, `${relative(ROOT, file)}:${i + 1} contains a Unicode dash`);
+    });
+  }
+});
+
+test("no real Kuwaiti company brand anywhere in the repository", () => {
+  for (const file of trackedFiles()) {
+    const lines = readFileSync(file, "utf8").split("\n");
+    lines.forEach((text, i) => {
+      assert.deepEqual(brandsIn(text), [], `${relative(ROOT, file)}:${i + 1} names a real company brand`);
     });
   }
 });

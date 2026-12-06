@@ -14,6 +14,7 @@ than a missing one: it can make a scam look genuine.
 | Field | Meaning |
 | --- | --- |
 | `id` | Short slug, lowercase, also the file name |
+| `sample` | `true` on a fictional sample body, left out on a real one |
 | `sector` | `government`, `bank`, `telecom`, `association`, `courier` or `utility` |
 | `name` | Display name, Arabic and English |
 | `claims` | Phrases a message uses to claim it comes from this body, per language, lowercase |
@@ -25,6 +26,16 @@ than a missing one: it can make a scam look genuine.
 | `policies` | What this body will never do, each with trigger words and a source |
 | `sources` | Where the entry was verified from |
 | `verified` | Date of the last check, `YYYY-MM-DD` |
+
+## Sample bodies
+
+Banks, telcos and other private companies are not listed. Three fictional sample
+bodies stand in for them so the checker and the demo can show a bank or telco
+check: Demo Bank A, Demo Bank B and Demo Telecom A. They carry `"sample": true`,
+use the reserved `.example` domain and made up numbers, and the tests fail if a
+bank, telco or airline entry is not a sample or if a real company brand appears
+anywhere. Consumers of `registry.json` should skip entries marked as samples.
+The verifier, the contact finder and the certificate watch already do.
 
 ## How a domain gets in
 

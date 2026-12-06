@@ -2,7 +2,7 @@
 
 Kuwait's open scam shield: a verified registry of the genuine official channels and a reviewed feed of confirmed scam links and numbers, so anyone can check a message in seconds and any bank, telco or app can plug it in.
 
-**Status: version 0.4, September 2026.** The registry of genuine official channels is live with 36 Kuwaiti bodies, including the ministries, nine banks, the telcos, the couriers and customs. The check page runs in the browser against it and keeps working with no connection, the report page cleans a message on the device, a scheduled job watches certificate transparency for lookalikes, and an MCP server gives assistants the same answers. The scam feed exists in all eight formats and is deliberately empty: nothing is listed until two reviewers approve it with evidence.
+**Status: version 0.4, September 2026.** The registry of genuine official channels is live with 23 Kuwaiti official bodies, including the ministries, the regulators, Kuwait Post, customs and the couriers, plus 3 fictional sample bodies (two demo banks and a demo telco) that stand in for private companies. The check page runs in the browser against it and keeps working with no connection, the report page cleans a message on the device, a scheduled job watches certificate transparency for lookalikes, and an MCP server gives assistants the same answers. The scam feed exists in all eight formats and is deliberately empty: nothing is listed until two reviewers approve it with evidence.
 
 - Check a message: [asli.3li.info/check.html](https://asli.3li.info/check.html)
 - Report a scam: [asli.3li.info/report.html](https://asli.3li.info/report.html), which cleans your own details off the message before anything leaves your device
@@ -13,6 +13,12 @@ Kuwait's open scam shield: a verified registry of the genuine official channels 
 - The same text to read offline: [PROJECT.md](PROJECT.md) in English, [PROJECT.ar.md](PROJECT.ar.md) in Arabic
 - Rules: [listing policy](LISTING-POLICY.md), [appeals](APPEALS.md), [privacy](PRIVACY.md), [security](SECURITY.md), [contributing](CONTRIBUTING.md)
 - Licence: [MIT](LICENSE) for the code, CC BY 4.0 for the registry, the feed and the awareness content
+
+## Demo data
+
+Demo data: the bank and telco entries in the registry are hardcoded samples that only show how the tool works, so every brand, domain and number in them is fictional. They are marked `"sample": true`, stay out of the scheduled watch and the help page numbers, and are not counted as official bodies. The home page demo messages are hardcoded samples too, and their links use the reserved example domain. The checks behind them run live on the real checker and registry.
+
+بيانات تجريبية: جهات البنوك والاتصالات في السجل عينات ثابتة مضمّنة في الشيفرة لتوضيح طريقة عمل الأداة فقط، لذلك كل العلامات التجارية والنطاقات والأرقام الواردة فيها وهمية، وتحمل الوسم `"sample": true` فلا تدخل في المراقبة المجدولة ولا في أرقام صفحة المساعدة ولا تُحسب جهات رسمية، ورسائل العرض في الصفحة الرئيسية عينات ثابتة كذلك وروابطها على النطاق المحجوز example، أما الفحوص نفسها فتجري فعليًا بالمحرك الحقيقي والسجل الحقيقي.
 
 ## The idea in one line
 
@@ -47,7 +53,7 @@ Asli is new, but most of its engine already exists in these public repositories:
 | `watch/` | The certificate watch: how it works, and a public state file that holds hashes rather than names |
 | `mcp/` | An MCP server so assistants can check messages and domains against the registry. See [mcp/README.md](mcp/README.md) |
 | `tools/` | Builders, the watcher, the scorer and the verifiers, all on the Node standard library |
-| `tests/` | 87 checks that fail the build on a bad entry, a stale file or a broken translation |
+| `tests/` | 95 checks that fail the build on a bad entry, a stale file or a broken translation |
 
 ## Detection
 
@@ -57,9 +63,11 @@ job reads those logs, scores each name against the registry, and raises the ones
 that borrow a Kuwaiti brand.
 
 The scoring is conservative on purpose: a name scores nothing unless it carries a
-brand the registry knows, so `nbkkuwait.example` and `b0ubyan-kw.example` are
-raised while `nbkwealth.ch` and `kibble.example` are left alone. An official
+brand the registry knows, so `moi-kw-fines.example` and `dem0banka-kw.example` are
+raised while `dbawealth.ch` and `headband.example` are left alone. An official
 domain always scores zero, so the watch can never flag the channels it protects.
+The fictional sample bodies are left out of the scheduled watch, so it only ever
+queries the brands of real official bodies.
 
 Candidate names are not published. A name that borrows a brand is not yet a scam,
 and an unreviewed accusation would harm whoever owns it. The public state file

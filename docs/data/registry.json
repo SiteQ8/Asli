@@ -4,78 +4,6 @@
   "licence": "CC BY 4.0",
   "bodies": [
     {
-      "id": "abk",
-      "sector": "bank",
-      "name": {
-        "ar": "البنك الأهلي الكويتي",
-        "en": "Al Ahli Bank of Kuwait"
-      },
-      "claims": {
-        "ar": [
-          "البنك الأهلي الكويتي"
-        ],
-        "en": [
-          "al ahli bank of kuwait"
-        ]
-      },
-      "tokens": [
-        "abk",
-        "eahli"
-      ],
-      "domains": [
-        "eahli.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [
-        {
-          "id": "no-credentials-by-message",
-          "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
-            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
-          },
-          "channels": [
-            "sms",
-            "imessage",
-            "whatsapp",
-            "email",
-            "call",
-            "social"
-          ],
-          "words": {
-            "ar": [
-              "رمز التحقق",
-              "الرقم السري",
-              "كلمة المرور",
-              "بيانات البطاقة",
-              "رقم البطاقة",
-              "تحديث البيانات"
-            ],
-            "en": [
-              "verification code",
-              "one-time code",
-              "otp",
-              "pin",
-              "password",
-              "card number",
-              "update your details"
-            ]
-          },
-          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-        }
-      ],
-      "sources": [
-        "https://eahli.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
       "id": "aramex",
       "sector": "courier",
       "name": {
@@ -142,180 +70,6 @@
       "note": {
         "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
-      "id": "boubyan",
-      "sector": "bank",
-      "name": {
-        "ar": "بنك بوبيان",
-        "en": "Boubyan Bank"
-      },
-      "claims": {
-        "ar": [
-          "بنك بوبيان"
-        ],
-        "en": [
-          "boubyan bank"
-        ]
-      },
-      "tokens": [
-        "boubyan"
-      ],
-      "domains": [
-        "boubyan.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [
-        {
-          "number": "22020100",
-          "label": {
-            "ar": "رقم منشور على الصفحة الرئيسية",
-            "en": "Number published on the home page"
-          },
-          "source": "https://boubyan.com/",
-          "verified": "2026-09-23",
-          "method": "published as a tel link on the body's own site"
-        }
-      ],
-      "policies": [
-        {
-          "id": "no-credentials-by-message",
-          "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
-            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
-          },
-          "channels": [
-            "sms",
-            "imessage",
-            "whatsapp",
-            "email",
-            "call",
-            "social"
-          ],
-          "words": {
-            "ar": [
-              "رمز التحقق",
-              "الرقم السري",
-              "كلمة المرور",
-              "بيانات البطاقة",
-              "رقم البطاقة",
-              "تحديث البيانات"
-            ],
-            "en": [
-              "verification code",
-              "one-time code",
-              "otp",
-              "pin",
-              "password",
-              "card number",
-              "update your details"
-            ]
-          },
-          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-        }
-      ],
-      "sources": [
-        "https://boubyan.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما الأرقام المدرجة فهي ما تنشره الجهة نفسها على موقعها ولا تعني أنها كل أرقامها.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. The numbers listed are what the body publishes on its own site, which does not mean they are all of its numbers."
-      }
-    },
-    {
-      "id": "burgan",
-      "sector": "bank",
-      "name": {
-        "ar": "بنك برقان",
-        "en": "Burgan Bank"
-      },
-      "claims": {
-        "ar": [
-          "بنك برقان"
-        ],
-        "en": [
-          "burgan bank"
-        ]
-      },
-      "tokens": [
-        "burgan"
-      ],
-      "domains": [
-        "burgan.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [
-        {
-          "number": "1804080",
-          "label": {
-            "ar": "رقم منشور على الصفحة الرئيسية",
-            "en": "Number published on the home page"
-          },
-          "source": "https://burgan.com/en/",
-          "verified": "2026-09-23",
-          "method": "published as a tel link on the body's own site"
-        },
-        {
-          "number": "22988000",
-          "label": {
-            "ar": "رقم منشور على الصفحة الرئيسية",
-            "en": "Number published on the home page"
-          },
-          "source": "https://burgan.com/en/",
-          "verified": "2026-09-23",
-          "method": "published as a tel link on the body's own site"
-        }
-      ],
-      "policies": [
-        {
-          "id": "no-credentials-by-message",
-          "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
-            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
-          },
-          "channels": [
-            "sms",
-            "imessage",
-            "whatsapp",
-            "email",
-            "call",
-            "social"
-          ],
-          "words": {
-            "ar": [
-              "رمز التحقق",
-              "الرقم السري",
-              "كلمة المرور",
-              "بيانات البطاقة",
-              "رقم البطاقة",
-              "تحديث البيانات"
-            ],
-            "en": [
-              "verification code",
-              "one-time code",
-              "otp",
-              "pin",
-              "password",
-              "card number",
-              "update your details"
-            ]
-          },
-          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-        }
-      ],
-      "sources": [
-        "https://burgan.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما الأرقام المدرجة فهي ما تنشره الجهة نفسها على موقعها ولا تعني أنها كل أرقامها.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. The numbers listed are what the body publishes on its own site, which does not mean they are all of its numbers."
       }
     },
     {
@@ -424,30 +178,79 @@
       }
     },
     {
-      "id": "commercial-bank",
-      "sector": "bank",
+      "id": "customs",
+      "sector": "government",
       "name": {
-        "ar": "البنك التجاري الكويتي",
-        "en": "Commercial Bank of Kuwait"
+        "ar": "الإدارة العامة للجمارك",
+        "en": "General Administration of Customs"
       },
       "claims": {
         "ar": [
-          "البنك التجاري الكويتي"
+          "الجمارك",
+          "الإدارة العامة للجمارك"
         ],
         "en": [
-          "commercial bank of kuwait"
+          "kuwait customs",
+          "general administration of customs"
         ]
       },
       "tokens": [
-        "cbkonline",
-        "commercialbank"
+        "kwcustoms",
+        "kuwaitcustoms"
       ],
       "domains": [
-        "cbk.com"
+        "customs.gov.kw"
       ],
       "apps": [],
       "senders": [],
       "hotlines": [],
+      "policies": [],
+      "sources": [
+        "https://customs.gov.kw/"
+      ],
+      "verified": "2026-09-23",
+      "note": {
+        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
+      }
+    },
+    {
+      "id": "demo-bank-a",
+      "sample": true,
+      "sector": "bank",
+      "name": {
+        "ar": "البنك التجريبي أ",
+        "en": "Demo Bank A"
+      },
+      "claims": {
+        "ar": [
+          "البنك التجريبي أ"
+        ],
+        "en": [
+          "demo bank a"
+        ]
+      },
+      "tokens": [
+        "dba",
+        "demobanka"
+      ],
+      "domains": [
+        "demobank-a.example"
+      ],
+      "apps": [],
+      "senders": [],
+      "hotlines": [
+        {
+          "number": "1234567",
+          "label": {
+            "ar": "رقم تجريبي وليس خطًا حقيقيًا",
+            "en": "Sample number, not a real line"
+          },
+          "source": "https://demobank-a.example/contact",
+          "verified": "2026-12-06",
+          "method": "fictional sample number, made up to show how published numbers are checked"
+        }
+      ],
       "policies": [
         {
           "id": "no-credentials-by-message",
@@ -486,50 +289,141 @@
         }
       ],
       "sources": [
-        "https://cbk.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
+        "https://demobank-a.example/"
       ],
-      "verified": "2026-09-23",
+      "verified": "2026-12-06",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
+        "ar": "جهة وهمية للعرض فقط، ونطاقها وأرقامها مختلقة ولا تخص أي جهة قائمة.",
+        "en": "A fictional sample body, kept only to show how the check works. Its domain and numbers are invented and belong to no real organisation."
       }
     },
     {
-      "id": "customs",
-      "sector": "government",
+      "id": "demo-bank-b",
+      "sample": true,
+      "sector": "bank",
       "name": {
-        "ar": "الإدارة العامة للجمارك",
-        "en": "General Administration of Customs"
+        "ar": "البنك التجريبي ب",
+        "en": "Demo Bank B"
       },
       "claims": {
         "ar": [
-          "الجمارك",
-          "الإدارة العامة للجمارك"
+          "البنك التجريبي ب"
         ],
         "en": [
-          "kuwait customs",
-          "general administration of customs"
+          "demo bank b"
         ]
       },
       "tokens": [
-        "kwcustoms",
-        "kuwaitcustoms"
+        "dbb",
+        "demobankb"
       ],
       "domains": [
-        "customs.gov.kw"
+        "demobank-b.example"
+      ],
+      "apps": [],
+      "senders": [],
+      "hotlines": [
+        {
+          "number": "1111111",
+          "label": {
+            "ar": "رقم تجريبي وليس خطًا حقيقيًا",
+            "en": "Sample number, not a real line"
+          },
+          "source": "https://demobank-b.example/contact",
+          "verified": "2026-12-06",
+          "method": "fictional sample number, made up to show how published numbers are checked"
+        },
+        {
+          "number": "20000000",
+          "label": {
+            "ar": "رقم تجريبي وليس خطًا حقيقيًا",
+            "en": "Sample number, not a real line"
+          },
+          "source": "https://demobank-b.example/contact",
+          "verified": "2026-12-06",
+          "method": "fictional sample number, made up to show how published numbers are checked"
+        }
+      ],
+      "policies": [
+        {
+          "id": "no-credentials-by-message",
+          "text": {
+            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
+            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
+          },
+          "channels": [
+            "sms",
+            "imessage",
+            "whatsapp",
+            "email",
+            "call",
+            "social"
+          ],
+          "words": {
+            "ar": [
+              "رمز التحقق",
+              "الرقم السري",
+              "كلمة المرور",
+              "بيانات البطاقة",
+              "رقم البطاقة",
+              "تحديث البيانات"
+            ],
+            "en": [
+              "verification code",
+              "one-time code",
+              "otp",
+              "pin",
+              "password",
+              "card number",
+              "update your details"
+            ]
+          },
+          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
+        }
+      ],
+      "sources": [
+        "https://demobank-b.example/"
+      ],
+      "verified": "2026-12-06",
+      "note": {
+        "ar": "جهة وهمية للعرض فقط، ونطاقها وأرقامها مختلقة ولا تخص أي جهة قائمة.",
+        "en": "A fictional sample body, kept only to show how the check works. Its domain and numbers are invented and belong to no real organisation."
+      }
+    },
+    {
+      "id": "demo-telecom-a",
+      "sample": true,
+      "sector": "telecom",
+      "name": {
+        "ar": "شركة الاتصالات التجريبية أ",
+        "en": "Demo Telecom A"
+      },
+      "claims": {
+        "ar": [
+          "شركة الاتصالات التجريبية أ"
+        ],
+        "en": [
+          "demo telecom a"
+        ]
+      },
+      "tokens": [
+        "dta",
+        "demotela"
+      ],
+      "domains": [
+        "demotel-a.example"
       ],
       "apps": [],
       "senders": [],
       "hotlines": [],
       "policies": [],
       "sources": [
-        "https://customs.gov.kw/"
+        "https://demotel-a.example/"
       ],
-      "verified": "2026-09-23",
+      "verified": "2026-12-06",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
+        "ar": "جهة وهمية للعرض فقط، ونطاقها وأرقامها مختلقة ولا تخص أي جهة قائمة.",
+        "en": "A fictional sample body, kept only to show how the check works. Its domain and numbers are invented and belong to no real organisation."
       }
     },
     {
@@ -635,77 +529,6 @@
       }
     },
     {
-      "id": "gulf-bank",
-      "sector": "bank",
-      "name": {
-        "ar": "بنك الخليج",
-        "en": "Gulf Bank"
-      },
-      "claims": {
-        "ar": [
-          "بنك الخليج"
-        ],
-        "en": [
-          "gulf bank"
-        ]
-      },
-      "tokens": [
-        "gulfbank"
-      ],
-      "domains": [
-        "gulfbank.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [
-        {
-          "id": "no-credentials-by-message",
-          "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
-            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
-          },
-          "channels": [
-            "sms",
-            "imessage",
-            "whatsapp",
-            "email",
-            "call",
-            "social"
-          ],
-          "words": {
-            "ar": [
-              "رمز التحقق",
-              "الرقم السري",
-              "كلمة المرور",
-              "بيانات البطاقة",
-              "رقم البطاقة",
-              "تحديث البيانات"
-            ],
-            "en": [
-              "verification code",
-              "one-time code",
-              "otp",
-              "pin",
-              "password",
-              "card number",
-              "update your details"
-            ]
-          },
-          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-        }
-      ],
-      "sources": [
-        "https://gulfbank.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
       "id": "kba",
       "sector": "association",
       "name": {
@@ -736,183 +559,6 @@
       "sources": [
         "https://kba.org.kw/",
         "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
-      "id": "kfh",
-      "sector": "bank",
-      "name": {
-        "ar": "بيت التمويل الكويتي",
-        "en": "Kuwait Finance House"
-      },
-      "claims": {
-        "ar": [
-          "بيت التمويل الكويتي"
-        ],
-        "en": [
-          "kuwait finance house"
-        ]
-      },
-      "tokens": [
-        "kfh"
-      ],
-      "domains": [
-        "kfh.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [
-        {
-          "id": "no-credentials-by-message",
-          "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
-            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
-          },
-          "channels": [
-            "sms",
-            "imessage",
-            "whatsapp",
-            "email",
-            "call",
-            "social"
-          ],
-          "words": {
-            "ar": [
-              "رمز التحقق",
-              "الرقم السري",
-              "كلمة المرور",
-              "بيانات البطاقة",
-              "رقم البطاقة",
-              "تحديث البيانات"
-            ],
-            "en": [
-              "verification code",
-              "one-time code",
-              "otp",
-              "pin",
-              "password",
-              "card number",
-              "update your details"
-            ]
-          },
-          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-        }
-      ],
-      "sources": [
-        "https://kfh.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
-      "id": "kib",
-      "sector": "bank",
-      "name": {
-        "ar": "بنك الكويت الدولي",
-        "en": "Kuwait International Bank"
-      },
-      "claims": {
-        "ar": [
-          "بنك الكويت الدولي"
-        ],
-        "en": [
-          "kuwait international bank"
-        ]
-      },
-      "tokens": [
-        "kib"
-      ],
-      "domains": [
-        "kib.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [
-        {
-          "id": "no-credentials-by-message",
-          "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
-            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
-          },
-          "channels": [
-            "sms",
-            "imessage",
-            "whatsapp",
-            "email",
-            "call",
-            "social"
-          ],
-          "words": {
-            "ar": [
-              "رمز التحقق",
-              "الرقم السري",
-              "كلمة المرور",
-              "بيانات البطاقة",
-              "رقم البطاقة",
-              "تحديث البيانات"
-            ],
-            "en": [
-              "verification code",
-              "one-time code",
-              "otp",
-              "pin",
-              "password",
-              "card number",
-              "update your details"
-            ]
-          },
-          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-        }
-      ],
-      "sources": [
-        "https://kib.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
-      "id": "kuwait-airways",
-      "sector": "airline",
-      "name": {
-        "ar": "الخطوط الجوية الكويتية",
-        "en": "Kuwait Airways"
-      },
-      "claims": {
-        "ar": [
-          "الخطوط الجوية الكويتية",
-          "الكويتية"
-        ],
-        "en": [
-          "kuwait airways"
-        ]
-      },
-      "tokens": [
-        "kuwaitairways"
-      ],
-      "domains": [
-        "kuwaitairways.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [],
-      "sources": [
-        "https://kuwaitairways.com/"
       ],
       "verified": "2026-09-23",
       "note": {
@@ -1317,77 +963,6 @@
       }
     },
     {
-      "id": "nbk",
-      "sector": "bank",
-      "name": {
-        "ar": "بنك الكويت الوطني",
-        "en": "National Bank of Kuwait"
-      },
-      "claims": {
-        "ar": [
-          "بنك الكويت الوطني"
-        ],
-        "en": [
-          "national bank of kuwait"
-        ]
-      },
-      "tokens": [
-        "nbk"
-      ],
-      "domains": [
-        "nbk.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [
-        {
-          "id": "no-credentials-by-message",
-          "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
-            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
-          },
-          "channels": [
-            "sms",
-            "imessage",
-            "whatsapp",
-            "email",
-            "call",
-            "social"
-          ],
-          "words": {
-            "ar": [
-              "رمز التحقق",
-              "الرقم السري",
-              "كلمة المرور",
-              "بيانات البطاقة",
-              "رقم البطاقة",
-              "تحديث البيانات"
-            ],
-            "en": [
-              "verification code",
-              "one-time code",
-              "otp",
-              "pin",
-              "password",
-              "card number",
-              "update your details"
-            ]
-          },
-          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-        }
-      ],
-      "sources": [
-        "https://nbk.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
       "id": "ncsc",
       "sector": "government",
       "name": {
@@ -1414,40 +989,6 @@
       "policies": [],
       "sources": [
         "https://ncsc.gov.kw/"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
-      "id": "ooredoo",
-      "sector": "telecom",
-      "name": {
-        "ar": "أوريدو الكويت",
-        "en": "Ooredoo Kuwait"
-      },
-      "claims": {
-        "ar": [
-          "أوريدو الكويت"
-        ],
-        "en": [
-          "ooredoo kuwait"
-        ]
-      },
-      "tokens": [
-        "ooredoo"
-      ],
-      "domains": [
-        "ooredoo.com.kw"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [],
-      "sources": [
-        "https://ooredoo.com.kw/"
       ],
       "verified": "2026-09-23",
       "note": {
@@ -1592,40 +1133,6 @@
       }
     },
     {
-      "id": "stc",
-      "sector": "telecom",
-      "name": {
-        "ar": "stc الكويت",
-        "en": "stc Kuwait"
-      },
-      "claims": {
-        "ar": [
-          "stc الكويت"
-        ],
-        "en": [
-          "stc kuwait"
-        ]
-      },
-      "tokens": [
-        "stc"
-      ],
-      "domains": [
-        "stc.com.kw"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [],
-      "sources": [
-        "https://stc.com.kw/"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
       "id": "ups",
       "sector": "courier",
       "name": {
@@ -1652,123 +1159,6 @@
       "policies": [],
       "sources": [
         "https://ups.com/"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
-      }
-    },
-    {
-      "id": "warba",
-      "sector": "bank",
-      "name": {
-        "ar": "بنك وربة",
-        "en": "Warba Bank"
-      },
-      "claims": {
-        "ar": [
-          "بنك وربة"
-        ],
-        "en": [
-          "warba bank"
-        ]
-      },
-      "tokens": [
-        "warba",
-        "warbabank"
-      ],
-      "domains": [
-        "warbabank.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [
-        {
-          "number": "1825555",
-          "label": {
-            "ar": "رقم منشور على الصفحة الرئيسية",
-            "en": "Number published on the home page"
-          },
-          "source": "https://www.warbabank.com/",
-          "verified": "2026-09-23",
-          "method": "published as a tel link on the body's own site"
-        }
-      ],
-      "policies": [
-        {
-          "id": "no-credentials-by-message",
-          "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
-            "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
-          },
-          "channels": [
-            "sms",
-            "imessage",
-            "whatsapp",
-            "email",
-            "call",
-            "social"
-          ],
-          "words": {
-            "ar": [
-              "رمز التحقق",
-              "الرقم السري",
-              "كلمة المرور",
-              "بيانات البطاقة",
-              "رقم البطاقة",
-              "تحديث البيانات"
-            ],
-            "en": [
-              "verification code",
-              "one-time code",
-              "otp",
-              "pin",
-              "password",
-              "card number",
-              "update your details"
-            ]
-          },
-          "source": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-        }
-      ],
-      "sources": [
-        "https://warbabank.com/",
-        "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
-      ],
-      "verified": "2026-09-23",
-      "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما الأرقام المدرجة فهي ما تنشره الجهة نفسها على موقعها ولا تعني أنها كل أرقامها.",
-        "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. The numbers listed are what the body publishes on its own site, which does not mean they are all of its numbers."
-      }
-    },
-    {
-      "id": "zain",
-      "sector": "telecom",
-      "name": {
-        "ar": "زين الكويت",
-        "en": "Zain Kuwait"
-      },
-      "claims": {
-        "ar": [
-          "زين الكويت"
-        ],
-        "en": [
-          "zain kuwait"
-        ]
-      },
-      "tokens": [
-        "zain"
-      ],
-      "domains": [
-        "kw.zain.com"
-      ],
-      "apps": [],
-      "senders": [],
-      "hotlines": [],
-      "policies": [],
-      "sources": [
-        "https://kw.zain.com/"
       ],
       "verified": "2026-09-23",
       "note": {

@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import vm from "node:vm";
-import { ROOT, read } from "../tools/lib.mjs";
+import { ROOT, read, brandsIn } from "../tools/lib.mjs";
 import { build, readRegistry, readFeed, committedDate } from "../tools/build-data.mjs";
 
 function loadChecker() {
@@ -27,7 +27,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SECTORS = new Set(["government", "bank", "telecom", "association", "courier", "utility", "airline"]);
 
 test("every registry body has the fields the schema requires", () => {
-  assert.ok(bodies.length >= 36, `expected at least 36 bodies, found ${bodies.length}`);
+  assert.ok(bodies.length >= 26, `expected at least 26 bodies, found ${bodies.length}`);
   for (const b of bodies) {
     assert.match(b.id, /^[a-z0-9-]+$/, `bad id ${b.id}`);
     assert.ok(SECTORS.has(b.sector), `${b.id}: unknown sector ${b.sector}`);
@@ -39,7 +39,29 @@ test("every registry body has the fields the schema requires", () => {
     assert.ok(Array.isArray(b.domains) && b.domains.length, `${b.id}: needs at least one domain`);
     assert.ok(Array.isArray(b.sources) && b.sources.length, `${b.id}: needs at least one source`);
     assert.match(b.verified, DATE, `${b.id}: verified must be a date`);
+    if ("sample" in b) assert.equal(b.sample, true, `${b.id}: sample is either true or left out`);
   }
+});
+
+test("private companies appear only as fictional samples on the reserved example domain", () => {
+  const COMMERCIAL = new Set(["bank", "telecom", "airline"]);
+  for (const b of bodies) {
+    if (COMMERCIAL.has(b.sector)) assert.equal(b.sample, true, `${b.id}: a ${b.sector} can only be a fictional sample`);
+    if (!b.sample) continue;
+    assert.match(b.name.en, /^Demo /, `${b.id}: a sample is named as a demo`);
+    for (const d of b.domains) assert.ok(d.endsWith(".example"), `${b.id}: ${d} must use the reserved example domain`);
+    for (const url of [...b.sources, ...(b.hotlines || []).map((h) => h.source)]) {
+      assert.ok(new URL(url).hostname.endsWith(".example"), `${b.id}: ${url} must point at the reserved example domain`);
+    }
+    assert.ok(b.note && /fictional/.test(b.note.en) && /وهمية/.test(b.note.ar), `${b.id}: the note must say it is fictional`);
+  }
+  assert.ok(bodies.some((b) => b.sample && b.sector === "bank"), "the demo needs a sample bank");
+});
+
+test("no real company brand is in the registry, and the build refuses one", () => {
+  for (const b of bodies) assert.deepEqual(brandsIn(JSON.stringify(b)), [], `${b.id} names a real company brand`);
+  const sneaky = { ...bodies[0], id: "x", tokens: [["n", "bk"].join("")] };
+  assert.throws(() => build("2026-10-05", { bodies: [sneaky], feed: [] }), /real company brand/);
 });
 
 test("registry ids and domains are unique across bodies", () => {
@@ -79,7 +101,7 @@ test("every policy is bilingual, scoped to channels and backed by a source", () 
       assert.match(p.source, /^https:\/\//, `${b.id}/${p.id}: needs an https source`);
     }
   }
-  assert.ok(count >= 10, `expected policies on the seeded bodies, found ${count}`);
+  assert.ok(count >= 5, `expected policies on the seeded bodies, found ${count}`);
 });
 
 test("arabic registry text carries no Latin digits and no mid sentence period", () => {
@@ -177,10 +199,10 @@ test("a fake ministry domain is caught as impersonation", () => {
 });
 
 test("a glued brand name is caught, and an innocent name is not", () => {
-  assert.ok(Checker.imitates("nbkkuwait.example", "nbk"));
-  assert.ok(Checker.imitates("secure-boubyan.example", "boubyan"));
-  assert.ok(!Checker.imitates("thinkingcap.example", "kib"));
-  assert.ok(!Checker.imitates("stickers.example", "stc"));
+  assert.ok(Checker.imitates("demobankakuwait.example", "demobanka"));
+  assert.ok(Checker.imitates("secure-demobankb.example", "demobankb"));
+  assert.ok(!Checker.imitates("headband.example", "dba"));
+  assert.ok(!Checker.imitates("goodtalk.example", "dta"));
 });
 
 test("a real official domain reads as an official channel", () => {
@@ -240,25 +262,25 @@ test("every recorded number carries its source, its date and how it was checked"
 });
 
 test("a number the body publishes is recognised, and an unknown one is pointed out", () => {
-  const withNumbers = bodies.find((b) => (b.hotlines || []).length && b.id === "burgan");
-  assert.ok(withNumbers, "burgan should carry published numbers");
-  const good = Checker.check({ text: "Burgan Bank: call 1804080 about your account", channel: "sms" }, data);
-  assert.ok(good.matchedNumbers.includes("1804080") || good.published.includes("1804080"));
+  const withNumbers = bodies.find((b) => (b.hotlines || []).length && b.id === "demo-bank-b");
+  assert.ok(withNumbers, "demo-bank-b should carry published numbers");
+  const good = Checker.check({ text: "Demo Bank B: call 20000000 about your account", channel: "sms" }, data);
+  assert.ok(good.matchedNumbers.includes("20000000"));
 
-  const bad = Checker.check({ text: "Burgan Bank: your account is suspended, call 55512345 now", channel: "sms" }, data);
+  const bad = Checker.check({ text: "Demo Bank B: your account is suspended, call 55512345 now", channel: "sms" }, data);
   assert.ok(bad.unpublishedNumbers.includes("55512345"), `found ${bad.unpublishedNumbers.join(", ")}`);
-  assert.ok(bad.published.includes("1804080"), "the genuine numbers must be offered back to the person");
+  assert.ok(bad.published.includes("1111111"), "the published numbers must be offered back to the person");
 });
 
 test("an unpublished number next to pressure wording reads as impersonation", () => {
-  const r = Checker.check({ text: "Burgan Bank: your account is suspended. Call 55512345 now to reactivate it.", channel: "sms" }, data);
+  const r = Checker.check({ text: "Demo Bank B: your account is suspended. Call 55512345 now to reactivate it.", channel: "sms" }, data);
   assert.equal(r.verdict, "impersonation");
   assert.ok(r.pressure, "suspended and reactivate are pressure");
   assert.ok(r.unpublishedNumbers.includes("55512345"));
 });
 
 test("an unpublished number on its own is not enough to call something a scam", () => {
-  const r = Checker.check({ text: "Burgan Bank: our branch in Salmiya can be reached on 22334455.", channel: "sms" }, data);
+  const r = Checker.check({ text: "Demo Bank B: our branch in Salmiya can be reached on 22334455.", channel: "sms" }, data);
   assert.ok(r.unpublishedNumbers.includes("22334455"));
   assert.equal(r.pressure, false);
   assert.notEqual(r.verdict, "impersonation");

@@ -3,12 +3,12 @@
   "generated": "2026-12-06T00:00:00Z",
   "site": "https://asli.3li.info",
   "registry": {
-    "bodies": 36,
-    "domains": 36,
+    "bodies": 23,
+    "samples": 3,
+    "domains": 26,
     "apps": 2,
-    "policies": 12,
+    "policies": 5,
     "sectors": [
-      "airline",
       "association",
       "bank",
       "courier",
