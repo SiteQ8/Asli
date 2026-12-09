@@ -29,8 +29,8 @@
     "lastRun": {
       "date": "2026-12-09",
       "source": "crt.sh",
-      "health": "down",
-      "queriesRun": 4,
+      "health": "degraded",
+      "queriesRun": 17,
       "queriesFailed": 4,
       "namesRead": 0
     }
