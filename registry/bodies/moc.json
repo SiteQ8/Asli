@@ -30,7 +30,7 @@
     {
       "id": "no-shipment-fees",
       "text": {
-        "ar": "لا ترسل وزارة المواصلات رسائل أو بريدا إلكترونيا تطلب فيه دفع رسوم لاستلام الشحنات.",
+        "ar": "لا تطلب وزارة المواصلات في رسالة ولا بريد إلكتروني دفع رسوم لاستلام الشحنات.",
         "en": "The Ministry of Communications never sends messages or emails asking people to pay to receive shipments."
       },
       "channels": [

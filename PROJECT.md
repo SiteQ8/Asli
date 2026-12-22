@@ -40,7 +40,7 @@ These figures come from official statements and published reports, each with its
 
   [Public Authority for Civil Information, reported by Kuwait Times, 28 January 2026](https://kuwaittimes.com/article/39124/kuwait/other-news/kuwaits-population-grows-5/)
 
-- 99% of the population uses the internet: 5.00 million people at the end of 2025.
+- 99% of the population uses the internet, about 5 million people at the end of 2025.
 
   [DataReportal, Digital 2026: Kuwait](https://datareportal.com/reports/digital-2026-kuwait)
 
@@ -204,7 +204,7 @@ Other tools by Ali AlEnezi that work on other sides of the problem.
 - [Ghirbal](https://github.com/SiteQ8/Ghirbal): Pulls links, addresses and hashes out of messy text
 - [Kashif](https://github.com/SiteQ8/Kashif): Finds sensitive data in your files without them leaving the browser
 - [Wa3i](https://github.com/SiteQ8/Wa3i): Awareness guides in Arabic for people and organisations
-- [scam-game](https://github.com/SiteQ8/scam-game): A game that trains people to spot scam messages
+- [Scam Detective](https://github.com/SiteQ8/scam-game): A game that trains people to spot scam messages
 
 ---
 

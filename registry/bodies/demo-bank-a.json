@@ -39,7 +39,7 @@
     {
       "id": "no-credentials-by-message",
       "text": {
-        "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
+        "ar": "لا تطلب البنوك بياناتك المصرفية ولا كلمة المرور ولا رمز التحقق في مكالمة أو رسالة أو بريد إلكتروني.",
         "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
       },
       "channels": [

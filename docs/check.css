@@ -140,6 +140,11 @@
   font: inherit;
 }
 
+/* A number is typed from the left, but the Arabic hint reads from the right. */
+html[dir="rtl"] #from:placeholder-shown { direction: rtl; }
+
+.result .form-actions { margin-top: 16px; }
+
 /* The page for someone who has already been scammed */
 
 .urgent-call {

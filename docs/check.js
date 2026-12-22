@@ -32,8 +32,12 @@
     empty: { ar: "الصق الرسالة أولا.", en: "Paste a message first." },
     loading: { ar: "يجري تحميل البيانات", en: "Loading data" },
     ready: {
-      ar: "في السجل {bodies} جهة رسمية، وفي قائمة الاحتيال {feed} إدراج",
-      en: "{bodies} official bodies in the registry, {feed} listings in the scam list"
+      ar: "في السجل {bodies} جهة رسمية، وعدد المدرج في قائمة الاحتيال {feed}",
+      en: "{bodies} official bodies in the registry, {feed} listed in the scam list"
+    },
+    readyEmpty: {
+      ar: "في السجل {bodies} جهة رسمية، وقائمة الاحتيال فارغة",
+      en: "{bodies} official bodies in the registry, and the scam list is empty"
     },
     offline: {
       ar: "تعذر تحميل السجل، لذلك يعمل الفحص بالقواعد العامة وحدها.",
@@ -82,12 +86,12 @@
     fNoClaim: { ar: "لا تذكر الرسالة جهة رسمية يعرفها السجل.", en: "It does not name an official body the registry knows." },
     fListed: { ar: "مدرج في قائمة الاحتيال: {list}", en: "In the scam list: {list}" },
     fOfficial: { ar: "النطاق {host} من نطاقات {name} في السجل.", en: "{host} is one of the domains of {name} in the registry." },
-    fLookalike: { ar: "النطاق {host} يستعير اسم {name} وليس من نطاقاتها.", en: "{host} borrows the name of {name} and is not one of its domains." },
+    fLookalike: { ar: "يستعير النطاق {host} اسم {name}، وليس من النطاقات المسجلة لهذه الجهة.", en: "{host} borrows the name of {name} and is not one of its domains." },
     fUnknown: { ar: "لا يعرف السجل النطاق {host}.", en: "The registry does not know {host}." },
     fPolicy: { ar: "تخالف الرسالة إعلانا رسميا: {text}", en: "It goes against a public announcement: {text}" },
-    fNumberMatch: { ar: "الرقم {number} من الأرقام التي تنشرها {name}.", en: "{number} is one of the numbers {name} publishes." },
+    fNumberMatch: { ar: "الرقم {number} من أرقام {name} المنشورة.", en: "{number} is one of the numbers {name} publishes." },
     fNumberUnknown: {
-      ar: "الرقم {number} ليس من الأرقام التي تنشرها {name} في موقعها، والمنشور فيه {list}.",
+      ar: "الرقم {number} ليس من أرقام {name} المنشورة في الموقع الرسمي، والمنشور فيه {list}.",
       en: "{number} is not among the numbers {name} publishes on its own site, which are {list}."
     },
     fNoPolicy: { ar: "لا تخالف الرسالة أي إعلان محفوظ في السجل.", en: "It does not go against any announcement kept in the registry." },
@@ -213,7 +217,7 @@
     var node = doc.getElementById("dataState");
     if (!state.meta) { node.textContent = t("offline"); node.classList.add("is-warn"); return; }
     node.classList.remove("is-warn");
-    node.textContent = t("ready", { bodies: state.meta.bodies, feed: state.meta.feed });
+    node.textContent = t(state.meta.feed ? "ready" : "readyEmpty", { bodies: state.meta.bodies, feed: state.meta.feed });
   }
 
   /* Rendering */
@@ -258,11 +262,18 @@
     return svg;
   }
 
+  /* A domain name stays on one line when it fits, so it can be read letter by letter. */
+  function withHosts(text) {
+    return text.split(/((?:[a-z0-9-]+\.)+[a-z]{2,})/i).filter(Boolean).map(function (part, i) {
+      return /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i.test(part) ? h("span", { className: "host", text: part }) : part;
+    });
+  }
+
   function line(status, text, source) {
     return h("li", { className: "check st-" + status }, [
       h("span", { className: "check-icon" }, [icon(status)]),
       h("div", { className: "check-text" }, [
-        h("p", { text: text }),
+        h("p", {}, withHosts(text)),
         source ? h("p", { className: "src" }, [h("a", { href: source, rel: "noopener", text: t("sourceLabel") })]) : null
       ])
     ]);

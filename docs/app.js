@@ -182,7 +182,11 @@
 
   function checkItem(status, name, lines, url) {
     var statusKey = { flag: "status.flag", pass: "status.pass", info: "status.info", none: "status.none" }[status];
-    var body = lines.map(function (line) { return h("p", { text: line }); });
+    var body = lines.map(function (line) {
+      return h("p", {}, E.splitHosts(line).map(function (part) {
+        return part.host ? h("span", { className: "host", text: part.text }) : part.text;
+      }));
+    });
     if (url) body.push(sourceLink(url));
     return h("li", { className: "check st-" + status }, [
       h("span", { className: "check-icon" }, [icon(status), h("span", { className: "visually-hidden", text: T(statusKey) })]),
@@ -333,7 +337,7 @@
   function renderRelated() {
     mount("related-list", C.related.map(function (r) {
       return h("li", {}, [
-        h("a", { href: "https://github.com/SiteQ8/" + r.repo, rel: "noopener", dir: "ltr", text: r.repo }),
+        h("a", { href: "https://github.com/SiteQ8/" + r.repo, rel: "noopener", dir: "auto", text: P(r.name) }),
         h("p", { text: P(r.role) })
       ]);
     }));

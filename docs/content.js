@@ -138,7 +138,7 @@
       "f.claim": { ar: "تقول الرسالة إنها من {entity}.", en: "It says it comes from {entity}." },
       "f.noClaim": { ar: "لا تذكر الرسالة أي جهة رسمية.", en: "It does not name an official body." },
       "f.regMiss": {
-        ar: "النطاق {host} ليس من نطاقات {entity}، والمسجل لها هو {official}.",
+        ar: "النطاق {host} ليس من نطاقات {entity}، والمسجل للجهة هو {official}.",
         en: "{host} does not belong to {entity}. The registry lists {official}."
       },
       "f.regHit": { ar: "النطاق {host} من نطاقات {entity} في السجل.", en: "{host} is one of the domains of {entity} in the registry." },
@@ -200,7 +200,7 @@
 
       "related.title": { ar: "أدوات في الموضوع نفسه", en: "Related tools" },
       "related.lead": {
-        ar: "أدوات أخرى لعلي العنزي تعالج المشكلة من جوانب أخرى.",
+        ar: "أدوات لعلي العنزي تعالج المشكلة من جوانب أخرى.",
         en: "Other tools by Ali AlEnezi that work on other sides of the problem."
       },
 
@@ -242,7 +242,7 @@
           en: "About 3,000 cybercrime cases were reported in Kuwait in 2024, and fake text messages impersonating official bodies and banks were the most common type of fraud."
         },
         source: {
-          ar: "إدارة مكافحة الجرائم الإلكترونية بوزارة الداخلية، بحسب MEA Tech Watch، يوليو 2025",
+          ar: "إدارة مكافحة الجرائم الإلكترونية بوزارة الداخلية، بحسب MEA Tech Watch في يوليو 2025",
           en: "Ministry of Interior Cybercrime Department, reported by MEA Tech Watch, July 2025"
         },
         url: "https://meatechwatch.com/?p=26822"
@@ -254,7 +254,7 @@
           en: "Since 2023, a dedicated coordination unit has shut down more than 2,300 scam websites and disconnected more than 2,200 fake WhatsApp numbers."
         },
         source: {
-          ar: "إدارة مكافحة الجرائم الإلكترونية بوزارة الداخلية، بحسب MEA Tech Watch، يوليو 2025",
+          ar: "إدارة مكافحة الجرائم الإلكترونية بوزارة الداخلية، بحسب MEA Tech Watch في يوليو 2025",
           en: "Ministry of Interior Cybercrime Department, reported by MEA Tech Watch, July 2025"
         },
         url: "https://meatechwatch.com/?p=26822"
@@ -266,7 +266,7 @@
           en: "The Ministry of Interior sends traffic violation notices only through the Sahel app, never by text message, yet scam texts demanding payment of fines keep circulating."
         },
         source: {
-          ar: "بيان وزارة الداخلية، بحسب كويت تايمز، 27 يناير 2026",
+          ar: "بيان وزارة الداخلية، بحسب كويت تايمز في 27 يناير 2026",
           en: "Ministry of Interior statement, reported by Kuwait Times, 27 January 2026"
         },
         url: "https://kuwaittimes.com/article/39064/kuwait/other-news/moi-warns-against-scammers/"
@@ -278,7 +278,7 @@
           en: "In August 2026 CITRA warned iPhone users about an iMessage phishing campaign posing as delivery and postal companies."
         },
         source: {
-          ar: "تنبيه هيئة الاتصالات وتقنية المعلومات، بحسب ARY News، 18 أغسطس 2026",
+          ar: "تنبيه هيئة الاتصالات وتقنية المعلومات، بحسب ARY News في 18 أغسطس 2026",
           en: "CITRA alert, reported by ARY News, 18 August 2026"
         },
         url: "https://arynews.tv/kuwait-warns-iphone-users"
@@ -290,7 +290,7 @@
           en: "More than 7 in 10 residents are expatriates: 71.5% at the end of 2025, with Indians alone above one million."
         },
         source: {
-          ar: "الهيئة العامة للمعلومات المدنية، بحسب كويت تايمز، 28 يناير 2026",
+          ar: "الهيئة العامة للمعلومات المدنية، بحسب كويت تايمز في 28 يناير 2026",
           en: "Public Authority for Civil Information, reported by Kuwait Times, 28 January 2026"
         },
         url: "https://kuwaittimes.com/article/39124/kuwait/other-news/kuwaits-population-grows-5/"
@@ -298,8 +298,8 @@
       {
         year: 2026,
         fact: {
-          ar: "يستخدم الإنترنت 99 بالمئة من السكان، أي 5.00 مليون شخص في نهاية عام 2025.",
-          en: "99% of the population uses the internet: 5.00 million people at the end of 2025."
+          ar: "يستخدم الإنترنت 99 بالمئة من السكان، أي نحو 5 ملايين شخص في نهاية عام 2025.",
+          en: "99% of the population uses the internet, about 5 million people at the end of 2025."
         },
         source: {
           ar: "داتا ريبورتال، تقرير الكويت الرقمي 2026",
@@ -314,7 +314,7 @@
           en: "Awareness work already exists: the Central Bank of Kuwait and the Kuwait Banking Association have run the Diraya campaign with every Kuwaiti bank since 2021."
         },
         source: {
-          ar: "بيان صحفي لبنك الكويت المركزي، 3 فبراير 2021",
+          ar: "بيان صحفي لبنك الكويت المركزي في 3 فبراير 2021",
           en: "Central Bank of Kuwait press release, 3 February 2021"
         },
         url: "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
@@ -451,7 +451,7 @@
           {
             title: { ar: "سجلات الشهادات", en: "Certificate logs" },
             body: {
-              ar: "كل شهادة TLS تصدر تكتب في سجل علني، فيقرأ أصلي هذه السجلات كل ست ساعات ويلتقط الأسماء التي تستعير اسم جهة كويتية.",
+              ar: "تكتب كل شهادة TLS عند صدورها في سجلات علنية، فيقرأ أصلي هذه السجلات كل ست ساعات ويلتقط الأسماء التي تستعير اسم جهة كويتية.",
               en: "Every TLS certificate is written to a public log. Asli reads those logs every six hours and picks out names that borrow the name of a Kuwaiti body."
             }
           },
@@ -498,7 +498,7 @@
           {
             title: { ar: "قائمة الاحتيال", en: "The scam list" },
             body: {
-              ar: "الروابط والأرقام وأسماء المرسلين بعد اعتمادها، في 8 صيغ تقرؤها أنظمة الحجب ومنصات التهديدات.",
+              ar: "الروابط والأرقام وأسماء المرسلين بعد اعتمادها، في 8 صيغ تقرؤها أنظمة الحجب ومنصات تبادل مؤشرات التهديد.",
               en: "Links, numbers and sender names once approved, in 8 formats that blocking systems and threat platforms read."
             }
           }
@@ -555,7 +555,7 @@
         id: "appeals",
         title: { ar: "الاعتراض", en: "Appeals" },
         body: {
-          ar: "يحق لأي أحد أن يعترض على إدراج، والهدف أن يبت فيه خلال 72 ساعة، ويسجل كل حذف مع سببه.",
+          ar: "لأي شخص أن يعترض على إدراج، والهدف أن يبت في اعتراضه خلال 72 ساعة، ويسجل كل حذف مع سببه.",
           en: "Anyone can appeal a listing. The target is a decision within 72 hours, and every removal is recorded with its reason."
         }
       },
@@ -597,12 +597,12 @@
     ],
 
     related: [
-      { repo: "KWTCyberWatch", role: { ar: "يراقب سجلات الشهادات بحثا عن نطاقات تقلد الجهات الكويتية", en: "Watches the certificate logs for domains that imitate Kuwaiti bodies" } },
-      { repo: "PhishHunter", role: { ar: "يفحص موقعا مشبوها من رابطه وشهادته وبيانات تسجيله", en: "Examines a suspicious site from its link, its certificate and its registration" } },
-      { repo: "Ghirbal", role: { ar: "يستخرج الروابط والعناوين والبصمات من نص غير مرتب", en: "Pulls links, addresses and hashes out of messy text" } },
-      { repo: "Kashif", role: { ar: "يكشف البيانات الحساسة في ملفاتك من غير أن تغادر متصفحك", en: "Finds sensitive data in your files without them leaving the browser" } },
-      { repo: "Wa3i", role: { ar: "أدلة توعية بالعربية للأفراد والمؤسسات", en: "Awareness guides in Arabic for people and organisations" } },
-      { repo: "scam-game", role: { ar: "لعبة تدرب على تمييز رسائل الاحتيال", en: "A game that trains people to spot scam messages" } }
+      { repo: "KWTCyberWatch", name: { ar: "KWTCyberWatch", en: "KWTCyberWatch" }, role: { ar: "يراقب سجلات الشهادات بحثا عن نطاقات تقلد الجهات الكويتية", en: "Watches the certificate logs for domains that imitate Kuwaiti bodies" } },
+      { repo: "PhishHunter", name: { ar: "PhishHunter", en: "PhishHunter" }, role: { ar: "يفحص موقعا مشبوها من رابطه وشهادته وبيانات تسجيله", en: "Examines a suspicious site from its link, its certificate and its registration" } },
+      { repo: "Ghirbal", name: { ar: "غربال", en: "Ghirbal" }, role: { ar: "يستخرج الروابط والعناوين والبصمات من نص غير مرتب", en: "Pulls links, addresses and hashes out of messy text" } },
+      { repo: "Kashif", name: { ar: "كاشف", en: "Kashif" }, role: { ar: "يكشف البيانات الحساسة في ملفاتك من غير أن تغادر متصفحك", en: "Finds sensitive data in your files without them leaving the browser" } },
+      { repo: "Wa3i", name: { ar: "وعي", en: "Wa3i" }, role: { ar: "أدلة توعية بالعربية للأفراد والمؤسسات", en: "Awareness guides in Arabic for people and organisations" } },
+      { repo: "scam-game", name: { ar: "محقق الاحتيال", en: "Scam Detective" }, role: { ar: "لعبة تدرب على تمييز رسائل الاحتيال", en: "A game that trains people to spot scam messages" } }
     ]
   };
 

@@ -88,7 +88,7 @@ h1, h2, h3, h4 {
 
 html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.45; }
 
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
 
 a {
   color: var(--line);
@@ -263,9 +263,12 @@ html[lang="ar"] h1 {
   padding-inline: 24px;
   border: 1.5px solid var(--ink);
   border-radius: 3px;
+  background: none;
   color: var(--ink);
+  font: inherit;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .btn:hover { background: var(--line-soft); }
@@ -283,6 +286,7 @@ html[lang="ar"] h1 {
   max-width: 32ch;
   margin: 20px auto 0;
   text-align: center;
+  text-wrap: balance;
   font-size: 0.86em;
   color: var(--ink-2);
 }
@@ -569,6 +573,11 @@ html[lang="ar"] h1 {
   margin-top: 24px;
 }
 
+/* The message stays in view while its checks are read. */
+@media (min-width: 861px) {
+  .demo-body > :first-child { position: sticky; top: calc(var(--bar-h) + 24px); }
+}
+
 .message-meta {
   display: flex;
   flex-wrap: wrap;
@@ -620,6 +629,7 @@ html[lang="ar"] h1 {
 .check-name { font-weight: 700; }
 .check-text p + p { margin-top: 4px; }
 .check-text { overflow-wrap: anywhere; }
+.host { display: inline-block; max-width: 100%; unicode-bidi: isolate; }
 
 .st-flag .check-icon { color: var(--fake); }
 .st-pass .check-icon { color: var(--genuine); }

@@ -101,7 +101,7 @@
         {
           "id": "no-credentials-by-message",
           "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
+            "ar": "لا تطلب البنوك بياناتك المصرفية ولا كلمة المرور ولا رمز التحقق في مكالمة أو رسالة أو بريد إلكتروني.",
             "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
           },
           "channels": [
@@ -255,7 +255,7 @@
         {
           "id": "no-credentials-by-message",
           "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
+            "ar": "لا تطلب البنوك بياناتك المصرفية ولا كلمة المرور ولا رمز التحقق في مكالمة أو رسالة أو بريد إلكتروني.",
             "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
           },
           "channels": [
@@ -348,7 +348,7 @@
         {
           "id": "no-credentials-by-message",
           "text": {
-            "ar": "لا تطلب البنوك بياناتك المصرفية أو كلمة المرور أو رمز التحقق عبر المكالمات أو الرسائل أو البريد الإلكتروني.",
+            "ar": "لا تطلب البنوك بياناتك المصرفية ولا كلمة المرور ولا رمز التحقق في مكالمة أو رسالة أو بريد إلكتروني.",
             "en": "Banks never ask for your banking details, password or one-time code by call, message or email."
           },
           "channels": [
@@ -666,7 +666,7 @@
         {
           "id": "no-shipment-fees",
           "text": {
-            "ar": "لا ترسل وزارة المواصلات رسائل أو بريدا إلكترونيا تطلب فيه دفع رسوم لاستلام الشحنات.",
+            "ar": "لا تطلب وزارة المواصلات في رسالة ولا بريد إلكتروني دفع رسوم لاستلام الشحنات.",
             "en": "The Ministry of Communications never sends messages or emails asking people to pay to receive shipments."
           },
           "channels": [
@@ -846,8 +846,8 @@
         {
           "number": "112",
           "label": {
-            "ar": "الطوارئ الموحد للشرطة والإسعاف والإطفاء",
-            "en": "Unified emergency number for police, ambulance and fire"
+            "ar": "رقم الطوارئ الموحد للشرطة والإسعاف والإطفاء",
+            "en": "unified emergency number for police, ambulance and fire"
           },
           "source": "https://www.moi.gov.kw/main/sections/cyber-crime?culture=en",
           "verified": "2026-09-23",
@@ -858,7 +858,7 @@
         {
           "id": "fines-only-in-sahel",
           "text": {
-            "ar": "ترسل وزارة الداخلية إشعارات المخالفات المرورية عبر تطبيق سهل فقط، ولا ترسلها برسائل نصية.",
+            "ar": "ترسل وزارة الداخلية إشعارات المخالفات المرورية في تطبيق سهل وحده، ولا ترسلها في رسائل نصية.",
             "en": "The Ministry of Interior sends traffic violation notices only through the Sahel app, never by text message."
           },
           "channels": [

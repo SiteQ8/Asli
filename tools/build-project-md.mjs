@@ -122,7 +122,7 @@ export function buildText(lang) {
 
   heading(2, T("related.title"));
   paragraph(T("related.lead"));
-  for (const r of C.related) line(`- [${r.repo}](https://github.com/SiteQ8/${r.repo}): ${P(r.role)}`);
+  for (const r of C.related) line(`- [${P(r.name)}](https://github.com/SiteQ8/${r.repo}): ${P(r.role)}`);
   line();
   line("---");
   line();

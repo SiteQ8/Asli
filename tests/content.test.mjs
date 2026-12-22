@@ -19,7 +19,8 @@ const DIACRITICS = /[\u064B-\u0652\u0670]/;
 /* Latin words allowed inside Arabic text: product names, formats and standards. */
 const LATIN_ALLOWED = new Set([
   "GitHub", "Pages", "Actions", "Git", "MCP", "DNS", "TLS", "MIT", "CC", "BY",
-  "MEA", "Tech", "Watch", "ARY", "News", "example", "English"
+  "MEA", "Tech", "Watch", "ARY", "News", "example", "English",
+  "KWTCyberWatch", "PhishHunter"
 ]);
 
 /* Keys whose English value is deliberately written in Arabic: the language switch label. */
