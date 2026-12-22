@@ -69,7 +69,7 @@
     center.appendChild(node("circle", { r: 88.5, "class": "g-foil g-dots" }));
     center.appendChild(node("circle", { r: 78, "class": "g-foil g-thin" }));
     var word = node("text", { x: 0, y: -4, "class": "g-word", "text-anchor": "middle", "dominant-baseline": "central", direction: "rtl" });
-    word.textContent = "أَصْلي";
+    word.textContent = "أصلي";
     var latin = node("text", { x: 0, y: 40, "class": "g-latin", "text-anchor": "middle", "dominant-baseline": "central" });
     latin.textContent = "Asli";
     center.appendChild(word);

@@ -16,36 +16,36 @@
     skip: { ar: "انتقل إلى النموذج", en: "Skip to the form" },
     lang: { ar: "English", en: "العربية" },
     check: { ar: "افحص رسالة", en: "Check a message" },
-    help: { ar: "وقع الاحتيال بالفعل", en: "It already happened" },
-    home: { ar: "عن المشروع", en: "About the project" },
+    help: { ar: "تعرضت للاحتيال", en: "I was scammed" },
+    home: { ar: "الصفحة الرئيسية", en: "Home" },
     title: { ar: "أبلغ عن احتيال", en: "Report a scam" },
     lead: {
-      ar: "حوّل رسالة وصلتك إلى بلاغ يستفيد منه غيرك، إذ يفحصها أَصْلي ويحذف بياناتك الشخصية ثم يجهّز البلاغ لقائمة المراجعة.",
-      en: "Turn a message you received into a report that helps other people. Asli checks it, removes your own details, then prepares the report for the review queue."
+      ar: "اجعل الرسالة التي وصلتك بلاغا يستفيد منه غيرك، فيفحصها أصلي ويزيل بياناتك الشخصية ثم يجهز البلاغ للمراجعة.",
+      en: "Turn a message you received into a report that helps other people. Asli checks it, removes your own details, then prepares the report for review."
     },
     privacy: {
-      ar: "تُحذف بياناتك على جهازك قبل أن يغادر أي شيء، فالرقم المدني والآيبان وأرقام البطاقات والحسابات والبريد الإلكتروني تُزال تلقائيًا، وتبقى روابط الاحتيال وأرقامه لأنها الدليل نفسه.",
-      en: "Your details are removed on your device before anything leaves it. Civil ID, IBAN, card and account numbers and email addresses go automatically, while the scam's own links and numbers stay, because they are the evidence."
+      ar: "تزال بياناتك على جهازك قبل أن يخرج منه شيء، فيحذف الرقم المدني والآيبان وأرقام البطاقات والحسابات والبريد الإلكتروني، وتبقى روابط الاحتيال وأرقامه لأنها الدليل.",
+      en: "Your details are removed on your device before anything leaves it. Civil ID, IBAN, card and account numbers and email addresses go, while the scam's own links and numbers stay, because they are the evidence."
     },
     labelText: { ar: "الرسالة كما وصلتك", en: "The message as you received it" },
     placeholder: { ar: "الصق نص الرسالة هنا بأي لغة", en: "Paste the message here, in any language" },
     labelChannel: { ar: "كيف وصلتك", en: "How it reached you" },
-    labelFrom: { ar: "المرسل، إن كنت تعرفه", en: "The sender, if you know it" },
-    fromPlaceholder: { ar: "رقم أو اسم مرسل أو بريد إلكتروني", en: "A number, a sender name or an email address" },
+    labelFrom: { ar: "المرسل إن كنت تعرفه", en: "The sender, if you know it" },
+    fromPlaceholder: { ar: "رقم أو اسم أو بريد إلكتروني", en: "A number, a name or an email address" },
     labelSeen: { ar: "تاريخ وصولها", en: "When it arrived" },
-    prepare: { ar: "نظّف الرسالة وافحصها", en: "Clean it and check it" },
+    prepare: { ar: "أزل بياناتي وافحص الرسالة", en: "Remove my details and check it" },
     clear: { ar: "امسح", en: "Clear" },
-    empty: { ar: "الصق الرسالة أولًا.", en: "Paste the message first." },
+    empty: { ar: "الصق الرسالة أولا.", en: "Paste the message first." },
     loading: { ar: "يجري تحميل السجل", en: "Loading the registry" },
-    ready: { ar: "السجل جاهز: {bodies} جهة رسمية", en: "Registry ready: {bodies} official bodies" },
-    offline: { ar: "تعذّر تحميل السجل، ويمكنك إرسال البلاغ رغم ذلك.", en: "The registry could not be loaded. You can still send the report." },
-    verdict: { ar: "ما رأي أَصْلي", en: "What Asli makes of it" },
-    cleaned: { ar: "الرسالة بعد التنظيف", en: "The message after cleaning" },
-    removedTitle: { ar: "ما حُذف", en: "What was removed" },
-    removedNone: { ar: "لم يُعثر على بيانات شخصية تحتاج إلى حذف.", en: "No personal details were found that needed removing." },
+    ready: { ar: "في السجل {bodies} جهة رسمية", en: "{bodies} official bodies in the registry" },
+    offline: { ar: "تعذر تحميل السجل، ومع ذلك تستطيع إرسال البلاغ.", en: "The registry could not be loaded. You can still send the report." },
+    verdict: { ar: "الحكم", en: "Verdict" },
+    cleaned: { ar: "الرسالة بعد إزالة بياناتك", en: "The message without your details" },
+    removedTitle: { ar: "ما أزيل منها", en: "What was removed" },
+    removedNone: { ar: "لم توجد فيها بيانات شخصية تحتاج إلى إزالة.", en: "No personal details were found that needed removing." },
     kinds: {
-      civilId: { ar: "رقم مدني", en: "civil id" },
-      iban: { ar: "آيبان", en: "iban" },
+      civilId: { ar: "رقم مدني", en: "civil ID" },
+      iban: { ar: "آيبان", en: "IBAN" },
       card: { ar: "رقم بطاقة", en: "card number" },
       account: { ar: "رقم حساب", en: "account number" },
       email: { ar: "بريد إلكتروني", en: "email address" },
@@ -53,22 +53,22 @@
     },
     phonesTitle: { ar: "أرقام بقيت في النص", en: "Numbers kept in the text" },
     phonesLead: {
-      ar: "تبقى الأرقام لأنها دليل، فإن كان أحدها رقمك أنت فاضغط عليه ليُحذف.",
+      ar: "تبقى الأرقام لأنها دليل، فإن كان أحدها رقمك فاضغط عليه ليزال.",
       en: "Numbers are kept because they are evidence. If one of them is yours, tap it to remove it."
     },
     namesWarning: {
-      ar: "راجع النص بنفسك قبل الإرسال، فالأسماء والعناوين لا يمكن رصدها آليًا.",
-      en: "Read the text yourself before sending. Names and addresses cannot be detected automatically."
+      ar: "راجع النص بنفسك قبل الإرسال، فالأداة لا تتعرف على الأسماء والعناوين.",
+      en: "Read the text yourself before sending, because the tool does not recognise names and addresses."
     },
-    copy: { ar: "انسخ النص النظيف", en: "Copy the clean text" },
-    copied: { ar: "نُسخ", en: "Copied" },
+    copy: { ar: "انسخ النص", en: "Copy the text" },
+    copied: { ar: "تم النسخ", en: "Copied" },
     send: { ar: "افتح البلاغ على GitHub", en: "Open the report on GitHub" },
     sendNote: {
-      ar: "يفتح نموذجًا معبّأً على GitHub، ولن يُرسل شيء حتى تضغط أنت على زر الإرسال هناك، والبلاغ علني.",
+      ar: "يفتح نموذجا معبأ على GitHub، ولا يرسل شيء حتى تضغط أنت زر الإرسال هناك، والبلاغ يراه الجميع.",
       en: "This opens a prefilled form on GitHub. Nothing is sent until you press submit there, and the report is public."
     },
     noAccount: {
-      ar: "إن لم يكن لديك حساب على GitHub فانسخ النص وأرسله إلى بنكك أو إلى وزارة الداخلية مباشرة.",
+      ar: "إن لم يكن لك حساب على GitHub فانسخ النص وأرسله إلى بنكك أو إلى وزارة الداخلية مباشرة.",
       en: "If you do not have a GitHub account, copy the text and send it to your bank or to the Ministry of Interior directly."
     },
     urgent: {
@@ -78,14 +78,14 @@
     vListed: { ar: "احتيال مؤكد", en: "Confirmed scam" },
     vImpersonation: { ar: "انتحال صفة", en: "Impersonation" },
     vOfficial: { ar: "قناة رسمية", en: "Official channel" },
-    vUnverified: { ar: "غير موثّق", en: "Unverified" },
+    vUnverified: { ar: "غير مؤكدة", en: "Unverified" },
     footer: {
-      ar: "أَصْلي مشروع مفتوح المصدر من علي العنزي، ولا يُدرج شيء إلا بموافقة مراجعَين مع أدلته.",
-      en: "Asli is an open-source project by Ali AlEnezi. Nothing is listed without two reviewers and stored evidence."
+      ar: "أصلي من عمل علي العنزي، ولا يدخل قائمة الاحتيال شيء إلا بموافقة مراجعين اثنين وأدلة محفوظة.",
+      en: "Asli is by Ali AlEnezi. Nothing enters the scam list without two reviewers and stored evidence."
     },
-    privacyDoc: { ar: "إشعار الخصوصية", en: "Privacy notice" },
+    privacyDoc: { ar: "الخصوصية", en: "Privacy" },
     policy: { ar: "سياسة الإدراج", en: "Listing policy" },
-    source: { ar: "الشيفرة المصدرية", en: "Source code" }
+    source: { ar: "الشيفرة على GitHub", en: "Code on GitHub" }
   };
 
   var CHANNELS = [
@@ -124,10 +124,6 @@
     return map ? text.replace(/\{(\w+)\}/g, function (w, k) { return k in map ? map[k] : w; }) : text;
   }
 
-  function num(value) {
-    return lang === "ar" ? String(value).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }) : String(value);
-  }
-
   function h(tag, props, children) {
     var n = doc.createElement(tag);
     Object.keys(props || {}).forEach(function (k) {
@@ -158,7 +154,7 @@
       .then(function (d) {
         state.bodies = d.bodies || [];
         node.classList.remove("is-warn");
-        node.textContent = t("ready", { bodies: num(officialCount()) });
+        node.textContent = t("ready", { bodies: officialCount() });
       })
       .catch(function () {
         node.classList.add("is-warn");
@@ -219,7 +215,7 @@
 
     var removedKinds = Object.keys(cleaned.removed);
     var removedLine = removedKinds.length
-      ? removedKinds.map(function (k) { return num(cleaned.removed[k]) + " " + (T.kinds[k] ? T.kinds[k][lang] : k); }).join(lang === "ar" ? "، " : ", ")
+      ? removedKinds.map(function (k) { return (T.kinds[k] ? T.kinds[k][lang] : k) + (cleaned.removed[k] > 1 ? " (" + cleaned.removed[k] + ")" : ""); }).join(lang === "ar" ? "، " : ", ")
       : t("removedNone");
 
     var phoneChips = cleaned.phones.map(function (number) {
@@ -298,14 +294,14 @@
   function applyLang() {
     doc.documentElement.setAttribute("lang", lang);
     doc.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    doc.title = t("title") + " | " + (lang === "ar" ? "أَصْلي" : "Asli");
+    doc.title = t("title") + " | " + (lang === "ar" ? "أصلي" : "Asli");
     doc.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.getAttribute("data-t")); });
     doc.querySelectorAll("[data-t-placeholder]").forEach(function (n) { n.setAttribute("placeholder", t(n.getAttribute("data-t-placeholder"))); });
     doc.querySelectorAll("[data-t-aria]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-t-aria"))); });
     doc.getElementById("lang").setAttribute("lang", lang === "ar" ? "en" : "ar");
     renderChannels();
     if (state.last) render();
-    if (state.bodies.length) doc.getElementById("dataState").textContent = t("ready", { bodies: num(officialCount()) });
+    if (state.bodies.length) doc.getElementById("dataState").textContent = t("ready", { bodies: officialCount() });
   }
 
   doc.getElementById("lang").addEventListener("click", function () {

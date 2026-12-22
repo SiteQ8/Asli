@@ -22,10 +22,9 @@ anything that requires access to a maintainer's account or device.
 
 ## What Asli does on its own side
 
-- Releases are signed and versioned, and the data files are rebuilt from source
-  by a workflow rather than uploaded by hand.
+- The data files are rebuilt from source by a workflow, not uploaded by hand.
 - Two approvals are needed before anything is listed in the feed.
 - The site is static, with no server, no database and no user accounts, so there
   is no login to steal and no data store to breach.
-- Dependencies are deliberately near zero: the site ships plain HTML, CSS and
-  JavaScript, and the tests run on the Node standard library alone.
+- The site is plain HTML, CSS and JavaScript with no dependencies, and the tests
+  run on the Node standard library alone.

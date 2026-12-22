@@ -1,7 +1,7 @@
 /*
   Content tests. Run with: node --test
   They fail the build on broken translations, drifting numbers, Arabic punctuation
-  mistakes, Unicode dashes, stale generated files and dishonest demo logic.
+  mistakes, Unicode dashes, stale files and a demo that does not match the checker.
 */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -11,17 +11,15 @@ import { ROOT, read, loadContent, loadChecker, brandsIn } from "../tools/lib.mjs
 import { readRegistry } from "../tools/build-data.mjs";
 import { buildText, FILES } from "../tools/build-project-md.mjs";
 
-const { C, E } = loadContent();
+const { C } = loadContent();
 
 const ARABIC_LETTERS = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
-const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const DIACRITICS = /[\u064B-\u0652\u0670]/;
 
 /* Latin words allowed inside Arabic text: product names, formats and standards. */
 const LATIN_ALLOWED = new Set([
-  "GitHub", "Pages", "Actions", "Git", "SiteQ8", "MCP", "REST", "JSON", "CSV", "hosts",
-  "AdGuard", "DNS", "RPZ", "STIX", "MISP", "TLS", "MIT", "CC", "BY", "Chromium", "Firefox",
-  "CertStream", "OpenSquat", "KWTCyberWatch", "MEA", "Tech", "Watch", "ARY", "News",
-  "example", "English"
+  "GitHub", "Pages", "Actions", "Git", "MCP", "DNS", "TLS", "MIT", "CC", "BY",
+  "MEA", "Tech", "Watch", "ARY", "News", "example", "English"
 ]);
 
 /* Keys whose English value is deliberately written in Arabic: the language switch label. */
@@ -51,9 +49,7 @@ const ALL = pairs();
 function numbersIn(text) {
   let s = text.replace(/\{\w+\}/g, " ");
   s = s.replace(/[A-Za-z][A-Za-z0-9]*[0-9][A-Za-z0-9]*/g, " ");
-  s = s.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
-  s = s.replace(/٫/g, ".");
-  s = s.replace(/(\d)[٬,](?=\d{3}(?!\d))/g, "$1");
+  s = s.replace(/(\d),(?=\d{3}(?!\d))/g, "$1");
   return (s.match(/\d+(?:\.\d+)?/g) || []).map((n) => String(Number(n))).sort();
 }
 
@@ -73,7 +69,7 @@ function trackedFiles(dir = ROOT) {
 }
 
 test("every text has a non-empty Arabic and English value and nothing else", () => {
-  assert.ok(ALL.length > 200, `expected many text pairs, found ${ALL.length}`);
+  assert.ok(ALL.length > 120, `expected many text pairs, found ${ALL.length}`);
   for (const { path, pair } of ALL) {
     assert.deepEqual(Object.keys(pair).sort(), ["ar", "en"], `${path} must have exactly ar and en`);
     for (const lang of ["ar", "en"]) {
@@ -95,17 +91,18 @@ test("templates keep the same placeholders in both languages", () => {
   }
 });
 
-test("Arabic text uses Arabic punctuation and digits, with a period only at the end", () => {
+test("Arabic text has no diacritics, Western digits, Arabic punctuation and a period only at the end", () => {
   for (const { path, pair } of ALL) {
     const ar = pair.ar;
     if (!ARABIC_LETTERS.test(ar)) continue;
-    assert.doesNotMatch(ar, /[,;?%]/, `${path}: use Arabic punctuation (، ؛ ؟ ٪) instead of Latin marks`);
+    assert.doesNotMatch(ar, DIACRITICS, `${path}: write Arabic without diacritics`);
+    assert.doesNotMatch(ar, /[٠-٩؛]/, `${path}: use digits such as 2026, and join clauses instead of a semicolon`);
+    assert.doesNotMatch(ar, /[,;?%]/, `${path}: use the Arabic comma and question mark, and write بالمئة`);
     const withoutTokens = ar
       .replace(/[A-Za-z][A-Za-z0-9]*[\s\u00A0]+\d+(?:\.\d+)?/g, "")
       .replace(/[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)+/g, "");
     const inner = withoutTokens.trim().replace(/\.$/, "");
-    assert.ok(!inner.includes("."), `${path}: a period appears in the middle of the Arabic text; link clauses with و، ف، ثم، لكن، إذ, and keep the period for the end`);
-    assert.doesNotMatch(withoutTokens.replace(/[A-Za-z][A-Za-z0-9]*/g, ""), /[0-9]/, `${path}: use Arabic-Indic digits in Arabic text`);
+    assert.ok(!inner.includes("."), `${path}: a period appears in the middle of the Arabic text; link clauses with و، ف، ثم، لكن, and keep the period for the end`);
   }
 });
 
@@ -194,47 +191,25 @@ test("demo links point only at official domains or the reserved example domain",
   }
 });
 
-test("the chosen project ranks first with the default weights", () => {
-  const weights = Object.fromEntries(C.criteria.map((c) => [c.id, c.weight]));
-  const ranked = E.rank(C.candidates, weights, C.criteria);
-  assert.equal(ranked[0].id, C.chosen);
-  assert.ok(ranked[0].score > ranked[1].score, "the default ranking must not be a tie");
-});
-
-test("the matrix is not rigged: weighting only feasibility changes the winner", () => {
-  const weights = Object.fromEntries(C.criteria.map((c) => [c.id, c.id === "feas" ? 1 : 0]));
-  assert.notEqual(E.rank(C.candidates, weights, C.criteria)[0].id, C.chosen);
-});
-
-test("scores and weights are well formed", () => {
-  for (const c of C.criteria) {
-    assert.ok(Number.isInteger(c.weight) && c.weight >= 0 && c.weight <= 10, `weight ${c.id}`);
-  }
-  for (const cand of C.candidates) {
-    for (const k of C.criteria) {
-      const v = cand.scores[k.id];
-      assert.ok(Number.isInteger(v) && v >= 1 && v <= 5, `${cand.id}.${k.id} must be an integer from 1 to 5`);
-    }
-    assert.deepEqual(Object.keys(cand.scores).sort(), C.criteria.map((k) => k.id).sort(), `${cand.id} scores`);
-  }
-});
-
-test("ids are unique and phases run in order", () => {
+test("ids, files and related tools are listed once", () => {
   const unique = (list, label) => assert.equal(new Set(list).size, list.length, `duplicate ${label}`);
   unique(C.demo.samples.map((s) => s.id), "sample ids");
-  unique(C.lanes.flatMap((l) => l.nodes.map((n) => n.id)), "architecture node ids");
-  unique(C.reuse.map((r) => r.repo), "reused repositories");
-  unique(C.candidates.map((c) => c.id), "candidate ids");
-  assert.deepEqual(C.phases.map((p) => p.n), C.phases.map((p, i) => i));
+  unique(C.stages.map((s) => s.id), "stage ids");
+  unique(C.trust.map((t) => t.id), "rule ids");
+  unique(C.related.map((r) => r.repo), "related tools");
+  unique(C.files.flatMap((f) => f.names), "files");
 });
 
-test("architecture reuses only repositories listed in the reuse section", () => {
-  const listed = new Set(C.reuse.map((r) => r.repo));
-  for (const lane of C.lanes) {
-    for (const n of lane.nodes) {
-      for (const repo of n.reuses) assert.ok(listed.has(repo), `${n.id} reuses unlisted ${repo}`);
-    }
-  }
+test("the page lists every data file that is published, and no other", () => {
+  const published = readdirSync(join(ROOT, "docs/data")).sort();
+  assert.deepEqual(C.files.flatMap((f) => f.names).sort(), published);
+});
+
+test("the counts on the page are the counts in the registry", () => {
+  const bodies = readRegistry();
+  const official = bodies.filter((b) => !b.sample).length;
+  const samples = bodies.filter((b) => b.sample).length;
+  assert.deepEqual(numbersIn(C.t["hero.status"].en), [String(official), String(samples)].sort());
 });
 
 test("every external link uses https", () => {
@@ -260,6 +235,14 @@ test("the page uses every text key and only keys that exist", () => {
   const literals = new Set([...(html + app + builder).matchAll(/"([a-z]+\.[A-Za-z]+)"/g)].map((m) => m[1]));
   attrKeys.forEach((k) => literals.add(k));
   for (const k of keys) assert.ok(literals.has(k), `text key ${k} is never used`);
+});
+
+test("the words written into the page are the Arabic of the content file", () => {
+  const html = read("docs/index.html");
+  const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+  const written = [...html.matchAll(/data-t="([^"]+)"[^>]*>([^<]*)</g)];
+  assert.ok(written.length > 30);
+  for (const [, key, text] of written) assert.equal(unescape(text), C.t[key].ar, `docs/index.html differs from ${key}`);
 });
 
 test("the index links to every section and nothing else", () => {

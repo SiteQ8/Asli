@@ -33,7 +33,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -68,7 +68,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -139,7 +139,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -173,7 +173,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -210,7 +210,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -243,7 +243,7 @@
         {
           "number": "1234567",
           "label": {
-            "ar": "رقم تجريبي وليس خطًا حقيقيًا",
+            "ar": "رقم تجريبي وليس خطا حقيقيا",
             "en": "Sample number, not a real line"
           },
           "source": "https://demobank-a.example/contact",
@@ -326,7 +326,7 @@
         {
           "number": "1111111",
           "label": {
-            "ar": "رقم تجريبي وليس خطًا حقيقيًا",
+            "ar": "رقم تجريبي وليس خطا حقيقيا",
             "en": "Sample number, not a real line"
           },
           "source": "https://demobank-b.example/contact",
@@ -336,7 +336,7 @@
         {
           "number": "20000000",
           "label": {
-            "ar": "رقم تجريبي وليس خطًا حقيقيًا",
+            "ar": "رقم تجريبي وليس خطا حقيقيا",
             "en": "Sample number, not a real line"
           },
           "source": "https://demobank-b.example/contact",
@@ -456,7 +456,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -490,7 +490,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -524,7 +524,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -562,7 +562,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -596,7 +596,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -630,7 +630,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -666,7 +666,7 @@
         {
           "id": "no-shipment-fees",
           "text": {
-            "ar": "لا ترسل وزارة المواصلات رسائل أو بريدًا إلكترونيًا تطلب فيه دفع رسوم لاستلام الشحنات.",
+            "ar": "لا ترسل وزارة المواصلات رسائل أو بريدا إلكترونيا تطلب فيه دفع رسوم لاستلام الشحنات.",
             "en": "The Ministry of Communications never sends messages or emails asking people to pay to receive shipments."
           },
           "channels": [
@@ -700,7 +700,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -734,7 +734,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -768,7 +768,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -802,7 +802,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -836,7 +836,7 @@
         {
           "number": "97283939",
           "label": {
-            "ar": "إدارة مكافحة الجرائم الإلكترونية، هاتفًا أو واتساب",
+            "ar": "إدارة مكافحة الجرائم الإلكترونية، هاتفا أو واتساب",
             "en": "Electronic and Cyber Crime Combating Department, by phone or WhatsApp"
           },
           "source": "https://www.moi.gov.kw/main/sections/cyber-crime?culture=en",
@@ -890,7 +890,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -924,7 +924,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -958,7 +958,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -992,7 +992,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -1058,7 +1058,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -1093,7 +1093,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -1128,7 +1128,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     },
@@ -1162,7 +1162,7 @@
       ],
       "verified": "2026-09-23",
       "note": {
-        "ar": "تُفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم تُوثَّق بعد.",
+        "ar": "تفحص النطاقات بالتحقق من استجابتها على HTTPS في تاريخ التحقق المذكور، أما أسماء المرسلين والخطوط الساخنة فلم توثق بعد.",
         "en": "Domains are checked by confirming they resolve and answer over HTTPS on the verification date. Sender names and hotlines are not documented yet."
       }
     }

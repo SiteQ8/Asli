@@ -27,7 +27,7 @@
     {
       "number": "1234567",
       "label": {
-        "ar": "رقم تجريبي وليس خطًا حقيقيًا",
+        "ar": "رقم تجريبي وليس خطا حقيقيا",
         "en": "Sample number, not a real line"
       },
       "source": "https://demobank-a.example/contact",

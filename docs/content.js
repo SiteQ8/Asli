@@ -1,10 +1,10 @@
 /*
   Asli content.
 
-  Every word on the site and in PROJECT.md and PROJECT.ar.md comes from this file.
+  Every word on the home page and in PROJECT.md and PROJECT.ar.md comes from this file.
   Each text is a pair with an Arabic (ar) and an English (en) value.
-  tests/content.test.mjs enforces completeness, number parity between the two
-  languages, Arabic punctuation and language purity, so a broken pair fails the build.
+  tests/content.test.mjs checks that both are there, that numbers match in the two
+  languages, and that the Arabic punctuation is right.
 */
 (function (root) {
   "use strict";
@@ -14,16 +14,15 @@
     published: "2026-09-23",
     site: "https://asli.3li.info/",
     repo: "https://github.com/SiteQ8/Asli",
-    chosen: "asli",
 
     t: {
       "meta.title": {
-        ar: "أَصْلي | درع الكويت المفتوح ضد الاحتيال",
+        ar: "أصلي | درع الكويت في وجه الاحتيال",
         en: "Asli | Kuwait's open scam shield"
       },
       "meta.description": {
-        ar: "أَصْلي سجل مفتوح المصدر للقنوات الرسمية الأصلية في الكويت وتغذية مُراجَعة بروابط الاحتيال وأرقامه، يستطيع الجميع أن يتحقق منها ويعيد استخدامها مجانًا.",
-        en: "Asli: an open-source registry of Kuwait's genuine official channels and a reviewed feed of scam links and numbers that anyone can check and reuse for free."
+        ar: "سجل موثق للقنوات الرسمية في الكويت تقارن به أي رسالة تصلك، وقائمة بروابط الاحتيال وأرقامه لا يدخلها شيء قبل مراجعته.",
+        en: "A checked registry of Kuwait's official channels to compare any message with, and a scam list that nothing enters before it is reviewed."
       },
 
       "nav.skip": { ar: "انتقل إلى المحتوى", en: "Skip to the content" },
@@ -31,47 +30,44 @@
       "nav.langLabel": { ar: "اعرض الصفحة بالإنجليزية", en: "Show this page in Arabic" },
       "nav.check": { ar: "افحص رسالة", en: "Check a message" },
       "nav.report": { ar: "أبلغ عن احتيال", en: "Report a scam" },
-      "nav.help": { ar: "وقع الاحتيال بالفعل", en: "It already happened" },
-      "nav.repo": { ar: "المصدر على GitHub", en: "Source on GitHub" },
+      "nav.help": { ar: "تعرضت للاحتيال", en: "I was scammed" },
       "nav.index": { ar: "في هذه الصفحة", en: "On this page" },
 
-      "hero.kicker": {
-        ar: "الإصدار ٠٫٤، سبتمبر ٢٠٢٦، السجل يضم ٢٣ جهة رسمية و٣ جهات تجريبية وهمية وصفحة الفحص تعمل دون اتصال، وتبقى تغذية الاحتيال فارغة حتى أول إدراج مُراجَع",
-        en: "Version 0.4, September 2026. The registry holds 23 official bodies and 3 fictional sample bodies, the check page works with no connection, and the scam feed stays empty until the first reviewed listing"
-      },
       "hero.title": { ar: "هل هذه الرسالة أصلية؟", en: "Is this message genuine?" },
       "hero.lead": {
-        ar: "يحمي أَصْلي الناس في الكويت من الاحتيال بدرعٍ مفتوح المصدر يراجعه المجتمع، إذ ينشر سجلًا موثّقًا لكل قناة رسمية أصلية وتغذيةً حيّة بروابط الاحتيال وأرقامه المؤكَّدة، فيستطيع أي شخص أن يتحقق من رسالة في ثوانٍ، ويستطيع أي بنك أو شركة اتصالات أو تطبيق أن يربطه بخدماته.",
-        en: "Asli is an open, community-reviewed shield against scams in Kuwait. It publishes a verified registry of every genuine official channel and a live feed of confirmed scam links and numbers, so anyone can check a message in seconds and any bank, telco or app can plug it in."
+        ar: "تصلك رسالة باسم وزارة أو هيئة أو شركة توصيل ولا تدري إن كانت منها، فيقارنها أصلي بالقنوات الرسمية لتلك الجهة ويبين لك ما طابقها وما خالفها.",
+        en: "A message arrives in the name of a ministry, a regulator or a courier and you cannot tell whether they sent it. Asli compares it with that body's official channels and shows you what matches and what does not."
       },
       "hero.name": {
-        ar: "تعني كلمة أَصْلي بالعربية الحقيقيَّ غير المزيَّف، وتحمل الكلمة نفسها المعنى ذاته في الهندية والأردية.",
-        en: "Asli means genuine in Arabic, and the same word means the same thing in Hindi and Urdu."
+        ar: "الأصلي هو الحقيقي غير المزيف، وللكلمة المعنى نفسه في الهندية والأردية.",
+        en: "Asli means genuine in Arabic, and the word has the same meaning in Hindi and Urdu."
       },
-      "hero.ctaCheck": { ar: "افحص رسالة الآن", en: "Check a message now" },
-      "hero.ctaStart": { ar: "ابدأ من المشكلة", en: "Start with the problem" },
-      "hero.ctaDemo": { ar: "شاهد فحص رسالة", en: "See a message checked" },
+      "hero.ctaCheck": { ar: "افحص رسالة", en: "Check a message" },
+      "hero.ctaDemo": { ar: "شاهد مثالا", en: "See an example" },
+      "hero.already": {
+        ar: "إن كنت قد دفعت أو أرسلت رمز التحقق فابدأ بخطوات الساعة الأولى",
+        en: "If you have already paid or sent a code, start with the steps for the first hour"
+      },
+      "hero.status": {
+        ar: "في السجل اليوم 23 جهة رسمية ومعها 3 جهات وهمية للتجربة، أما قائمة الاحتيال فتبقى فارغة إلى أن يعتمد أول إدراج بأدلته.",
+        en: "The registry holds 23 official bodies today, with 3 invented ones for trying the tool. The scam list stays empty until the first listing is approved with its evidence."
+      },
       "hero.langs": {
-        ar: "السؤال نفسه باللغات السبع الأولى التي سيتحدث بها أَصْلي",
-        en: "The same question in the first seven languages Asli will speak"
+        ar: "السؤال نفسه بسبع من اللغات التي يتحدث بها الناس في الكويت",
+        en: "The same question in seven of the languages people speak in Kuwait"
       },
       "hero.seal": {
-        ar: "ختم زخرفي على طريقة طباعة الأوراق النقدية يتوسطه اسم أَصْلي",
-        en: "A banknote style guilloche seal with the Asli wordmark"
+        ar: "ختم زخرفي على طريقة طباعة الأوراق النقدية وفي وسطه كلمة أصلي",
+        en: "A seal drawn like the line work on a banknote, with the word Asli at its centre"
       },
 
       "sec.problem": { ar: "المشكلة", en: "The problem" },
       "sec.idea": { ar: "الفكرة", en: "The idea" },
-      "sec.demo": { ar: "العرض التوضيحي", en: "See it work" },
+      "sec.demo": { ar: "مثال على الفحص", en: "An example" },
       "sec.how": { ar: "كيف يعمل", en: "How it works" },
-      "sec.why": { ar: "لماذا هذا المشروع", en: "Why this project" },
-      "sec.roadmap": { ar: "خارطة الطريق", en: "Roadmap" },
-      "sec.reuse": { ar: "البناء على ما سبق", en: "Built on SiteQ8" },
-      "sec.trust": { ar: "الثقة والحوكمة", en: "Trust and governance" },
-      "sec.measures": { ar: "مقاييس النجاح", en: "Measures of success" },
-      "sec.risks": { ar: "المخاطر", en: "Risks" },
-      "sec.serves": { ar: "لمن نبنيه", en: "Who it serves" },
-      "sec.next": { ar: "الأسبوعان الأولان", en: "The first two weeks" },
+      "sec.trust": { ar: "قواعد النشر", en: "Rules for listing" },
+      "sec.data": { ar: "البيانات", en: "The data" },
+      "sec.related": { ar: "أدوات في الموضوع", en: "Related tools" },
 
       "common.source": { ar: "المصدر", en: "Source" },
       "common.and": { ar: " و", en: " and " },
@@ -82,206 +78,151 @@
         en: "Scams reach everyone in Kuwait, in every language"
       },
       "problem.lead": {
-        ar: "تستند الأدلة أدناه إلى بيانات رسمية وتقارير منشورة، ويرتبط كل سطر منها بمصدره.",
-        en: "The evidence below comes from official statements and published reports. Each line links to its source."
+        ar: "هذه الأرقام من بيانات رسمية وتقارير منشورة، ومع كل سطر مصدره.",
+        en: "These figures come from official statements and published reports, each with its source."
       },
-      "problem.analysisLabel": { ar: "تحليلنا", en: "Our analysis" },
+      "problem.analysisLabel": { ar: "ما ينقصنا", en: "What is missing" },
       "problem.analysis": {
-        ar: "تنقص الكويتَ طبقةٌ عامة تستطيع الآلات قراءتها، تبيّن القنوات الأصلية وروابط الاحتيال المؤكدة وما لا تطلبه أي جهة رسمية منك أبدًا، لأن التحذيرات تنتقل اليوم صورًا على وسائل التواصل بلغة أو لغتين، فلا يمكن ربطها بتطبيق بنك أو مرشّح شركة اتصالات أو متصفح.",
-        en: "What is missing is a public layer that machines can read: which channels are genuine, which links are confirmed scams, and what each official body will never ask you to do. Today warnings travel as images on social media in one or two languages, so they cannot be plugged into a bank app, a telco filter or a browser."
+        ar: "ينقص الكويت سجل يقرؤه البرنامج كما يقرؤه الإنسان، فيه القنوات الأصلية وروابط الاحتيال المؤكدة وما لا تطلبه منك أي جهة رسمية، فالتحذيرات تنتشر اليوم صورا في وسائل التواصل بلغة أو لغتين ولا يستفيد منها تطبيق بنك ولا متصفح.",
+        en: "Kuwait lacks a record that software can read as easily as people: which channels are genuine, which links are confirmed scams, and what no official body will ever ask of you. Today warnings travel as pictures on social media in one or two languages, so neither a bank app nor a browser can use them."
       },
 
-      "idea.title": {
-        ar: "تحقّق من الأصلي ولا تكتفِ بملاحقة المزيّف",
-        en: "Verify the genuine, not only chase the fake"
-      },
+      "idea.title": { ar: "ابدأ من الأصلي", en: "Start from the genuine" },
       "idea.lead": {
-        ar: "لا تنفد نطاقات الاحتيال، بينما تبقى القنوات الرسمية في الكويت محدودة ومعروفة، لذا ينشر أَصْلي القائمتين معًا ويبدأ كل فحص من قائمة الأصلي.",
-        en: "Scam domains never run out, but Kuwait's official channels are few and knowable. Asli publishes both lists and starts every check from the genuine one."
+        ar: "نطاقات الاحتيال لا تنتهي، أما القنوات الرسمية في الكويت فقليلة ومعروفة، لذلك يبدأ كل فحص من قائمة الأصلي ثم ينظر في قائمة المزيف.",
+        en: "Scam domains never run out, while Kuwait's official channels are few and known. So every check starts from the list of genuine channels and only then looks at the list of fakes."
       },
-      "idea.blockTitle": { ar: "قائمة الحظر وحدها", en: "A blocklist alone" },
-      "idea.regTitle": { ar: "السجل أولًا", en: "Registry first" },
-      "idea.openTitle": { ar: "لماذا يجب أن يكون مفتوح المصدر", en: "Why it must be open source" },
-      "idea.localTitle": { ar: "ما تغفله أدوات الفحص العالمية", en: "What global checkers miss" },
+      "idea.blockTitle": { ar: "قائمة حجب وحدها", en: "A blocklist alone" },
+      "idea.regTitle": { ar: "قائمة الأصلي أولا", en: "The genuine list first" },
+      "idea.openTitle": { ar: "لماذا ننشر الشيفرة والبيانات", en: "Why the code and the data are public" },
+      "idea.localTitle": { ar: "ما لا تعرفه أدوات الفحص العالمية", en: "What global checkers do not know" },
       "idea.local": {
-        ar: "لا تعرف أدوات الفحص العالمية أن وزارة الداخلية لا ترسل المخالفات المرورية برسائل نصية، ولا أن البنوك الكويتية لا تطلب رمز التحقق أبدًا، ولا كيف تبدو رسالة المخالفة المزيفة بالعربية أو المالايالامية أو التاغالوغية، لذا بُني أَصْلي حول هذه المعرفة المحلية.",
-        en: "Global scam checkers do not know that the Ministry of Interior never sends traffic fines by text message, that Kuwaiti banks never ask for your one-time code, or how a fake fine reads in Arabic, Malayalam or Tagalog. Asli is built around that local knowledge."
+        ar: "لا تعرف أدوات الفحص العالمية أن وزارة الداخلية لا ترسل المخالفات في رسائل نصية، ولا أن البنوك لا تطلب رمز التحقق من أحد، ولا أي النطاقات التي تبدو كويتية هو الأصلي، وعلى هذه المعرفة المحلية يقوم أصلي.",
+        en: "Global checkers do not know that the Ministry of Interior never sends fines by text message, that banks never ask anyone for a one-time code, or which of the domains that look Kuwaiti is the real one. Asli is built on that local knowledge."
       },
 
-      "demo.title": { ar: "شاهد فحص رسالة", en: "See a message checked" },
+      "demo.title": { ar: "مثال على الفحص", en: "A message, checked" },
       "demo.lead": {
-        ar: "اختر نموذجًا ليقرأه أَصْلي كما سيقرؤه المدقق في المرحلة ١، فيستخرج الروابط والادعاءات ثم يقارنها بالسجل ويشرح الحكم.",
-        en: "Pick a sample. Asli reads it the way the Phase 1 checker will: it pulls out links and claims, compares them with the registry and explains the verdict."
-      },
-      "demo.note": {
-        ar: "تأتي النماذج للتوضيح فقط، وتستخدم روابطها النطاق المحجوز example فلا تؤدي إلى أي مكان عدا النطاق الرسمي في نموذج سهل، ويعمل العرض بالمحرك نفسه والسجل نفسه اللذين تعمل بهما صفحة الفحص.",
-        en: "The samples are illustrative. Their links use the reserved example domain and lead nowhere, apart from the official domain in the Sahel sample. The demo runs on the same checker and the same registry as the check page."
+        ar: "اختر رسالة ليقرأها أصلي أمامك، فيستخرج روابطها ومن تدعي أنها منه ثم يقارن ذلك بالسجل ويبين سبب الحكم.",
+        en: "Pick a message and watch Asli read it: the links, who it claims to be from, how that compares with the registry, and the reason for the verdict."
       },
       "demo.notice": {
-        ar: "بيانات تجريبية: الرسائل في هذا العرض عينات ثابتة مضمّنة في الشيفرة لتوضيح طريقة عمل الأداة فقط، أما الفحوص فتجري فعليًا بالمحرك الحقيقي والسجل الحقيقي، وتأتي البنوك وشركات الاتصالات في السجل جهات وهمية لذلك كل علاماتها ونطاقاتها وأرقامها مختلقة.",
-        en: "Demo data: the messages in this demo are hardcoded samples that only show how the tool works. The checks themselves run live on the real checker and registry. The banks and telcos in the registry are fictional sample bodies, so every brand, domain and number in them is invented."
+        ar: "الرسائل هنا مكتوبة للعرض وروابطها على النطاق المحجوز example عدا نطاق وزارة الداخلية في مثال سهل، أما الفحص فيجري فعلا بالمحرك والسجل اللذين تعمل بهما صفحة الفحص، والبنوك وشركات الاتصالات في السجل وهمية فأسماؤها ونطاقاتها وأرقامها مختلقة.",
+        en: "Demo data: these messages were written for the page, and their links use the reserved example domain, apart from the ministry's own domain in the Sahel sample. The check itself is real and runs on the same code and the same registry as the check page. The banks and telcos in the registry are fictional, so their names, domains and numbers are invented."
       },
-      "demo.samples": { ar: "النماذج", en: "Samples" },
+      "demo.samples": { ar: "الرسائل", en: "Messages" },
       "demo.from": { ar: "المرسل", en: "From" },
-      "demo.channel": { ar: "القناة", en: "Channel" },
-      "demo.checks": { ar: "الفحوص", en: "Checks" },
+      "demo.channel": { ar: "وصلت في", en: "Arrived by" },
+      "demo.checks": { ar: "ما فحصه أصلي", en: "What Asli checked" },
       "demo.verdict": { ar: "الحكم", en: "Verdict" },
-      "demo.todo": { ar: "ما الذي تفعله", en: "What to do" },
-      "demo.loading": { ar: "يجري تحميل السجل الحقيقي", en: "Loading the real registry" },
+      "demo.todo": { ar: "ماذا تفعل", en: "What to do" },
+      "demo.loading": { ar: "يجري تحميل السجل", en: "Loading the registry" },
       "demo.offline": {
-        ar: "تعذّر تحميل السجل، وتعمل صفحة الفحص نفسها بالطريقة ذاتها حين يتوفر الاتصال.",
-        en: "The registry could not be loaded. The check page works the same way once a connection is back."
+        ar: "تعذر تحميل السجل، فأعد المحاولة حين يعود الاتصال.",
+        en: "The registry could not be loaded. Try again once the connection is back."
       },
 
-      "step.read": { ar: "القراءة", en: "Read" },
+      "step.read": { ar: "القراءة", en: "Reading" },
       "step.registry": { ar: "السجل", en: "Registry" },
       "step.lookalike": { ar: "التشابه", en: "Lookalike" },
-      "step.policy": { ar: "سياسة القناة", en: "Channel policy" },
-      "step.pressure": { ar: "الضغط", en: "Pressure" },
+      "step.policy": { ar: "طريقة التواصل", en: "How they contact people" },
+      "step.pressure": { ar: "الاستعجال", en: "Pressure" },
 
       "status.flag": { ar: "تحذير", en: "Warning" },
       "status.pass": { ar: "سليم", en: "Clear" },
       "status.info": { ar: "معلومة", en: "Note" },
       "status.none": { ar: "لا ينطبق", en: "Not applicable" },
 
-      "f.links": { ar: "استخرجنا الروابط التالية: {links}.", en: "Links found: {links}." },
-      "f.noLinks": { ar: "لا توجد روابط في الرسالة.", en: "No links in the message." },
-      "f.claim": { ar: "تدّعي الرسالة أنها صادرة عن {entity}.", en: "It claims to come from {entity}." },
+      "f.links": { ar: "في الرسالة هذه الروابط: {links}", en: "Links in the message: {links}" },
+      "f.noLinks": { ar: "لا روابط في الرسالة.", en: "There are no links in the message." },
+      "f.claim": { ar: "تقول الرسالة إنها من {entity}.", en: "It says it comes from {entity}." },
       "f.noClaim": { ar: "لا تذكر الرسالة أي جهة رسمية.", en: "It does not name an official body." },
       "f.regMiss": {
-        ar: "لا يرد النطاق {host} في قيد {entity} بالسجل، إذ يذكر القيد {official}.",
-        en: "{host} is not in the registry entry for {entity}, which lists {official}."
+        ar: "النطاق {host} ليس من نطاقات {entity}، والمسجل لها هو {official}.",
+        en: "{host} does not belong to {entity}. The registry lists {official}."
       },
-      "f.regHit": { ar: "يطابق النطاق {host} قيد {entity} في السجل.", en: "{host} matches the registry entry for {entity}." },
-      "f.regUnknown": { ar: "لا يعرف السجل النطاق {host}.", en: "{host} is not in the registry." },
-      "f.regNone": { ar: "لا يوجد ما يمكن مطابقته مع السجل.", en: "There is nothing to match against the registry." },
-      "f.look": { ar: "يستعير النطاق {host} اسم {entity} ليبدو رسميًا.", en: "{host} borrows the name of {entity} to look official." },
-      "f.noLook": { ar: "لا توجد أسماء تقلّد اسمًا رسميًا.", en: "No names imitate an official one." },
-      "f.policyBreak": { ar: "تخالف الرسالة سياسة قنوات منشورة: {policy}", en: "It breaks a published channel policy: {policy}" },
-      "f.policyOk": { ar: "لا تخالف الرسالة أي سياسة قنوات منشورة.", en: "It breaks no published channel policy." },
+      "f.regHit": { ar: "النطاق {host} من نطاقات {entity} في السجل.", en: "{host} is one of the domains of {entity} in the registry." },
+      "f.regUnknown": { ar: "لا يعرف السجل النطاق {host}.", en: "The registry does not know {host}." },
+      "f.regNone": { ar: "ليس في الرسالة ما يقارن بالسجل.", en: "There is nothing in the message to compare with the registry." },
+      "f.look": { ar: "يستعير النطاق {host} اسم {entity} ليبدو رسميا.", en: "{host} borrows the name of {entity} to look official." },
+      "f.noLook": { ar: "لا يوجد اسم يقلد اسما رسميا.", en: "No name imitates an official one." },
+      "f.policyBreak": { ar: "تخالف الرسالة إعلانا رسميا: {policy}", en: "It goes against a public announcement: {policy}" },
+      "f.policyOk": { ar: "لا تخالف الرسالة ما أعلنته الجهة عن تواصلها.", en: "It does not go against anything the body has announced." },
       "f.policyNone": {
-        ar: "لا تنطبق أي سياسة قنوات لأن الرسالة لا تذكر جهة رسمية.",
-        en: "No channel policy applies, because the message names no official body."
+        ar: "لا تذكر الرسالة جهة رسمية، فلا يوجد إعلان تقارن به.",
+        en: "It names no official body, so there is no announcement to compare it with."
       },
       "f.pressure": {
-        ar: "تستخدم الرسالة الضغط بمهلة أو تهديد أو أمر بالتصرف فورًا.",
-        en: "It uses pressure: a deadline, a threat or an order to act now."
+        ar: "تستعجلك الرسالة بمهلة أو تهديد أو طلب فوري.",
+        en: "It hurries you with a deadline, a threat or an order to act now."
       },
-      "f.noPressure": { ar: "لا توجد أساليب ضغط.", en: "No pressure tactics." },
+      "f.noPressure": { ar: "لا استعجال في الرسالة ولا تهديد.", en: "It does not hurry or threaten you." },
 
       "v.impersonation": { ar: "انتحال صفة", en: "Impersonation" },
       "v.impersonationWhy": {
-        ar: "تدّعي الرسالة هوية رسمية لا تستطيع إثباتها.",
-        en: "It claims an official identity it cannot back up."
+        ar: "تتحدث الرسالة باسم جهة رسمية أو بنك، ولا شيء في السجل يؤيدها.",
+        en: "It speaks for an official body or a bank, and nothing in the registry backs it up."
       },
       "v.official": { ar: "قناة رسمية", en: "Official channel" },
       "v.officialWhy": {
-        ar: "تثبت أصالة القناة في السجل، ومع ذلك لا تشارك رمز التحقق مع أي أحد.",
-        en: "The registry confirms the channel. Still, never share a one-time code with anyone."
+        ar: "القناة معروفة في السجل، ومع ذلك لا تعط رمز التحقق لأحد.",
+        en: "The registry knows this channel. Even so, never give a one-time code to anyone."
       },
-      "v.unverified": { ar: "غير موثّق", en: "Unverified" },
+      "v.unverified": { ar: "غير مؤكدة", en: "Unverified" },
       "v.unverifiedWhy": {
-        ar: "لا يرد المرسل في السجل، ولا يعني المجهولُ أنه آمن.",
-        en: "The sender is not in the registry, and unknown does not mean safe."
+        ar: "لا يعرف السجل هذا المرسل، وهذا لا يعني أنه آمن.",
+        en: "The registry does not know this sender, and that does not mean it is safe."
       },
 
       "how.title": { ar: "كيف يعمل", en: "How it works" },
       "how.lead": {
-        ar: "تدخل الإشارات فتراجعها الآلات والبشر، ثم تخرج بيانات مفتوحة موقّعة إلى كل قناة تصل إلى السكان.",
-        en: "Signals come in, machines and people review them, and signed open data goes out to every channel that reaches residents."
-      },
-      "how.reuses": { ar: "يعيد استخدام", en: "Reuses" },
-      "how.newPart": { ar: "جزء جديد يُبنى ضمن أَصْلي", en: "A new part, built inside Asli" },
-
-      "why.title": {
-        ar: "لماذا اخترنا هذا المشروع",
-        en: "Why this project was chosen"
-      },
-      "why.lead": {
-        ar: "قيّمنا ستة مشاريع مرشحة وفق خمسة معايير، ويمكنك تحريك الأوزان لتختبر الاختيار بنفسك.",
-        en: "Six candidates were scored against five criteria. Move the weights to test the choice yourself."
-      },
-      "why.note": {
-        ar: "تعكس الدرجات تقديرًا تحريريًا من المشرف على المشروع، ولا تمثل بيانات مقيسة.",
-        en: "Scores are the maintainer's editorial judgment, not measured data."
-      },
-      "why.weights": { ar: "الأوزان", en: "Weights" },
-      "why.candidate": { ar: "المشروع المرشح", en: "Candidate" },
-      "why.total": { ar: "الدرجة", en: "Score" },
-      "why.weightOf": { ar: "وزن معيار {name}", en: "Weight of {name}" },
-      "why.reset": { ar: "أعد الأوزان الأصلية", en: "Reset weights" },
-      "why.chosen": { ar: "المختار", en: "Chosen" },
-      "why.result": {
-        ar: "بهذه الأوزان يأتي {winner} أولًا بدرجة {score} من ٥.",
-        en: "With these weights, {winner} ranks first with {score} out of 5."
-      },
-      "why.tie": {
-        ar: "بهذه الأوزان يتقاسم المركز الأول {winner} بدرجة {score} من ٥.",
-        en: "With these weights, {winner} share first place with {score} out of 5."
-      },
-      "why.zero": { ar: "اجعل وزنًا واحدًا على الأقل أكبر من الصفر.", en: "Set at least one weight above zero." },
-
-      "roadmap.title": { ar: "خارطة الطريق", en: "Roadmap" },
-      "roadmap.lead": {
-        ar: "يمتد المشروع على خمس مراحل خلال اثني عشر شهرًا، ولا تنتهي أي مرحلة إلا بعد اجتياز اختبار خروجها.",
-        en: "Five phases over twelve months. A phase ends only when its exit test passes."
-      },
-      "roadmap.phase": { ar: "المرحلة {n}", en: "Phase {n}" },
-      "roadmap.exit": { ar: "اختبار الخروج", en: "Exit test" },
-
-      "reuse.title": { ar: "مبني على تسعة مشاريع من SiteQ8", en: "Built on nine SiteQ8 projects" },
-      "reuse.lead": {
-        ar: "يبدأ أَصْلي مشروعًا جديدًا، لكن معظم محركه موجود بالفعل في مستودعات عامة.",
-        en: "Asli is new, but most of its engine already exists in public repositories."
+        ar: "تدخل الأسماء والبلاغات ويراجعها الناس، ثم يخرج ما اعتمد في ملفات وصفحات يستخدمها الجميع.",
+        en: "Names and reports come in, people review them, and what is approved goes out in files and pages that anyone can use."
       },
 
-      "trust.title": { ar: "الثقة والحوكمة", en: "Trust and governance" },
+      "trust.title": { ar: "قواعد النشر", en: "The rules for listing" },
       "trust.lead": {
-        ar: "لا تنفع قائمة الاحتيال إلا بقدر عدالتها، لذا تسبق هذه القواعد أول إدراج.",
-        en: "A scam list is only as good as it is fair, so these rules come before the first listing."
+        ar: "قد تضر قائمة الاحتيال بريئا إن أخطأت، لذلك وضعت هذه القواعد قبل أول إدراج.",
+        en: "A scam list can hurt an innocent owner when it is wrong, so these rules were set before the first listing."
       },
 
-      "measures.title": { ar: "مقاييس النجاح", en: "Measures of success" },
-      "measures.lead": {
-        ar: "نحدّد فيما يلي أهداف السنة الأولى، ونعلن التقدم نحوها كل شهر في لوحة عامة.",
-        en: "First-year targets, with progress reported every month on a public dashboard."
+      "data.title": { ar: "البيانات للتنزيل", en: "The data, to download" },
+      "data.lead": {
+        ar: "هذه هي الملفات التي تعمل بها صفحات أصلي، ويستطيع أي بنك أو شركة اتصالات أو مطور أن يربطها بأنظمته برخصة CC BY 4.0.",
+        en: "These are the files Asli's own pages run on. Any bank, telco or developer can connect them to their systems under CC BY 4.0."
       },
-      "measures.metric": { ar: "المقياس", en: "Measure" },
-      "measures.target": { ar: "الهدف", en: "Target" },
-
-      "risks.title": { ar: "المخاطر وكيف نتعامل معها", en: "Risks and how we handle them" },
-      "risks.risk": { ar: "الخطر", en: "Risk" },
-      "risks.response": { ar: "المعالجة", en: "Response" },
-
-      "serves.title": { ar: "لمن نبنيه", en: "Who it serves" },
-      "serves.note": {
-        ar: "نقترح هذه الفئات والشركاء دون أن تكون أي شراكة قائمة حتى الآن، ويبدأ التواصل في المرحلة ١.",
-        en: "These audiences and partners are proposals. No partnership exists yet, and outreach starts in Phase 1."
+      "data.file": { ar: "الملف", en: "File" },
+      "data.use": { ar: "ما فيه", en: "What it holds" },
+      "data.mcp": {
+        ar: "وللمساعدات الذكية خادم MCP يجيب من السجل نفسه",
+        en: "For AI assistants there is an MCP server that answers from the same registry"
       },
 
-      "next.title": { ar: "الأسبوعان الأولان", en: "The first two weeks" },
-      "next.lead": { ar: "ما يحدث بعد ذلك بالترتيب.", en: "What happens next, in order." },
+      "related.title": { ar: "أدوات في الموضوع نفسه", en: "Related tools" },
+      "related.lead": {
+        ar: "أدوات أخرى لعلي العنزي تعالج المشكلة من جوانب أخرى.",
+        en: "Other tools by Ali AlEnezi that work on other sides of the problem."
+      },
 
       "footer.by": {
-        ar: "مشروع مفتوح المصدر من علي العنزي، والإصدار ٠٫٤ الصادر في سبتمبر ٢٠٢٦ منشور بترخيص MIT، أما السجل والتغذية فمنشوران بترخيص CC BY 4.0.",
-        en: "An open-source project by Ali AlEnezi. Version 0.4, September 2026, released under the MIT licence. The registry and the feed are released under CC BY 4.0."
+        ar: "أصلي من عمل علي العنزي، شيفرته برخصة MIT وبياناته برخصة CC BY 4.0.",
+        en: "Asli is by Ali AlEnezi. The code is under the MIT licence and the data under CC BY 4.0."
       },
-      "footer.source": { ar: "الشيفرة المصدرية", en: "Source code" },
-      "footer.text": { ar: "النص الكامل", en: "The full text" },
-      "footer.data": { ar: "البيانات المفتوحة", en: "The open data" },
+      "footer.source": { ar: "الشيفرة على GitHub", en: "Code on GitHub" },
+      "footer.text": { ar: "نص الصفحة كاملا", en: "This page as text" },
       "footer.policy": { ar: "سياسة الإدراج", en: "Listing policy" },
+      "footer.privacy": { ar: "الخصوصية", en: "Privacy" },
 
-      "md.live": { ar: "الموقع التفاعلي", en: "Interactive site" },
+      "md.live": { ar: "الموقع", en: "The site" },
       "md.otherLang": { ar: "النسخة الإنجليزية", en: "Arabic version" },
-      "md.generated": {
-        ar: "يُولَّد هذا الملف آليًا من ملف المحتوى في الموقع، فلا تعدّله يدويًا.",
-        en: "This file is generated from the site's content file. Do not edit it by hand."
+      "md.built": {
+        ar: "يبنى هذا الملف من ملف المحتوى في الموقع، فأي تعديل يكون هناك.",
+        en: "This file is built from the site's content file, so make any change there."
       },
-      "md.defaultWeights": { ar: "الأوزان الافتراضية", en: "Default weights" },
       "md.message": { ar: "الرسالة", en: "Message" }
     },
 
-    /* The same question in the first seven languages. Language-neutral display data. */
+    /* The same question in seven languages. */
     questions: [
       { lang: "ar", dir: "rtl", text: "هل هي أصلية؟", name: { ar: "العربية", en: "Arabic" } },
       { lang: "en", dir: "ltr", text: "Is it genuine?", name: { ar: "الإنجليزية", en: "English" } },
@@ -292,16 +233,16 @@
       { lang: "tl", dir: "ltr", text: "Totoo ba ito?", name: { ar: "التاغالوغية", en: "Tagalog" } }
     ],
 
-    /* Evidence. Facts only, each with its source. Analysis lives in problem.analysis. */
+    /* Evidence. Facts only, each with its source. What we make of them is in problem.analysis. */
     evidence: [
       {
         year: 2025,
         fact: {
-          ar: "سُجّلت نحو ٣٬٠٠٠ قضية جرائم إلكترونية في الكويت خلال عام ٢٠٢٤، وكانت الرسائل النصية المزيفة التي تنتحل صفة الجهات الرسمية والبنوك أكثر أنواع الاحتيال شيوعًا.",
+          ar: "سجلت في الكويت عام 2024 نحو 3000 قضية جرائم إلكترونية، وكانت الرسائل النصية المزيفة التي تنتحل صفة الجهات الرسمية والبنوك أكثر أنواع الاحتيال شيوعا.",
           en: "About 3,000 cybercrime cases were reported in Kuwait in 2024, and fake text messages impersonating official bodies and banks were the most common type of fraud."
         },
         source: {
-          ar: "إدارة مكافحة الجرائم الإلكترونية بوزارة الداخلية، بحسب MEA Tech Watch، يوليو ٢٠٢٥",
+          ar: "إدارة مكافحة الجرائم الإلكترونية بوزارة الداخلية، بحسب MEA Tech Watch، يوليو 2025",
           en: "Ministry of Interior Cybercrime Department, reported by MEA Tech Watch, July 2025"
         },
         url: "https://meatechwatch.com/?p=26822"
@@ -309,11 +250,11 @@
       {
         year: 2025,
         fact: {
-          ar: "منذ عام ٢٠٢٣ أغلقت وحدة تنسيق مختصة أكثر من ٢٬٣٠٠ موقع احتيالي، وأوقفت أكثر من ٢٬٢٠٠ رقم واتساب مزيف.",
+          ar: "أغلقت وحدة تنسيق مختصة منذ عام 2023 أكثر من 2300 موقع احتيالي، وأوقفت أكثر من 2200 رقم واتساب مزيف.",
           en: "Since 2023, a dedicated coordination unit has shut down more than 2,300 scam websites and disconnected more than 2,200 fake WhatsApp numbers."
         },
         source: {
-          ar: "إدارة مكافحة الجرائم الإلكترونية بوزارة الداخلية، بحسب MEA Tech Watch، يوليو ٢٠٢٥",
+          ar: "إدارة مكافحة الجرائم الإلكترونية بوزارة الداخلية، بحسب MEA Tech Watch، يوليو 2025",
           en: "Ministry of Interior Cybercrime Department, reported by MEA Tech Watch, July 2025"
         },
         url: "https://meatechwatch.com/?p=26822"
@@ -321,11 +262,11 @@
       {
         year: 2026,
         fact: {
-          ar: "تُرسل وزارة الداخلية إشعارات المخالفات المرورية عبر تطبيق سهل فقط ولا ترسلها برسائل نصية، ومع ذلك تتكرر الرسائل الاحتيالية التي تطالب بسداد المخالفات.",
+          ar: "ترسل وزارة الداخلية إشعارات المخالفات المرورية في تطبيق سهل وحده ولا ترسلها في رسائل نصية، ومع ذلك تتكرر الرسائل التي تطالب الناس بسداد مخالفات.",
           en: "The Ministry of Interior sends traffic violation notices only through the Sahel app, never by text message, yet scam texts demanding payment of fines keep circulating."
         },
         source: {
-          ar: "بيان وزارة الداخلية، بحسب كويت تايمز، ٢٧ يناير ٢٠٢٦",
+          ar: "بيان وزارة الداخلية، بحسب كويت تايمز، 27 يناير 2026",
           en: "Ministry of Interior statement, reported by Kuwait Times, 27 January 2026"
         },
         url: "https://kuwaittimes.com/article/39064/kuwait/other-news/moi-warns-against-scammers/"
@@ -333,11 +274,11 @@
       {
         year: 2026,
         fact: {
-          ar: "حذّرت هيئة الاتصالات وتقنية المعلومات في أغسطس ٢٠٢٦ مستخدمي آيفون من حملة تصيّد احتيالي عبر خدمة آي مسج تنتحل صفة شركات التوصيل والبريد.",
+          ar: "حذرت هيئة الاتصالات وتقنية المعلومات في أغسطس 2026 مستخدمي آيفون من رسائل تصيد في آي مسج تنتحل صفة شركات التوصيل والبريد.",
           en: "In August 2026 CITRA warned iPhone users about an iMessage phishing campaign posing as delivery and postal companies."
         },
         source: {
-          ar: "تنبيه هيئة الاتصالات وتقنية المعلومات، بحسب ARY News، ١٨ أغسطس ٢٠٢٦",
+          ar: "تنبيه هيئة الاتصالات وتقنية المعلومات، بحسب ARY News، 18 أغسطس 2026",
           en: "CITRA alert, reported by ARY News, 18 August 2026"
         },
         url: "https://arynews.tv/kuwait-warns-iphone-users"
@@ -345,11 +286,11 @@
       {
         year: 2026,
         fact: {
-          ar: "يشكّل الوافدون أكثر من ٧ من كل ١٠ سكان، إذ بلغت نسبتهم ٧١٫٥٪ في نهاية عام ٢٠٢٥، ويتجاوز عدد الهنود وحدهم مليون نسمة.",
+          ar: "أكثر من 7 من كل 10 سكان في الكويت وافدون، فقد بلغت نسبتهم 71.5 بالمئة في نهاية عام 2025، والهنود وحدهم أكثر من مليون نسمة.",
           en: "More than 7 in 10 residents are expatriates: 71.5% at the end of 2025, with Indians alone above one million."
         },
         source: {
-          ar: "الهيئة العامة للمعلومات المدنية، بحسب كويت تايمز، ٢٨ يناير ٢٠٢٦",
+          ar: "الهيئة العامة للمعلومات المدنية، بحسب كويت تايمز، 28 يناير 2026",
           en: "Public Authority for Civil Information, reported by Kuwait Times, 28 January 2026"
         },
         url: "https://kuwaittimes.com/article/39124/kuwait/other-news/kuwaits-population-grows-5/"
@@ -357,11 +298,11 @@
       {
         year: 2026,
         fact: {
-          ar: "يستخدم ٩٩٪ من السكان الإنترنت، أي ٥٫٠٠ مليون شخص في نهاية عام ٢٠٢٥.",
+          ar: "يستخدم الإنترنت 99 بالمئة من السكان، أي 5.00 مليون شخص في نهاية عام 2025.",
           en: "99% of the population uses the internet: 5.00 million people at the end of 2025."
         },
         source: {
-          ar: "داتا ريبورتال، تقرير الكويت الرقمي ٢٠٢٦",
+          ar: "داتا ريبورتال، تقرير الكويت الرقمي 2026",
           en: "DataReportal, Digital 2026: Kuwait"
         },
         url: "https://datareportal.com/reports/digital-2026-kuwait"
@@ -369,11 +310,11 @@
       {
         year: 2021,
         fact: {
-          ar: "تتواصل جهود التوعية بالفعل، إذ يدير بنك الكويت المركزي واتحاد مصارف الكويت حملة دراية بمشاركة جميع البنوك الكويتية منذ عام ٢٠٢١.",
+          ar: "التوعية قائمة منذ سنوات، فبنك الكويت المركزي واتحاد مصارف الكويت يديران حملة دراية مع البنوك الكويتية كلها منذ عام 2021.",
           en: "Awareness work already exists: the Central Bank of Kuwait and the Kuwait Banking Association have run the Diraya campaign with every Kuwaiti bank since 2021."
         },
         source: {
-          ar: "بيان صحفي لبنك الكويت المركزي، ٣ فبراير ٢٠٢١",
+          ar: "بيان صحفي لبنك الكويت المركزي، 3 فبراير 2021",
           en: "Central Bank of Kuwait press release, 3 February 2021"
         },
         url: "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes"
@@ -383,62 +324,55 @@
     idea: {
       block: [
         {
-          ar: "متأخرة بخطوة دائمًا، إذ يبدو نطاق الاحتيال الجديد سليمًا حتى يُبلّغ عنه أحد.",
-          en: "Always a step behind: a new scam domain looks clean until someone reports it."
+          ar: "تتأخر خطوة دائما، فالنطاق الجديد يبدو سليما إلى أن يبلغ عنه أحد.",
+          en: "It is always a step behind, because a new domain looks clean until someone reports it."
         },
         {
-          ar: "لا تملك إلا أن تقول «سيئ معروف» أو أن تصمت.",
-          en: "It can only say “known bad” or stay silent."
+          ar: "لا تقول إلا «معروف بالاحتيال»، وتسكت عما سواه.",
+          en: "It can only say “known scam” and is silent about everything else."
         }
       ],
       registry: [
         {
-          ar: "يعرف كل نطاق أصلي واسم مرسل وتطبيق وخط ساخن لدى كل جهة رسمية، مع مصدر لكل منها.",
-          en: "It knows every genuine domain, sender name, app and hotline of each official body, with a source for each."
+          ar: "تعرف نطاقات كل جهة رسمية وتطبيقاتها وأرقامها، ومن أين أخذ كل منها.",
+          en: "It knows each official body's domains, apps and numbers, and where each one was published."
         },
         {
-          ar: "يعرف سياسة القنوات لدى كل جهة، مثل «إشعارات المخالفات المرورية عبر تطبيق سهل فقط».",
-          en: "It knows each body's channel policy, such as “traffic fine notices come only through Sahel”."
+          ar: "تعرف ما أعلنته الجهة عن تواصلها مع الناس، كإرسال إشعارات المخالفات المرورية في تطبيق سهل وحده.",
+          en: "It knows what a body has said about how it contacts people, such as sending traffic fine notices only in the Sahel app."
         },
         {
-          ar: "يُنبّه إلى كل ما يدّعي أنه جهة رسمية وهو خارج قيدها في السجل، حتى قبل أن يُبلّغ عنه أحد.",
-          en: "It flags anything that claims to be an official body but sits outside its registry entry, even before anyone reports it."
+          ar: "تنبه إلى كل من يدعي أنه جهة رسمية من خارج قنواتها، ولو لم يبلغ عنه أحد.",
+          en: "It flags anyone who claims to be an official body from outside its channels, even if no one has reported them."
         }
       ],
       open: [
         {
           title: { ar: "الثقة", en: "Trust" },
           body: {
-            ar: "يحمل كل إدراج أدلته، ويشكّل سجل Git أثرًا عامًا يمكن مراجعة كل قرار من خلاله.",
-            en: "Every listing carries its evidence, and the Git history is a public audit trail of each decision."
+            ar: "مع كل إدراج أدلته، ويحفظ سجل Git كل تغيير ومتى وقع ومن أجراه.",
+            en: "Every listing comes with its evidence, and the Git history records each change, when it was made and by whom."
           }
         },
         {
-          title: { ar: "إعادة الاستخدام", en: "Reuse" },
+          title: { ar: "الاستفادة", en: "Reuse" },
           body: {
-            ar: "تستطيع البنوك وشركات الاتصالات والمدارس ومطورو التطبيقات اعتماده بصيغ قياسية دون عقود.",
-            en: "Banks, telcos, schools and app makers can adopt it in standard formats without a contract."
+            ar: "يستطيع أي بنك أو شركة اتصالات أو مدرسة أن يأخذ البيانات بصيغ معروفة من غير عقد.",
+            en: "Any bank, telco or school can take the data in standard formats without a contract."
           }
         },
         {
-          title: { ar: "الوصول", en: "Reach" },
+          title: { ar: "البقاء", en: "Durability" },
           body: {
-            ar: "ينقله المترجمون من المجتمع إلى السكان بلغاتهم.",
-            en: "Community translators carry it to residents in their own languages."
+            ar: "لا يتوقف على راع واحد، فمن أراد أن ينسخه ويكمله فله ذلك.",
+            en: "It does not depend on one sponsor. Anyone who wants to copy it and carry on can do so."
           }
         },
         {
-          title: { ar: "الديمومة", en: "Durability" },
+          title: { ar: "الكلفة", en: "Cost" },
           body: {
-            ar: "يبقى بعد أي راعٍ منفرد، ويستطيع أي أحد أن ينسخه ويبني عليه.",
-            en: "It outlives any single sponsor, and anyone can fork it."
-          }
-        },
-        {
-          title: { ar: "التكلفة", en: "Cost" },
-          body: {
-            ar: "يعمل على بنية عامة مجانية هي GitHub Pages وGitHub Actions.",
-            en: "It runs on free public infrastructure: GitHub Pages and GitHub Actions."
+            ar: "يعمل على GitHub Pages وGitHub Actions من غير خادم يدار ولا كلفة تشغيل.",
+            en: "It runs on GitHub Pages and GitHub Actions, with no server to manage and no running cost."
           }
         }
       ]
@@ -451,29 +385,29 @@
       samples: [
         {
           id: "fine",
-          label: { ar: "مخالفة برسالة نصية", en: "Fine by text message" },
+          label: { ar: "مخالفة في رسالة نصية", en: "Fine by text message" },
           channel: "sms",
           channelName: { ar: "رسالة نصية", en: "Text message" },
           from: { ar: "رقم مجهول", en: "Unknown number" },
           lang: "ar",
-          text: "وزارة الداخلية: عليك مخالفة مرورية بقيمة ٢٠ دينارًا يجب سدادها خلال ٢٤ ساعة وإلا تُضاعف إلى ٢٠٠ دينار، ادفع الآن عبر moi-kw-fines.example",
+          text: "وزارة الداخلية: عليك مخالفة مرورية بقيمة 20 دينارا يجب سدادها خلال 24 ساعة وإلا تضاعف إلى 200 دينار، ادفع الآن عبر moi-kw-fines.example",
           advice: {
-            ar: "لا تفتح الرابط وتحقّق من مخالفاتك في تطبيق سهل، وإن كنت قد دفعت فاتصل ببنكك فورًا ثم أبلغ وزارة الداخلية عن الرسالة.",
+            ar: "لا تضغط على الرابط وراجع مخالفاتك في تطبيق سهل، وإن كنت قد دفعت فاتصل ببنكك فورا ثم أبلغ وزارة الداخلية.",
             en: "Do not open the link. Check your fines in the Sahel app. If you already paid, call your bank now, then report the message to the Ministry of Interior."
           },
           expect: "impersonation"
         },
         {
           id: "parcel",
-          label: { ar: "رسوم شحنة عبر آي مسج", en: "Parcel fee on iMessage" },
+          label: { ar: "رسوم شحنة في آي مسج", en: "Parcel fee on iMessage" },
           channel: "imessage",
           channelName: { ar: "آي مسج", en: "iMessage" },
           from: "kwpost-help@mail.example",
           lang: "en",
           text: "Kuwait Post: your parcel is on hold at customs. Pay the 0.350 KD fee within 24 hours at kwpost-delivery.example or it will be returned.",
           advice: {
-            ar: "لا تدفع أي رسوم عبر الرابط، وتتبّع شحنتك من تطبيق شركة الشحن الرسمي أو موقعها الموثّق، ثم أبلغ عن الرسالة بأنها غير مرغوب فيها واحذفها.",
-            en: "Do not pay through the link. Track the parcel in the courier's official app or verified website, then report the message as junk and delete it."
+            ar: "لا تدفع من الرابط بل تتبع شحنتك من تطبيق شركة الشحن أو موقعها الرسمي، ثم أبلغ عن الرسالة بأنها غير مرغوب فيها واحذفها.",
+            en: "Do not pay through the link. Track the parcel in the courier's own app or website, then report the message as junk and delete it."
           },
           expect: "impersonation"
         },
@@ -484,23 +418,23 @@
           channelName: { ar: "داخل تطبيق سهل", en: "Inside the Sahel app" },
           from: { ar: "وزارة الداخلية", en: "Ministry of Interior" },
           lang: "ar",
-          text: "وزارة الداخلية: سُجّلت عليك مخالفة مرورية، ويمكنك الاطلاع عليها وسدادها من خدمات الوزارة داخل التطبيق أو عبر moi.gov.kw",
+          text: "وزارة الداخلية: سجلت عليك مخالفة مرورية، ويمكنك الاطلاع عليها وسدادها من خدمات الوزارة داخل التطبيق أو في moi.gov.kw",
           advice: {
-            ar: "ادفع من داخل التطبيق نفسه ولا تنتقل إلى روابط خارجية، ولا تشارك رمز التحقق مع أي أحد.",
-            en: "Pay inside the app itself, do not follow outside links, and never share a one-time code with anyone."
+            ar: "ادفع من داخل التطبيق ولا تنتقل منه إلى رابط خارجي، ولا تعط رمز التحقق لأحد.",
+            en: "Pay inside the app, do not follow a link out of it, and never give a one-time code to anyone."
           },
           expect: "official"
         },
         {
           id: "code",
-          label: { ar: "طلب رمز التحقق عبر واتساب", en: "Code request on WhatsApp" },
+          label: { ar: "طلب رمز التحقق في واتساب", en: "Code request on WhatsApp" },
           channel: "whatsapp",
           channelName: { ar: "واتساب", en: "WhatsApp" },
           from: "+965 0000 0000",
           lang: "en",
           text: "Dear customer, your card will be blocked today. Reply with the verification code we just sent to keep it active.",
           advice: {
-            ar: "لا ترسل الرمز لأي أحد، واتصل ببنكك على الرقم المطبوع خلف بطاقتك.",
+            ar: "لا ترسل الرمز لأحد، واتصل ببنكك على الرقم المطبوع خلف بطاقتك.",
             en: "Do not send the code to anyone. Call your bank on the number printed on the back of your card."
           },
           expect: "impersonation"
@@ -508,368 +442,88 @@
       ]
     },
 
-    lanes: [
+    /* What the repository really does, in the order it happens. */
+    stages: [
       {
         id: "signals",
-        title: { ar: "الإشارات", en: "Signals" },
-        nodes: [
+        title: { ar: "ما يدخل", en: "What comes in" },
+        parts: [
           {
-            id: "ct",
             title: { ar: "سجلات الشهادات", en: "Certificate logs" },
             body: {
-              ar: "كل شهادة TLS جديدة علنية، لذا يرصد أَصْلي الأسماء التي تستعير علامات كويتية لحظة إصدار الشهادة.",
-              en: "Every new TLS certificate is public. Asli watches for names that borrow Kuwaiti brands the moment a certificate is issued."
-            },
-            reuses: ["KWTCyberWatch", "PhishWatch"]
+              ar: "كل شهادة TLS تصدر تكتب في سجل علني، فيقرأ أصلي هذه السجلات كل ست ساعات ويلتقط الأسماء التي تستعير اسم جهة كويتية.",
+              en: "Every TLS certificate is written to a public log. Asli reads those logs every six hours and picks out names that borrow the name of a Kuwaiti body."
+            }
           },
           {
-            id: "nrd",
-            title: { ar: "النطاقات الجديدة", en: "New domains" },
+            title: { ar: "بلاغات الناس", en: "Reports from people" },
             body: {
-              ar: "تُقيَّم النطاقات المسجلة حديثًا وفق كلمات العلامات الكويتية وتهجئاتها اللاتينية والحروف المتشابهة.",
-              en: "Newly registered domains are scored for Kuwaiti brand words, their Latin spellings and lookalike characters."
-            },
-            reuses: ["PhishWatch"]
-          },
-          {
-            id: "reports",
-            title: { ar: "بلاغات المجتمع", en: "Community reports" },
-            body: {
-              ar: "يرسل السكان الرسائل المشبوهة بعد أن تُزال البيانات الشخصية منها على الجهاز نفسه قبل إرسال أي شيء.",
-              en: "Residents forward suspicious messages. Personal details are removed on the device before anything is sent."
-            },
-            reuses: ["Kashif", "Ghirbal"]
-          },
-          {
-            id: "partners",
-            title: { ar: "إشارات الشركاء", en: "Partner signals" },
-            body: {
-              ar: "تستطيع البنوك وشركات الاتصالات مشاركة المؤشرات المؤكدة عبر صيغة بسيطة موثّقة.",
-              en: "Banks and telcos can share confirmed indicators through a simple, documented format."
-            },
-            reuses: []
+              ar: "يلصق صاحب البلاغ الرسالة في صفحة البلاغ، فتزال بياناته الشخصية على جهازه قبل أن يرسل شيئا.",
+              en: "The person reporting pastes the message into the report page, which strips their own details on their device before anything is sent."
+            }
           }
         ]
       },
       {
         id: "review",
         title: { ar: "المراجعة", en: "Review" },
-        nodes: [
+        parts: [
           {
-            id: "engine",
-            title: { ar: "محرك الرصد", en: "Detection engine" },
+            title: { ar: "نقاط الاشتباه", en: "Scoring" },
             body: {
-              ar: "يقيّم كل مرشح وفق كلمات العلامة والحروف المتشابهة وعمر النطاق والاستضافة وبصمات صفحات الدفع المزيفة المعروفة.",
-              en: "Scores each candidate on brand words, lookalike characters, domain age, hosting and the fingerprints of known fake payment pages."
-            },
-            reuses: ["PhishBOT", "PhishHunter"]
+              ar: "يأخذ كل اسم نقاطا على ما فيه من علامات، كحرف مبدل أو كلمة دفع أو استضافة مجانية، ولا يأخذ شيئا ما لم يحمل اسما يعرفه السجل.",
+              en: "Each name scores points for its signs, such as a swapped letter, a payment word or free hosting. It scores nothing unless it carries a name the registry knows."
+            }
           },
           {
-            id: "agent",
-            title: { ar: "وكيل الفرز", en: "Triage agent" },
+            title: { ar: "موافقتان", en: "Two approvals" },
             body: {
-              ar: "يجمع وكيل ذكاء اصطناعي الأدلة ويلتقط الصفحة ويصوغ مسودة الحكم ويجهّز ملف طلب الإيقاف، لكنه لا يستطيع نشر أي شيء بمفرده.",
-              en: "An AI agent gathers evidence, captures the page, drafts the verdict and prepares a takedown packet. It cannot publish anything on its own."
-            },
-            reuses: ["Ghirbal"]
-          },
-          {
-            id: "humans",
-            title: { ar: "مراجعان بشريان", en: "Two reviewers" },
-            body: {
-              ar: "يحتاج كل إدراج إلى موافقتين بشريتين مستقلتين، وتُسجَّل كل موافقة في السجل العام.",
-              en: "Every listing needs two independent human approvals, and each approval is recorded in the public history."
-            },
-            reuses: []
+              ar: "لا يدخل القائمة شيء إلا بموافقة مراجعين اثنين، وتحفظ الموافقتان مع الأدلة.",
+              en: "Nothing enters the list without the approval of two reviewers, and both approvals are kept with the evidence."
+            }
           }
         ]
       },
       {
-        id: "open",
-        title: { ar: "البيانات المفتوحة", en: "Open data" },
-        nodes: [
+        id: "data",
+        title: { ar: "ما يخرج", en: "What goes out" },
+        parts: [
           {
-            id: "registry",
-            title: { ar: "السجل الرسمي", en: "Official registry" },
+            title: { ar: "سجل القنوات الرسمية", en: "Registry of official channels" },
             body: {
-              ar: "يضم النطاقات الأصلية وأسماء المرسلين والتطبيقات والخطوط الساخنة وسياسات القنوات لدى الجهات الرسمية الكويتية، ولكل منها مصدر وتاريخ تحقق.",
-              en: "Genuine domains, sender names, apps, hotlines and channel policies of Kuwaiti official bodies, each with a source and a verification date."
-            },
-            reuses: []
+              ar: "نطاقات كل جهة وتطبيقاتها وأرقامها وما أعلنته عن تواصلها، ومع كل قيد مصدره وتاريخ التحقق منه.",
+              en: "Each body's domains, apps, numbers and what it has said about how it contacts people. Every entry has its source and the date it was checked."
+            }
           },
           {
-            id: "feed",
-            title: { ar: "تغذية الاحتيال", en: "Scam feed" },
+            title: { ar: "قائمة الاحتيال", en: "The scam list" },
             body: {
-              ar: "تنشر روابط الاحتيال وأرقامه وأسماء مرسليه المؤكدة، وتُحدَّث كل ساعة بـ٨ صيغ هي JSON وCSV والنص العادي وhosts وAdGuard وDNS RPZ وSTIX 2.1 وMISP.",
-              en: "Confirmed scam links, numbers and sender names, updated every hour in 8 formats: JSON, CSV, plain text, hosts, AdGuard, DNS RPZ, STIX 2.1 and MISP."
-            },
-            reuses: ["Ghirbal"]
-          },
-          {
-            id: "releases",
-            title: { ar: "إصدارات موقّعة", en: "Signed releases" },
-            body: {
-              ar: "يُوقَّع كل إصدار ويُرقَّم، فيستطيع كل من يستخدمه أن يثبت ما استلمه وأن يعود إلى إصدار سابق.",
-              en: "Every release is signed and versioned, so anyone who consumes it can prove what they received and roll back."
-            },
-            reuses: []
+              ar: "الروابط والأرقام وأسماء المرسلين بعد اعتمادها، في 8 صيغ تقرؤها أنظمة الحجب ومنصات التهديدات.",
+              en: "Links, numbers and sender names once approved, in 8 formats that blocking systems and threat platforms read."
+            }
           }
         ]
       },
       {
-        id: "reach",
-        title: { ar: "الوصول", en: "Reach" },
-        nodes: [
+        id: "use",
+        title: { ar: "أين تستخدم", en: "Where it is used" },
+        parts: [
           {
-            id: "check",
-            title: { ar: "صفحة الفحص", en: "Check page" },
+            title: { ar: "صفحة الفحص", en: "The check page" },
             body: {
-              ar: "الصق رابطًا أو رقمًا أو رسالة لتحصل على حكم مع سببه، إذ يجري الفحص داخل متصفحك ويعمل دون اتصال.",
-              en: "Paste a link, number or message and get a verdict with its reason. The check runs in your browser and works offline."
-            },
-            reuses: ["Ghirbal"]
+              ar: "تلصق فيها الرسالة فتأخذ الحكم وسببه، والفحص كله في متصفحك ويعمل بلا اتصال بعد الزيارة الأولى.",
+              en: "Paste the message and get a verdict with its reason. The whole check happens in your browser and works offline after the first visit."
+            }
           },
           {
-            id: "extension",
-            title: { ar: "إضافة المتصفح", en: "Browser extension" },
+            title: { ar: "صفحة من تعرض للاحتيال", en: "The page for someone already scammed" },
             body: {
-              ar: "تُنبّه قبل تحميل صفحة احتيالية وتميّز المواقع الرسمية الأصلية.",
-              en: "Warns before a scam page loads and marks genuine official sites."
-            },
-            reuses: []
-          },
-          {
-            id: "bot",
-            title: { ar: "بوت المراسلة", en: "Messaging bot" },
-            body: {
-              ar: "حوّل الرسالة لتحصل على الحكم بلغتك، ويبدأ البوت على تيليجرام ثم ينتقل إلى واتساب حين يغطي راعٍ تكلفته.",
-              en: "Forward a message and get the verdict in your language. Telegram comes first, and WhatsApp follows when a sponsor covers its cost."
-            },
-            reuses: []
-          },
-          {
-            id: "mcp",
-            title: { ar: "خادم MCP", en: "MCP server" },
-            body: {
-              ar: "يتيح لمساعدات الذكاء الاصطناعي فحص الروابط والأرقام مقابل سجل الكويت وتغذيتها.",
-              en: "Lets AI assistants check links and numbers against Kuwait's registry and feed."
-            },
-            reuses: ["KaliMCP"]
-          },
-          {
-            id: "api",
-            title: { ar: "واجهة البنوك وشركات الاتصالات", en: "Bank and telco API" },
-            body: {
-              ar: "توفّر نقاط وصول ثابتة قابلة للتخزين المؤقت تستطيع فرق مكافحة الاحتيال ومرشّحات الرسائل النصية استطلاعها.",
-              en: "Static, cacheable endpoints that fraud teams and SMS filters can poll."
-            },
-            reuses: []
-          },
-          {
-            id: "kit",
-            title: { ar: "حزمة التوعية", en: "Awareness kit" },
-            body: {
-              ar: "نشرة شهرية بأنماط الاحتيال الجديدة بـ٧ لغات، يمكن إعادة استخدامها مجانًا في حملات مثل دراية.",
-              en: "A monthly brief of new scam patterns in 7 languages, free to reuse in campaigns such as Diraya."
-            },
-            reuses: ["Wa3i"]
+              ar: "خطوات الساعة الأولى بترتيبها، من الاتصال بالبنك إلى حفظ الأدلة.",
+              en: "The steps of the first hour in order, from calling the bank to keeping the evidence."
+            }
           }
         ]
       }
-    ],
-
-    criteria: [
-      {
-        id: "reach",
-        weight: 5,
-        name: { ar: "الوصول", en: "Reach" },
-        desc: { ar: "عدد السكان الذين يستفيدون منه مباشرة", en: "How many residents it helps directly" }
-      },
-      {
-        id: "harm",
-        weight: 5,
-        name: { ar: "الضرر المتجنَّب", en: "Harm reduced" },
-        desc: { ar: "مدى تكرار المشكلة وشدة ضررها", en: "How often the problem strikes and how badly it hurts" }
-      },
-      {
-        id: "open",
-        weight: 4,
-        name: { ar: "ملاءمة المصدر المفتوح", en: "Open-source fit" },
-        desc: { ar: "هل يجعله الانفتاح أفضل لا أرخص فقط", en: "Whether openness makes it better, not just cheaper" }
-      },
-      {
-        id: "feas",
-        weight: 3,
-        name: { ar: "قابلية التنفيذ", en: "Feasibility" },
-        desc: {
-          ar: "هل يستطيع فريق صغير إطلاق إصدار أول خلال ٨ أسابيع على بنية مجانية",
-          en: "Whether a small team can ship a first version in 8 weeks on free infrastructure"
-        }
-      },
-      {
-        id: "lev",
-        weight: 3,
-        name: { ar: "البناء على العمل القائم", en: "Builds on existing work" },
-        desc: { ar: "مقدار ما يعيد استخدامه من شيفرة SiteQ8 المجرّبة", en: "How much proven SiteQ8 code it can reuse" }
-      }
-    ],
-
-    candidates: [
-      {
-        id: "asli",
-        short: { ar: "أَصْلي", en: "Asli" },
-        name: { ar: "أَصْلي، الدرع المفتوح ضد الاحتيال", en: "Asli, the open scam shield" },
-        why: {
-          ar: "يلامس كل مقيم ويحوّل الانفتاح إلى ثقة، ويعيد استخدام تسعة مشاريع من SiteQ8.",
-          en: "Touches every resident, turns openness into trust and reuses nine SiteQ8 projects."
-        },
-        scores: { reach: 5, harm: 5, open: 5, feas: 4, lev: 5 }
-      },
-      {
-        id: "sme",
-        short: { ar: "ماسح المنشآت الصغيرة", en: "the small business scanner" },
-        name: { ar: "ماسح الضوابط الأساسية للأمن السيبراني للمنشآت الصغيرة", en: "Cyber baseline scanner for small businesses" },
-        why: {
-          ar: "يتوافق بقوة مع الأدوات القائمة، لكنه يصل إلى المنشآت لا إلى السكان.",
-          en: "Strong fit with existing tools, but it reaches businesses rather than residents."
-        },
-        scores: { reach: 2, harm: 3, open: 4, feas: 4, lev: 5 }
-      },
-      {
-        id: "devkit",
-        short: { ar: "حزمة المطور الكويتي", en: "the Kuwait developer kit" },
-        name: { ar: "حزمة المطور الكويتي للتحقق من الرقم المدني والآيبان والعناوين والعطل", en: "Kuwait developer kit for civil ID, IBAN, address and holiday checks" },
-        why: {
-          ar: "سريعة البناء، لكنها تفيد الناس بشكل غير مباشر فقط.",
-          en: "Quick to build, but it helps people only indirectly."
-        },
-        scores: { reach: 2, harm: 2, open: 5, feas: 5, lev: 3 }
-      },
-      {
-        id: "laws",
-        short: { ar: "مدونة التشريعات", en: "the legislation corpus" },
-        name: { ar: "مدونة مفتوحة للتشريعات الكويتية", en: "Open corpus of Kuwaiti legislation" },
-        why: {
-          ar: "مفيدة للمحامين والباحثين، غير أن جمع النصوص وتوحيدها بطيء.",
-          en: "Valuable to lawyers and researchers, but collecting and consolidating texts is slow."
-        },
-        scores: { reach: 3, harm: 2, open: 4, feas: 3, lev: 4 }
-      },
-      {
-        id: "heat",
-        short: { ar: "لوحة الصمود", en: "the resilience dashboard" },
-        name: { ar: "لوحة الصمود أمام الحر وانقطاع الكهرباء", en: "Heat and power resilience dashboard" },
-        why: {
-          ar: "حاجتها حقيقية، لكنها تعتمد على بيانات غير منشورة.",
-          en: "A real need, but it depends on data that is not published."
-        },
-        scores: { reach: 4, harm: 3, open: 3, feas: 3, lev: 1 }
-      },
-      {
-        id: "lahja",
-        short: { ar: "بيانات اللهجة الكويتية", en: "the Kuwaiti Arabic data" },
-        name: { ar: "بيانات ونماذج لغوية مفتوحة للهجة الكويتية", en: "Open Kuwaiti Arabic language data and models" },
-        why: {
-          ar: "قيمتها عالية، لكنها تحتاج إلى بيانات ضخمة مرخّصة وسنوات من العمل.",
-          en: "High value, but it needs large licensed datasets and years of work."
-        },
-        scores: { reach: 3, harm: 2, open: 5, feas: 2, lev: 2 }
-      }
-    ],
-
-    phases: [
-      {
-        n: 0,
-        title: { ar: "الأساس", en: "Foundations" },
-        when: { ar: "الأسبوعان ١ و٢", en: "Weeks 1 and 2" },
-        dates: { ar: "٤ إلى ١٥ أكتوبر ٢٠٢٦", en: "4 to 15 October 2026" },
-        goals: [
-          { ar: "اعتماد الاسم والنطاق والتراخيص", en: "Approve the name, scope and licences" },
-          { ar: "نشر سياسة الإدراج وإشعار الخصوصية", en: "Publish the listing policy and the privacy notice" },
-          { ar: "مخطط السجل بإصداره ١ مع اختبارات تفرضه", en: "Registry schema version 1, enforced by tests" },
-          { ar: "إدخال أول ٢٥ جهة رسمية مع مصادرها", en: "Seed the first 25 official bodies with sources" }
-        ],
-        exit: {
-          ar: "نجاح اختبارات المخطط، ووجود مصدر وتاريخ تحقق لكل قيد مُدخل.",
-          en: "Schema tests pass, and every seeded entry has a source and a verification date."
-        }
-      },
-      {
-        n: 1,
-        title: { ar: "التغذية وصفحة الفحص", en: "Feed and check page" },
-        when: { ar: "الأسابيع ٣ إلى ٨", en: "Weeks 3 to 8" },
-        dates: { ar: "١٨ أكتوبر إلى ٢٦ نوفمبر ٢٠٢٦", en: "18 October to 26 November 2026" },
-        goals: [
-          { ar: "رصد كل ساعة من سجلات الشهادات والنطاقات الجديدة", en: "Hourly detection from certificate logs and new domains" },
-          { ar: "قائمة مراجعة بموافقتين لكل إدراج", en: "A review queue with two approvals per listing" },
-          { ar: "نشر التغذية موقّعةً بـ٨ صيغ", en: "The feed published and signed in 8 formats" },
-          { ar: "صفحة الفحص بالعربية والإنجليزية", en: "The check page in Arabic and English" }
-        ],
-        exit: {
-          ar: "أن يقل الوسيط الزمني من الرصد إلى الإدراج عن ٦ ساعات، وأن تقل الإيجابيات الكاذبة المراجَعة عن ١٪.",
-          en: "Median time from detection to listing is under 6 hours, and reviewed false positives are under 1%."
-        }
-      },
-      {
-        n: 2,
-        title: { ar: "الوصول", en: "Reach" },
-        when: { ar: "الأسابيع ٩ إلى ١٦", en: "Weeks 9 to 16" },
-        dates: { ar: "٢٩ نوفمبر ٢٠٢٦ إلى ٢١ يناير ٢٠٢٧", en: "29 November 2026 to 21 January 2027" },
-        goals: [
-          { ar: "إضافة متصفح تعمل على Chromium وFirefox", en: "A browser extension for Chromium and Firefox" },
-          { ar: "بوت على تيليجرام", en: "A Telegram bot" },
-          { ar: "٧ لغات مع اختبارات تفرض اكتمالها", en: "7 languages, with completeness enforced by tests" },
-          { ar: "نموذج بلاغ يحمي الخصوصية أولًا", en: "A report form that puts privacy first" }
-        ],
-        exit: {
-          ar: "اجتياز اللغات السبع اختبارات الاكتمال، وإتاحة الإضافة في المتجرين.",
-          en: "All seven languages pass the completeness tests, and the extension is live in both stores."
-        }
-      },
-      {
-        n: 3,
-        title: { ar: "الوكلاء والتكامل", en: "Agents and integrations" },
-        when: { ar: "الأشهر ٥ إلى ٩", en: "Months 5 to 9" },
-        dates: { ar: "فبراير إلى يونيو ٢٠٢٧", en: "February to June 2027" },
-        goals: [
-          { ar: "وكيل فرز يخضع لاعتماد بشري", en: "A triage agent with human sign-off" },
-          { ar: "خادم MCP وواجهة البنوك وشركات الاتصالات", en: "The MCP server and the bank and telco API" },
-          { ar: "ملفات طلب الإيقاف لمسجلي النطاقات ومزودي الاستضافة", en: "Takedown packets for registrars and hosting providers" },
-          { ar: "الاستعداد لاحتيال التبرعات قبل رمضان ٢٠٢٧", en: "Readiness for charity scams before Ramadan 2027" }
-        ],
-        exit: {
-          ar: "أن تستهلك جهتان على الأقل التغذية في بيئة الإنتاج.",
-          en: "At least two institutions consume the feed in production."
-        }
-      },
-      {
-        n: 4,
-        title: { ar: "الرعاية المستدامة", en: "Stewardship" },
-        when: { ar: "الأشهر ١٠ إلى ١٢", en: "Months 10 to 12" },
-        dates: { ar: "يوليو إلى سبتمبر ٢٠٢٧", en: "July to September 2027" },
-        goals: [
-          { ar: "ميثاق حوكمة وجهة راعية محايدة", en: "A governance charter and a neutral steward" },
-          { ar: "نموذج رعاية لا يشتري إدراجًا ولا حذفًا", en: "A sponsorship model that cannot buy listings or removals" },
-          { ar: "أول تقرير شفافية سنوي", en: "The first annual transparency report" }
-        ],
-        exit: {
-          ar: "نشر تقرير الشفافية، وعمل المشروع شهرًا كاملًا دون مؤسسه.",
-          en: "The transparency report is published, and the project runs for a full month without its founder."
-        }
-      }
-    ],
-
-    reuse: [
-      { repo: "KWTCyberWatch", role: { ar: "مراقبة شفافية الشهادات ورصد النطاقات المشابهة", en: "Certificate Transparency monitoring and lookalike domain detection" } },
-      { repo: "PhishWatch", role: { ar: "مرشحو النطاقات المشابهة من CertStream وOpenSquat", en: "Lookalike candidates from CertStream and OpenSquat" } },
-      { repo: "PhishBOT", role: { ar: "محرك لتحليل الصفحات مع واجهة REST", en: "Page analysis engine with a REST API" } },
-      { repo: "PhishHunter", role: { ar: "رصد مواقع التصيّد من إشارات متعددة", en: "Phishing site detection from multiple signals" } },
-      { repo: "Ghirbal", role: { ar: "استخراج المؤشرات من الرسائل مع التصدير بصيغة STIX 2.1", en: "Indicator extraction from messages, with STIX 2.1 export" } },
-      { repo: "Kashif", role: { ar: "رصد البيانات الحساسة داخل المتصفح، ويُعاد استخدامه لتنقيح البلاغات", en: "In-browser detection of sensitive data, reused to redact reports" } },
-      { repo: "Wa3i", role: { ar: "محتوى التوعية بالعربية", en: "Arabic awareness content" } },
-      { repo: "KaliMCP", role: { ar: "خبرة بناء خوادم MCP لتكامل المساعدات الذكية", en: "Experience building MCP servers, for the assistant integration" } },
-      { repo: "KW-OS", role: { ar: "دليل المصادر المفتوحة في الكويت للتعريف بالمشروع وبناء مجتمعه", en: "Kuwait's open-source directory, for listing and community" } }
     ],
 
     trust: [
@@ -877,177 +531,78 @@
         id: "evidence",
         title: { ar: "الأدلة", en: "Evidence" },
         body: {
-          ar: "يحفظ كل إدراج الرابط ووقت الالتقاط وبصمة لقطة الشاشة وسبب الإدراج.",
-          en: "Every listing stores the link, the capture time, a screenshot hash and the reason."
+          ar: "يحفظ مع كل إدراج سببه وأدلته، كلقطة الشاشة ووقت التقاطها أو بيانات الشهادة.",
+          en: "Each listing is stored with its reason and its evidence, such as a screenshot and the time it was taken, or the certificate record."
         }
       },
       {
         id: "keys",
-        title: { ar: "مفتاحان", en: "Two keys" },
+        title: { ar: "موافقتان", en: "Two approvals" },
         body: {
-          ar: "لا يستطيع شخص واحد أو وكيل منفرد أن يُدرج أو يحذف، بل يجب أن يتفق مراجعان.",
-          en: "No single person or agent can list or delist. Two reviewers must agree."
+          ar: "لا يدرج شيء بقرار شخص واحد، فكل إدراج يحتاج إلى موافقة مراجعين اثنين.",
+          en: "No one can list anything alone. Every listing needs the approval of two reviewers."
         }
       },
       {
         id: "expiry",
-        title: { ar: "انتهاء الصلاحية", en: "Expiry" },
+        title: { ar: "مدة الإدراج", en: "Expiry" },
         body: {
-          ar: "تنتهي صلاحية القيود بعد ٩٠ يومًا ما لم يُعَد تأكيدها، لأن النطاقات تنتقل بين المالكين.",
-          en: "Entries expire after 90 days unless confirmed again, because domains change hands."
+          ar: "ينتهي الإدراج بعد 90 يوما ما لم يؤكد من جديد، لأن النطاقات تنتقل من مالك إلى آخر.",
+          en: "A listing expires after 90 days unless it is confirmed again, because domains change hands."
         }
       },
       {
         id: "appeals",
         title: { ar: "الاعتراض", en: "Appeals" },
         body: {
-          ar: "يستطيع أي أحد الاعتراض على إدراج، والهدف البتّ فيه خلال ٧٢ ساعة مع تسجيل كل حذف.",
-          en: "Anyone can appeal a listing. The target is a decision within 72 hours, and every delisting is logged."
+          ar: "يحق لأي أحد أن يعترض على إدراج، والهدف أن يبت فيه خلال 72 ساعة، ويسجل كل حذف مع سببه.",
+          en: "Anyone can appeal a listing. The target is a decision within 72 hours, and every removal is recorded with its reason."
         }
       },
       {
         id: "privacy",
         title: { ar: "الخصوصية", en: "Privacy" },
         body: {
-          ar: "لا تدخل أي بيانات شخصية إلى التغذية، والبلاغات مجهولة المصدر افتراضيًا وتُنقَّح على الجهاز، وفق مبادئ لائحة حماية خصوصية البيانات الصادرة عن هيئة الاتصالات وتقنية المعلومات بالقرار رقم ٢٦ لسنة ٢٠٢٤.",
-          en: "No personal data enters the feed. Reports are anonymous by default and redacted on the device, following the principles of CITRA's Data Privacy Protection Regulation, Resolution No. 26 of 2024."
+          ar: "لا تدخل القائمة أي بيانات شخصية، وتزال بيانات صاحب البلاغ على جهازه، وفق مبادئ لائحة حماية خصوصية البيانات الصادرة عن هيئة الاتصالات وتقنية المعلومات بالقرار رقم 26 لسنة 2024.",
+          en: "No personal data enters the list, and the reporter's own details are removed on their device, following the principles of CITRA's Data Privacy Protection Regulation, Resolution No. 26 of 2024."
         },
         url: "https://www.tamimi.com/news/kuwait-data-privacy-protection-regulations"
-      },
-      {
-        id: "licences",
-        title: { ar: "التراخيص", en: "Licences" },
-        body: {
-          ar: "تُنشر الشيفرة بترخيص MIT، ويُنشر السجل والتغذية ومحتوى التوعية بترخيص CC BY 4.0.",
-          en: "Code is released under the MIT licence. The registry, the feed and the awareness content are released under CC BY 4.0."
-        }
       },
       {
         id: "neutrality",
         title: { ar: "الحياد", en: "Neutrality" },
         body: {
-          ar: "لا يعرض المشروع إعلانات ولا يتتبّع أحدًا ولا يقبل إدراجًا مدفوعًا، فالرعاة يموّلون العمل لا الإدراج أو الحذف.",
-          en: "No ads, no tracking and no paid placement. Sponsors fund the work, never a listing or a removal."
-        }
-      },
-      {
-        id: "security",
-        title: { ar: "الأمان", en: "Security" },
-        body: {
-          ar: "تُوقَّع الإصدارات وتُحمى الفروع، ويستخدم مشرفان على الأقل مفاتيح أمان مادية.",
-          en: "Releases are signed, branches are protected, and at least two maintainers use hardware security keys."
+          ar: "لا إعلانات ولا تتبع ولا إدراج مدفوع، ومن يدعم العمل لا يشتري به إدراجا ولا حذفا.",
+          en: "No ads, no tracking and no paid listing. Supporting the work buys neither a listing nor a removal."
         }
       },
       {
         id: "place",
-        title: { ar: "موقعه", en: "Its place" },
+        title: { ar: "مع الجهات الرسمية", en: "Alongside the official bodies" },
         body: {
-          ar: "يُكمّل أَصْلي الجهود الرسمية مثل وحدة الإيقاف في وزارة الداخلية وغرفة «أمان» الافتراضية التي تربط البنوك بالنيابة العامة ووحدة الجرائم المالية، إذ يوجّه الضحايا إلى بنوكهم وإلى الوزارة ولا يحل محل أي منها أبدًا.",
-          en: "Asli complements official work such as the Ministry of Interior's takedown unit and the Aman virtual room that links banks, the Public Prosecution and the financial crimes unit. It routes victims to their bank and to the ministry, and it never replaces any of them."
+          ar: "يكمل أصلي عمل الجهات الرسمية، كوحدة إيقاف المواقع في وزارة الداخلية وغرفة «أمان» التي تربط البنوك بالنيابة العامة ووحدة الجرائم المالية، فيوجه الضحايا إلى بنوكهم وإلى الوزارة ولا يحل محل أي منها.",
+          en: "Asli complements official work such as the Ministry of Interior's takedown unit and the Aman virtual room that links banks, the Public Prosecution and the financial crimes unit. It sends victims to their bank and to the ministry, and replaces neither."
         },
         url: "https://meatechwatch.com/?p=26822"
       }
     ],
 
-    measures: [
-      {
-        metric: { ar: "الوسيط الزمني من الرصد إلى الإدراج", en: "Median time from detection to listing" },
-        target: { ar: "أقل من ٦ ساعات في المرحلة ١، وأقل من ساعة في المرحلة ٣", en: "Under 6 hours in Phase 1 and under an hour in Phase 3" }
-      },
-      {
-        metric: { ar: "نسبة الإيجابيات الكاذبة المراجَعة", en: "Reviewed false positive rate" },
-        target: { ar: "أقل من ١٪", en: "Under 1%" }
-      },
-      {
-        metric: { ar: "الجهات الرسمية في السجل", en: "Official bodies in the registry" },
-        target: { ar: "٢٥ جهة في المرحلة ٠، و١٠٠ جهة بنهاية المرحلة ٢", en: "25 in Phase 0 and 100 by the end of Phase 2" }
-      },
-      {
-        metric: { ar: "اللغات", en: "Languages" },
-        target: { ar: "٧ لغات بنهاية المرحلة ٢", en: "7 by the end of Phase 2" }
-      },
-      {
-        metric: { ar: "الجهات المستهلكة للتغذية", en: "Institutions consuming the feed" },
-        target: { ar: "٥ جهات بنهاية السنة الأولى", en: "5 by the end of the first year" }
-      },
-      {
-        metric: { ar: "حجم صفحة الفحص", en: "Check page weight" },
-        target: { ar: "أقل من ١٠٠ كيلوبايت مضغوطة، وتعمل على اتصال ضعيف", en: "Under 100 KB compressed, usable on a weak connection" }
-      },
-      {
-        metric: { ar: "المقاييس المفتوحة", en: "Open metrics" },
-        target: { ar: "تُنشر كل شهر", en: "Published every month" }
-      }
+    /* The files under docs/data, grouped by who would want them. */
+    files: [
+      { names: ["registry.json"], use: { ar: "القنوات الرسمية ومصادرها وتواريخ التحقق منها", en: "Official channels, their sources and the dates they were checked" } },
+      { names: ["feed.json", "feed.csv", "feed.txt"], use: { ar: "قائمة الاحتيال كاملة بأدلتها، ثم في جدول ونص عادي", en: "The scam list in full with its evidence, then as a table and as plain text" } },
+      { names: ["hosts.txt", "adguard.txt", "rpz.zone"], use: { ar: "قوائم حجب للجهاز وللمتصفح ولخادم DNS", en: "Blocking lists for a device, a browser and a DNS server" } },
+      { names: ["feed.stix2.json", "feed.misp.json"], use: { ar: "للمنصات التي تتبادل مؤشرات التهديد", en: "For platforms that exchange threat indicators" } },
+      { names: ["meta.json"], use: { ar: "الأعداد وتاريخ آخر بناء وحال قراءة السجلات", en: "Counts, the date of the last build and how reading the logs went" } }
     ],
 
-    risks: [
-      {
-        risk: { ar: "إدراج موقع مشروع عن طريق الخطأ", en: "A legitimate site is listed by mistake" },
-        response: {
-          ar: "يراجع كل إدراج شخصان وتُحفظ أدلته، وتنتهي صلاحيته بعد ٩٠ يومًا، ويبقى مسار الاعتراض مفتوحًا للجميع.",
-          en: "Two reviewers, stored evidence, a 90-day expiry and a public appeal path."
-        }
-      },
-      {
-        risk: { ar: "دراسة المحتالين للشيفرة المفتوحة للتهرب منها", en: "Scammers study the open code to evade it" },
-        response: {
-          ar: "نفتح المنهجية ونُبقي كلمات المراقبة والمرشحين غير المؤكَّدين خاصة حتى يُؤكَّد الإدراج.",
-          en: "The method is open, but watch terms and unconfirmed candidates stay private until a listing is confirmed."
-        }
-      },
-      {
-        risk: { ar: "نسخ مزيفة من أَصْلي نفسه", en: "Fake copies of Asli itself" },
-        response: {
-          ar: "يُدرج أَصْلي قنواته الأصلية في السجل ويوقّع كل إصدار، ولا يطلب مالًا ولا بيانات شخصية أبدًا.",
-          en: "Asli lists its own genuine channels in the registry, signs every release and never asks for money or personal data."
-        }
-      },
-      {
-        risk: { ar: "شعور الجهات الرسمية بالانكشاف", en: "Official bodies feel exposed" },
-        response: {
-          ar: "لا يتضمن السجل إلا القنوات العامة مع مصادرها، ولا يطلق أي حكم على أمن أي جهة.",
-          en: "The registry lists only public channels with their sources and makes no claim about any body's security."
-        }
-      },
-      {
-        risk: { ar: "إرهاق المشرفين", en: "Maintainer burnout" },
-        response: {
-          ar: "نعتمد الأتمتة أولًا ونناوب بين المراجعين، ثم نختبر في المرحلة ٤ قدرة المشروع على العمل شهرًا دون مؤسسه.",
-          en: "Automation first, rotating reviewers, and the Phase 4 test of a month without the founder."
-        }
-      },
-      {
-        risk: { ar: "التعرض القانوني", en: "Legal exposure" },
-        response: {
-          ar: "يراجع مستشار قانوني سياسة الإدراج في المرحلة ٠، ويذكر كل إدراج وقائع بأدلتها لا آراء.",
-          en: "Counsel reviews the listing policy in Phase 0, and every listing states facts with evidence, not opinions."
-        }
-      }
-    ],
-
-    serves: [
-      { title: { ar: "السكان", en: "Residents" }, body: { ar: "إجابة واضحة بلغتهم دون تثبيت أي شيء.", en: "A clear answer in their own language, with nothing to install." } },
-      { title: { ar: "البنوك", en: "Banks" }, body: { ar: "تغذية تربطها فرق مكافحة الاحتيال بأنظمتها، ومحتوى يلائم حملة دراية.", en: "A feed their fraud teams can plug in, and content that fits the Diraya campaign." } },
-      { title: { ar: "شركات الاتصالات", en: "Telcos" }, body: { ar: "قوائم جاهزة لتصفية الرسائل النصية وطلبات DNS.", en: "Lists ready for SMS and DNS filtering." } },
-      {
-        title: { ar: "الجهات التنظيمية وجهات إنفاذ القانون", en: "Regulators and law enforcement" },
-        body: {
-          ar: "إنذار مبكر وملفات إيقاف جاهزة للمركز الوطني للأمن السيبراني وهيئة الاتصالات وتقنية المعلومات ووزارة الداخلية.",
-          en: "Early warning and ready takedown packets for the National Cyber Security Center, CITRA and the Ministry of Interior."
-        }
-      },
-      { title: { ar: "المطورون", en: "Developers" }, body: { ar: "نقاط وصول ثابتة وخادم MCP للبناء عليها.", en: "Static endpoints and an MCP server to build on." } },
-      { title: { ar: "المعلمون", en: "Educators" }, body: { ar: "نشرة شهرية بأنماط حقيقية للمدارس وأماكن العمل.", en: "A monthly brief of real patterns for schools and workplaces." } }
-    ],
-
-    steps: [
-      { ar: "اعتماد اسم أَصْلي والنطاق والتراخيص.", en: "Approve the name Asli, the scope and the licences." },
-      { ar: "نشر سياسة الإدراج وآلية الاعتراض وإشعار الخصوصية.", en: "Publish the listing policy, the appeal process and the privacy notice." },
-      { ar: "تعريف مخطط السجل بإصداره ١ والاختبارات التي تفرضه.", en: "Define registry schema version 1 and the tests that enforce it." },
-      { ar: "إدخال أول ٢٥ جهة رسمية مع مصدر وتاريخ لكل حقل.", en: "Seed the first 25 official bodies, with a source and a date for every field." },
-      { ar: "نقل مراقب الشهادات من KWTCyberWatch إلى مهمة مجدولة في GitHub Actions.", en: "Move the KWTCyberWatch certificate watcher into a scheduled GitHub Actions job." },
-      { ar: "فتح قائمة المراجعة بنماذج الطلبات في GitHub ودعوة مراجعَين اثنين.", en: "Open the review queue with GitHub issue forms and invite two reviewers." },
-      { ar: "طلب مراجعة قانونية لسياسة الإدراج.", en: "Ask counsel to review the listing policy." }
+    related: [
+      { repo: "KWTCyberWatch", role: { ar: "يراقب سجلات الشهادات بحثا عن نطاقات تقلد الجهات الكويتية", en: "Watches the certificate logs for domains that imitate Kuwaiti bodies" } },
+      { repo: "PhishHunter", role: { ar: "يفحص موقعا مشبوها من رابطه وشهادته وبيانات تسجيله", en: "Examines a suspicious site from its link, its certificate and its registration" } },
+      { repo: "Ghirbal", role: { ar: "يستخرج الروابط والعناوين والبصمات من نص غير مرتب", en: "Pulls links, addresses and hashes out of messy text" } },
+      { repo: "Kashif", role: { ar: "يكشف البيانات الحساسة في ملفاتك من غير أن تغادر متصفحك", en: "Finds sensitive data in your files without them leaving the browser" } },
+      { repo: "Wa3i", role: { ar: "أدلة توعية بالعربية للأفراد والمؤسسات", en: "Awareness guides in Arabic for people and organisations" } },
+      { repo: "scam-game", role: { ar: "لعبة تدرب على تمييز رسائل الاحتيال", en: "A game that trains people to spot scam messages" } }
     ]
   };
 

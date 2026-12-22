@@ -24,8 +24,8 @@
 
   var PRESSURE = {
     ar: [
-      "خلال ٢٤ ساعة", "خلال 24 ساعة", "وإلا", "الآن", "فورًا", "فورا", "اليوم",
-      "سيتم إيقاف", "سيتم تعليق", "تم تعليق", "تم إيقاف", "موقوف", "معلق", "معلّق",
+      "خلال ٢٤ ساعة", "خلال 24 ساعة", "وإلا", "الآن", "فورا", "اليوم",
+      "سيتم إيقاف", "سيتم تعليق", "تم تعليق", "تم إيقاف", "موقوف", "معلق",
       "آخر تحذير", "آخر فرصة", "تنتهي صلاحية", "تنتهي اليوم", "بادر", "سارع", "قبل فوات"
     ],
     en: [
@@ -46,12 +46,13 @@
     the time. Asking for one is. Both halves have to be present.
   */
   var ASKS = {
-    ar: ["أرسل", "ارسل", "شارك", "أدخل", "ادخل", "زودنا", "زوّدنا", "اكتب", "أعد إرسال", "زوّدني", "أخبرنا"],
+    ar: ["أرسل", "ارسل", "شارك", "أدخل", "ادخل", "زودنا", "اكتب", "أعد إرسال", "زودني", "أخبرنا"],
     en: ["reply with", "send", "share", "enter", "provide", "confirm", "give us", "forward", "tell us", "type"]
   };
 
+  /* A message may carry Arabic diacritics or not, so both sides are compared without them. */
   function lower(text) {
-    return String(text || "").toLowerCase();
+    return String(text || "").toLowerCase().replace(/[\u064B-\u0652\u0670]/g, "");
   }
 
   function hosts(text) {

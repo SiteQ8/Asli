@@ -1,7 +1,6 @@
 # Privacy notice
 
-Short version: Asli is built so that there is almost nothing to protect, because
-almost nothing is collected.
+In short: Asli collects almost nothing, so there is almost nothing to protect.
 
 ## The site and the checker
 
@@ -10,17 +9,22 @@ almost nothing is collected.
 - There are no analytics, no advertising and no tracking scripts on any page.
 - The only outside request the pages make is to Google Fonts for two typefaces.
   If you block it, everything still works with your system fonts.
-- One thing is stored on your own device: your language choice, under the key
-  `asli.lang`. Clearing site data removes it.
+- Two things are stored on your own device: your language choice, under the key
+  `asli.lang`, and a note that you have seen the disclaimer, under `asli-notice`.
+  Clearing site data removes both.
 - The site is hosted on GitHub Pages, so GitHub sees the request that fetches the
   page, as it does for any site hosted there.
 
 ## Reports people send
 
-When the report form opens in Phase 2, reports will be redacted on the device
-before they are sent: names, civil ID numbers, account numbers and phone numbers
-belonging to the person reporting are stripped before anything leaves the phone.
-Reports are anonymous by default, and there is no account to create.
+The report page removes civil ID, IBAN, card and account numbers and email
+addresses on your device. Phone numbers stay, because the number a scam tells you
+to call is evidence, and you can remove your own with one tap. The page does not
+recognise names and addresses, so read the text before you send it.
+
+Nothing is sent until you submit the form on GitHub yourself. The report is then
+public and carries your GitHub account name. If you do not want that, copy the
+text and send it to your bank or to the Ministry of Interior.
 
 ## What the published data contains
 

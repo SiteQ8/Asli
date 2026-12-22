@@ -9,17 +9,17 @@
   var T = {
     skip: { ar: "انتقل إلى الفحص", en: "Skip to the check" },
     lang: { ar: "English", en: "العربية" },
-    home: { ar: "عن المشروع", en: "About the project" },
+    home: { ar: "الصفحة الرئيسية", en: "Home" },
     report: { ar: "أبلغ عن احتيال", en: "Report a scam" },
-    help: { ar: "وقع الاحتيال بالفعل", en: "It already happened" },
+    help: { ar: "تعرضت للاحتيال", en: "I was scammed" },
     title: { ar: "افحص رسالة", en: "Check a message" },
     lead: {
-      ar: "الصق رسالة أو رابطًا أو رقمًا، فيقارنه أَصْلي بسجل القنوات الرسمية الكويتية وبتغذية الاحتيال المؤكدة ويشرح لك سبب الحكم.",
-      en: "Paste a message, a link or a number. Asli compares it with Kuwait's registry of genuine official channels and the confirmed scam feed, then explains the verdict."
+      ar: "الصق رسالة أو رابطا أو رقما، فيقارنه أصلي بسجل القنوات الرسمية في الكويت وبقائمة الاحتيال المؤكدة، ويشرح لك سبب الحكم.",
+      en: "Paste a message, a link or a number. Asli compares it with the registry of Kuwait's official channels and with the list of confirmed scams, then explains the verdict."
     },
     privacy: {
-      ar: "يجري الفحص كله داخل متصفحك، فلا تغادر الرسالة جهازك ولا يُرسل منها شيء إلى أي خادم.",
-      en: "The whole check runs inside your browser. The message never leaves your device and nothing is sent to any server."
+      ar: "الفحص كله في متصفحك، فلا تغادر الرسالة جهازك ولا يرسل منها شيء إلى أي خادم.",
+      en: "The whole check happens in your browser. The message never leaves your device and nothing is sent to a server."
     },
     labelText: { ar: "الرسالة", en: "The message" },
     placeholder: {
@@ -29,86 +29,86 @@
     labelChannel: { ar: "كيف وصلتك", en: "How it reached you" },
     run: { ar: "افحص", en: "Check" },
     clear: { ar: "امسح", en: "Clear" },
-    empty: { ar: "الصق رسالة أولًا.", en: "Paste a message first." },
+    empty: { ar: "الصق الرسالة أولا.", en: "Paste a message first." },
     loading: { ar: "يجري تحميل البيانات", en: "Loading data" },
     ready: {
-      ar: "البيانات جاهزة: {bodies} جهة رسمية و{feed} مؤشر احتيال مؤكد",
-      en: "Data ready: {bodies} official bodies and {feed} confirmed scam indicators"
+      ar: "في السجل {bodies} جهة رسمية، وفي قائمة الاحتيال {feed} إدراج",
+      en: "{bodies} official bodies in the registry, {feed} listings in the scam list"
     },
     offline: {
-      ar: "تعذّر تحميل البيانات، لذا يعمل الفحص بقواعد عامة فقط دون السجل.",
-      en: "The data could not be loaded, so the check runs on general rules only, without the registry."
+      ar: "تعذر تحميل السجل، لذلك يعمل الفحص بالقواعد العامة وحدها.",
+      en: "The registry could not be loaded, so the check runs on the general rules alone."
     },
     verdict: { ar: "الحكم", en: "Verdict" },
-    checks: { ar: "الفحوص", en: "Checks" },
-    todo: { ar: "ما الذي تفعله", en: "What to do" },
+    checks: { ar: "ما فحصه أصلي", en: "What Asli checked" },
+    todo: { ar: "ماذا تفعل", en: "What to do" },
     sourceLabel: { ar: "المصدر", en: "Source" },
     vListed: { ar: "احتيال مؤكد", en: "Confirmed scam" },
     vListedWhy: {
-      ar: "يرد أحد عناصر الرسالة في تغذية الاحتيال المؤكدة بعد مراجعة بشرية.",
-      en: "Something in this message is in the confirmed scam feed, after human review."
+      ar: "في الرسالة رابط أو رقم مدرج في قائمة الاحتيال بعد مراجعته.",
+      en: "A link or a number in this message is in the scam list, where people reviewed it."
     },
     vImpersonation: { ar: "انتحال صفة", en: "Impersonation" },
     vImpersonationWhy: {
-      ar: "تدّعي الرسالة هوية رسمية لا يؤكدها السجل.",
-      en: "It claims an official identity that the registry does not confirm."
+      ar: "تتحدث الرسالة باسم جهة رسمية أو بنك، ولا شيء في السجل يؤيدها.",
+      en: "It speaks for an official body or a bank, and nothing in the registry backs it up."
     },
     vOfficial: { ar: "قناة رسمية", en: "Official channel" },
     vOfficialWhy: {
-      ar: "تعود الروابط الواردة إلى نطاقات رسمية يعرفها السجل، ومع ذلك لا تشارك رمز التحقق مع أي أحد.",
-      en: "The links point to official domains the registry knows. Even so, never share a one-time code with anyone."
+      ar: "الروابط في الرسالة على نطاقات رسمية يعرفها السجل، ومع ذلك لا تعط رمز التحقق لأحد.",
+      en: "The links are on official domains the registry knows. Even so, never give a one-time code to anyone."
     },
-    vUnverified: { ar: "غير موثّق", en: "Unverified" },
+    vUnverified: { ar: "غير مؤكدة", en: "Unverified" },
     vUnverifiedWhy: {
-      ar: "لا يعرف السجل هذا المرسل، ولا يعني المجهولُ أنه آمن.",
-      en: "The registry does not know this sender, and unknown does not mean safe."
+      ar: "لا يعرف السجل هذا المرسل، وهذا لا يعني أنه آمن.",
+      en: "The registry does not know this sender, and that does not mean it is safe."
     },
     adviceBad: {
-      ar: "لا تفتح الروابط ولا تدفع شيئًا ولا ترسل أي رمز، وإن كنت قد فعلت فاتصل ببنكك فورًا ثم أبلغ وزارة الداخلية، ويمكنك التحقق من معاملاتك الحكومية داخل تطبيق سهل.",
+      ar: "لا تضغط على الروابط ولا تدفع شيئا ولا ترسل أي رمز، وإن كنت قد فعلت فاتصل ببنكك فورا ثم أبلغ وزارة الداخلية، أما معاملاتك الحكومية فراجعها في تطبيق سهل.",
       en: "Do not open the links, do not pay anything and do not send any code. If you already did, call your bank now and report it to the Ministry of Interior. Government matters can be checked inside the Sahel app."
     },
     adviceOfficial: {
-      ar: "تعامل مع الخدمة من داخل التطبيق أو الموقع الرسمي مباشرة، ولا تشارك رمز التحقق مع أي أحد مهما كان.",
-      en: "Use the official app or website directly, and never share a one-time code with anyone at all."
+      ar: "أنجز معاملتك من التطبيق أو الموقع الرسمي مباشرة، ولا تعط رمز التحقق لأحد أيا كان.",
+      en: "Use the official app or website directly, and never give a one-time code to anyone at all."
     },
     adviceUnknown: {
-      ar: "تحقّق من المرسل بقناة تعرفها أنت، مثل الرقم المطبوع خلف بطاقتك أو الموقع الرسمي الذي تكتبه بنفسك.",
+      ar: "تأكد من المرسل بطريق تعرفه أنت، كالرقم المطبوع خلف بطاقتك أو الموقع الرسمي الذي تكتب عنوانه بنفسك.",
       en: "Verify the sender through a channel you already trust, such as the number printed on your card or an official site you type yourself."
     },
     fLinks: { ar: "الروابط في الرسالة: {list}", en: "Links in the message: {list}" },
-    fNoLinks: { ar: "لا توجد روابط في الرسالة.", en: "No links in the message." },
+    fNoLinks: { ar: "لا روابط في الرسالة.", en: "There are no links in the message." },
     fPhones: { ar: "الأرقام في الرسالة: {list}", en: "Numbers in the message: {list}" },
-    fClaim: { ar: "تدّعي الرسالة أنها من {name}.", en: "It claims to come from {name}." },
+    fClaim: { ar: "تقول الرسالة إنها من {name}.", en: "It says it comes from {name}." },
     fNoClaim: { ar: "لا تذكر الرسالة جهة رسمية يعرفها السجل.", en: "It does not name an official body the registry knows." },
-    fListed: { ar: "مدرج في تغذية الاحتيال المؤكدة: {list}", en: "In the confirmed scam feed: {list}" },
-    fOfficial: { ar: "{host} نطاق رسمي لـ{name} في السجل.", en: "{host} is an official domain of {name} in the registry." },
-    fLookalike: { ar: "{host} يستعير اسم {name} وهو ليس من نطاقاتها.", en: "{host} borrows the name of {name} and is not one of its domains." },
-    fUnknown: { ar: "{host} لا يعرفه السجل.", en: "{host} is unknown to the registry." },
-    fPolicy: { ar: "تخالف الرسالة سياسة منشورة: {text}", en: "It breaks a published policy: {text}" },
+    fListed: { ar: "مدرج في قائمة الاحتيال: {list}", en: "In the scam list: {list}" },
+    fOfficial: { ar: "النطاق {host} من نطاقات {name} في السجل.", en: "{host} is one of the domains of {name} in the registry." },
+    fLookalike: { ar: "النطاق {host} يستعير اسم {name} وليس من نطاقاتها.", en: "{host} borrows the name of {name} and is not one of its domains." },
+    fUnknown: { ar: "لا يعرف السجل النطاق {host}.", en: "The registry does not know {host}." },
+    fPolicy: { ar: "تخالف الرسالة إعلانا رسميا: {text}", en: "It goes against a public announcement: {text}" },
     fNumberMatch: { ar: "الرقم {number} من الأرقام التي تنشرها {name}.", en: "{number} is one of the numbers {name} publishes." },
     fNumberUnknown: {
-      ar: "الرقم {number} ليس من الأرقام التي تنشرها {name} على موقعها، وهي تنشر {list}.",
+      ar: "الرقم {number} ليس من الأرقام التي تنشرها {name} في موقعها، والمنشور فيه {list}.",
       en: "{number} is not among the numbers {name} publishes on its own site, which are {list}."
     },
-    fNoPolicy: { ar: "لا تخالف الرسالة أي سياسة منشورة في السجل.", en: "It breaks no published policy in the registry." },
-    fPressure: { ar: "تستخدم الرسالة الضغط بمهلة أو تهديد أو أمر بالتصرف فورًا.", en: "It uses pressure: a deadline, a threat or an order to act now." },
-    fNoPressure: { ar: "لا توجد أساليب ضغط واضحة.", en: "No clear pressure tactics." },
+    fNoPolicy: { ar: "لا تخالف الرسالة أي إعلان محفوظ في السجل.", en: "It does not go against any announcement kept in the registry." },
+    fPressure: { ar: "تستعجلك الرسالة بمهلة أو تهديد أو طلب فوري.", en: "It hurries you with a deadline, a threat or an order to act now." },
+    fNoPressure: { ar: "لا استعجال في الرسالة ولا تهديد.", en: "It does not hurry or threaten you." },
     fSample: {
-      ar: "بيانات تجريبية: {name} جهة وهمية في السجل وُضعت لتوضيح طريقة عمل الأداة فقط، فنطاقها وأرقامها مختلقة.",
+      ar: "{name} جهة وهمية وضعت في السجل لبيان طريقة عمل الأداة، فنطاقها وأرقامها مختلقة.",
       en: "Demo data: {name} is a fictional sample body in the registry, kept only to show how the tool works. Its domain and numbers are invented."
     },
-    dataTitle: { ar: "البيانات نفسها مفتوحة", en: "The data itself is open" },
+    dataTitle: { ar: "البيانات للتنزيل", en: "The data, to download" },
     dataLead: {
-      ar: "يستطيع أي بنك أو شركة اتصالات أو مطوّر أن يستهلك الملفات نفسها التي تعمل بها هذه الصفحة.",
-      en: "Any bank, telco or developer can consume the same files this page runs on."
+      ar: "هذه هي الملفات التي تعمل بها الصفحة، ويستطيع أي بنك أو شركة اتصالات أو مطور أن يربطها بأنظمته.",
+      en: "These are the files this page runs on. Any bank, telco or developer can connect them to their systems."
     },
     footer: {
-      ar: "أَصْلي مشروع مفتوح المصدر من علي العنزي، والبيانات منشورة بترخيص CC BY 4.0.",
-      en: "Asli is an open-source project by Ali AlEnezi. The data is published under CC BY 4.0."
+      ar: "أصلي من عمل علي العنزي، شيفرته برخصة MIT وبياناته برخصة CC BY 4.0.",
+      en: "Asli is by Ali AlEnezi. The code is under the MIT licence and the data under CC BY 4.0."
     },
-    source: { ar: "الشيفرة المصدرية", en: "Source code" },
+    source: { ar: "الشيفرة على GitHub", en: "Code on GitHub" },
     policy: { ar: "سياسة الإدراج", en: "Listing policy" },
-    privacyDoc: { ar: "إشعار الخصوصية", en: "Privacy notice" }
+    privacyDoc: { ar: "الخصوصية", en: "Privacy" }
   };
 
   var CHANNELS = [
@@ -123,14 +123,14 @@
 
   var DATA_FILES = [
     { file: "registry.json", ar: "سجل القنوات الرسمية", en: "Registry of official channels" },
-    { file: "feed.json", ar: "تغذية الاحتيال، JSON", en: "Scam feed, JSON" },
-    { file: "feed.csv", ar: "تغذية الاحتيال، CSV", en: "Scam feed, CSV" },
-    { file: "hosts.txt", ar: "ملف hosts", en: "hosts file" },
-    { file: "adguard.txt", ar: "قائمة AdGuard", en: "AdGuard list" },
-    { file: "rpz.zone", ar: "منطقة DNS RPZ", en: "DNS RPZ zone" },
-    { file: "feed.stix2.json", ar: "حزمة STIX 2.1", en: "STIX 2.1 bundle" },
-    { file: "feed.misp.json", ar: "حدث MISP", en: "MISP event" },
-    { file: "meta.json", ar: "الأعداد ووقت البناء", en: "Counts and build time" }
+    { file: "feed.json", ar: "قائمة الاحتيال كاملة", en: "The full scam list" },
+    { file: "feed.csv", ar: "القائمة في جدول", en: "The list as a table" },
+    { file: "hosts.txt", ar: "قائمة حجب للجهاز", en: "Blocking list for a device" },
+    { file: "adguard.txt", ar: "قائمة حجب للمتصفح", en: "Blocking list for a browser" },
+    { file: "rpz.zone", ar: "قائمة حجب لخادم DNS", en: "Blocking list for a DNS server" },
+    { file: "feed.stix2.json", ar: "القائمة بصيغة STIX 2.1", en: "The list in STIX 2.1" },
+    { file: "feed.misp.json", ar: "القائمة بصيغة MISP", en: "The list for MISP" },
+    { file: "meta.json", ar: "الأعداد وتاريخ آخر بناء", en: "Counts and the date of the last build" }
   ];
 
   var lang = initialLang();
@@ -159,9 +159,10 @@
     return pair[lang] || pair.en || pair.ar || "";
   }
 
-  function num(value) {
-    var s = String(value);
-    return lang === "ar" ? s.replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }) : s;
+  /* The name of a body inside an English sentence: the Ministry of Interior, but DHL. */
+  function named(body) {
+    var takesThe = lang === "en" && /^(Ministry|Public|General|National|Central|Communication|Kuwait Banking)\b/.test(body.name.en);
+    return (takesThe ? "the " : "") + P(body.name);
   }
 
   function h(tag, props, children) {
@@ -212,7 +213,7 @@
     var node = doc.getElementById("dataState");
     if (!state.meta) { node.textContent = t("offline"); node.classList.add("is-warn"); return; }
     node.classList.remove("is-warn");
-    node.textContent = t("ready", { bodies: num(state.meta.bodies), feed: num(state.meta.feed) });
+    node.textContent = t("ready", { bodies: state.meta.bodies, feed: state.meta.feed });
   }
 
   /* Rendering */
@@ -244,9 +245,22 @@
     }));
   }
 
+  function icon(status) {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = doc.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "icon icon-" + status);
+    var mark = doc.createElementNS(NS, status === "info" ? "circle" : "path");
+    if (status === "info") { mark.setAttribute("cx", "8"); mark.setAttribute("cy", "8"); mark.setAttribute("r", "2.2"); }
+    else mark.setAttribute("d", status === "pass" ? "M4.5 8.5 7 11 11.5 5.5" : "M5 5 11 11M11 5 5 11");
+    svg.appendChild(mark);
+    return svg;
+  }
+
   function line(status, text, source) {
     return h("li", { className: "check st-" + status }, [
-      h("span", { className: "check-icon", "aria-hidden": "true", text: status === "flag" ? "✕" : status === "pass" ? "✓" : "•" }),
+      h("span", { className: "check-icon" }, [icon(status)]),
       h("div", { className: "check-text" }, [
         h("p", { text: text }),
         source ? h("p", { className: "src" }, [h("a", { href: source, rel: "noopener", text: t("sourceLabel") })]) : null
@@ -268,7 +282,7 @@
     var findings = [];
     findings.push(line("info", result.hosts.length ? t("fLinks", { list: result.hosts.join(listSep()) }) : t("fNoLinks")));
     if (result.phones.length) findings.push(line("info", t("fPhones", { list: result.phones.join(listSep()) })));
-    findings.push(line("info", result.claimed ? t("fClaim", { name: P(result.claimed.name) }) : t("fNoClaim")));
+    findings.push(line("info", result.claimed ? t("fClaim", { name: named(result.claimed) }) : t("fNoClaim")));
 
     /* Say so whenever a fictional sample body takes part in the result. */
     var samples = [];
@@ -276,20 +290,20 @@
       .concat(result.official.map(function (o) { return o.body; }))
       .concat(result.lookalike.map(function (l) { return l.body; }))
       .forEach(function (b) { if (b && b.sample && samples.indexOf(b) < 0) samples.push(b); });
-    samples.forEach(function (b) { findings.push(line("info", t("fSample", { name: P(b.name) }))); });
+    samples.forEach(function (b) { findings.push(line("info", t("fSample", { name: named(b) }))); });
 
     if (result.listed.length) findings.push(line("flag", t("fListed", { list: result.listed.join(listSep()) })));
-    result.lookalike.forEach(function (l) { findings.push(line("flag", t("fLookalike", { host: l.host, name: P(l.body.name) }))); });
-    result.official.forEach(function (o) { findings.push(line("pass", t("fOfficial", { host: o.host, name: P(o.body.name) }))); });
+    result.lookalike.forEach(function (l) { findings.push(line("flag", t("fLookalike", { host: l.host, name: named(l.body) }))); });
+    result.official.forEach(function (o) { findings.push(line("pass", t("fOfficial", { host: o.host, name: named(o.body) }))); });
     result.unknown.forEach(function (u) { findings.push(line("info", t("fUnknown", { host: u }))); });
 
     result.matchedNumbers.forEach(function (n) {
-      findings.push(line("pass", t("fNumberMatch", { number: n, name: P(result.claimed.name) })));
+      findings.push(line("pass", t("fNumberMatch", { number: n, name: named(result.claimed) })));
     });
     result.unpublishedNumbers.forEach(function (n) {
       findings.push(line("flag", t("fNumberUnknown", {
         number: n,
-        name: P(result.claimed.name),
+        name: named(result.claimed),
         list: result.published.join(listSep())
       })));
     });
@@ -330,7 +344,7 @@
   function applyLang() {
     doc.documentElement.setAttribute("lang", lang);
     doc.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    doc.title = t("title") + " | " + (lang === "ar" ? "أَصْلي" : "Asli");
+    doc.title = t("title") + " | " + (lang === "ar" ? "أصلي" : "Asli");
     doc.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.getAttribute("data-t")); });
     doc.querySelectorAll("[data-t-placeholder]").forEach(function (n) { n.setAttribute("placeholder", t(n.getAttribute("data-t-placeholder"))); });
     doc.querySelectorAll("[data-t-aria]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-t-aria"))); });

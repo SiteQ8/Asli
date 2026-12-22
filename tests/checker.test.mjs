@@ -223,6 +223,14 @@ test("the same request in Arabic is caught too", () => {
   assert.equal(r.verdict, "impersonation");
 });
 
+test("a message written with diacritics is read like one without them", () => {
+  const plain = Checker.check({ text: "أرسل رمز التحقق فورا", channel: "sms" }, data);
+  const marked = Checker.check({ text: "أرسل رمز التحق\u0651ق فور\u064Bا", channel: "sms" }, data);
+  assert.equal(plain.verdict, "impersonation");
+  assert.equal(marked.verdict, plain.verdict);
+  assert.equal(marked.pressure, plain.pressure);
+});
+
 test("a warning that mentions a code without asking for it is not flagged", () => {
   const r = Checker.check(
     { text: "Reminder: we will never ask you for your one-time code. Keep it to yourself.", channel: "sms" },

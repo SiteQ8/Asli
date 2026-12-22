@@ -8,16 +8,16 @@ The most useful contributions right now, in order:
    that get impersonated and are not listed yet.
 3. **Channel policies.** Public statements of the form "we never ask for X" or
    "notices only arrive through Y", with a link to where the body said it.
-4. **Translations.** The site speaks Arabic and English today. Hindi, Urdu,
-   Malayalam, Bengali and Tagalog come in Phase 2.
+4. **Translations.** The site is in Arabic and English. Hindi, Urdu, Malayalam,
+   Bengali and Tagalog would reach many more people here.
 
 ## Ground rules
 
-- Every fact carries a source. No exceptions, including for things everyone knows.
-- Arabic is not an afterthought: it is the default language of the site, and
-  every string exists in both languages or the tests fail.
-- No dashes in prose, plain human wording, and Arabic sentences link with
-  connectives rather than breaking mid sentence with a full stop.
+- Every fact carries a source, including things everyone knows.
+- Arabic is the default language of the site, and every string exists in both
+  languages or the tests fail.
+- Write plainly and without dashes. An Arabic sentence has one full stop, at its
+  end, and carries no diacritics.
 - Do not add dependencies. The site is plain HTML, CSS and JavaScript; the tools
   run on the Node standard library.
 

@@ -26,7 +26,7 @@ const redact = (text, options) => plain(R.redact(text, { lang: "en", ...(options
 test("a Kuwaiti civil id never survives", () => {
   const out = redact("My civil id is 289010112345 and I paid already");
   assert.ok(!out.text.includes("289010112345"));
-  assert.ok(out.text.includes("[civil id removed]"));
+  assert.ok(out.text.includes("[civil ID removed]"));
   assert.equal(out.removed.civilId, 1);
 });
 

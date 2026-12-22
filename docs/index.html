@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أَصْلي | درع الكويت المفتوح ضد الاحتيال</title>
-<meta name="description" content="أَصْلي سجل مفتوح المصدر للقنوات الرسمية الأصلية في الكويت وتغذية مُراجَعة بروابط الاحتيال وأرقامه، يستطيع الجميع أن يتحقق منها ويعيد استخدامها مجانًا.">
+<title>أصلي | درع الكويت في وجه الاحتيال</title>
+<meta name="description" content="سجل موثق للقنوات الرسمية في الكويت تقارن به أي رسالة تصلك، وقائمة بروابط الاحتيال وأرقامه لا يدخلها شيء قبل مراجعته.">
 <meta name="author" content="Ali AlEnezi">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#EEF3F1" media="(prefers-color-scheme: light)">
@@ -13,8 +13,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Asli">
-<meta property="og:title" content="أَصْلي | Asli">
-<meta property="og:description" content="Kuwait's open scam shield: a verified registry of genuine official channels and a reviewed feed of scam links and numbers.">
+<meta property="og:title" content="أصلي | Asli">
+<meta property="og:description" content="Kuwait's open scam shield: a verified registry of genuine official channels and a reviewed list of scam links and numbers.">
 <meta property="og:url" content="https://asli.3li.info/">
 <meta property="og:image" content="https://asli.3li.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -27,18 +27,20 @@
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
 <a class="skip" href="#content" data-t="nav.skip">انتقل إلى المحتوى</a>
 
 <header class="masthead">
-  <a class="brand" href="#top"><span class="brand-ar" lang="ar">أَصْلي</span><span class="brand-en" lang="en">Asli</span></a>
+  <a class="brand" href="#top"><span class="brand-ar" lang="ar">أصلي</span><span class="brand-en" lang="en">Asli</span></a>
   <div class="bar-actions">
-    <button id="lang" class="lang" type="button" data-t-aria="nav.langLabel"><span data-t="nav.lang">English</span></button>
-    <a class="repo primary-link" href="check.html" data-t="nav.check">افحص رسالة</a>
     <a class="repo" href="report.html" data-t="nav.report">أبلغ عن احتيال</a>
-    <a class="repo" href="help.html" data-t="nav.help">وقع الاحتيال بالفعل</a>
-    <a class="repo" href="https://github.com/SiteQ8/Asli" data-t="nav.repo">المصدر على GitHub</a>
+    <a class="repo" href="help.html" data-t="nav.help">تعرضت للاحتيال</a>
+    <a class="repo sq-l" href="about/"><span data-l="ar" lang="ar">عن أصلي</span><span data-l="en" lang="en">About Asli</span></a>
+    <button type="button" class="repo sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+    <button id="lang" class="lang" type="button" aria-label="اعرض الصفحة بالإنجليزية" data-t-aria="nav.langLabel"><span data-t="nav.lang">English</span></button>
+    <a class="repo primary-link" href="check.html" data-t="nav.check">افحص رسالة</a>
   </div>
 </header>
 
@@ -46,161 +48,116 @@
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-text">
-        <p class="kicker" data-t="hero.kicker"></p>
-        <h1 id="hero-title" data-t="hero.title"></h1>
-        <p class="hero-lead" data-t="hero.lead"></p>
-        <p class="hero-name" data-t="hero.name"></p>
+        <h1 id="hero-title" data-t="hero.title">هل هذه الرسالة أصلية؟</h1>
+        <p class="hero-lead" data-t="hero.lead">تصلك رسالة باسم وزارة أو هيئة أو شركة توصيل ولا تدري إن كانت منها، فيقارنها أصلي بالقنوات الرسمية لتلك الجهة ويبين لك ما طابقها وما خالفها.</p>
         <p class="cta">
-          <a class="btn primary" href="check.html" data-t="hero.ctaCheck"></a>
-          <a class="btn" href="#problem" data-t="hero.ctaStart"></a>
-          <a class="btn" href="#demo" data-t="hero.ctaDemo"></a>
+          <a class="btn primary" href="check.html" data-t="hero.ctaCheck">افحص رسالة</a>
+          <a class="btn" href="#demo" data-t="hero.ctaDemo">شاهد مثالا</a>
         </p>
+        <p class="hero-already"><a href="help.html" data-t="hero.already">إن كنت قد دفعت أو أرسلت رمز التحقق فابدأ بخطوات الساعة الأولى</a></p>
+        <p class="hero-status" data-t="hero.status">في السجل اليوم 23 جهة رسمية ومعها 3 جهات وهمية للتجربة، أما قائمة الاحتيال فتبقى فارغة إلى أن يعتمد أول إدراج بأدلته.</p>
       </div>
       <figure class="hero-seal">
-        <svg id="seal" viewBox="-212 -212 424 424" role="img" data-t-aria="hero.seal"></svg>
+        <svg id="seal" viewBox="-212 -212 424 424" role="img" aria-label="ختم زخرفي على طريقة طباعة الأوراق النقدية وفي وسطه كلمة أصلي" data-t-aria="hero.seal"></svg>
+        <figcaption data-t="hero.name">الأصلي هو الحقيقي غير المزيف، وللكلمة المعنى نفسه في الهندية والأردية.</figcaption>
       </figure>
     </section>
 
     <section class="tongues" aria-labelledby="tongues-label">
-      <p id="tongues-label" class="small-label" data-t="hero.langs"></p>
+      <h2 id="tongues-label" class="small-label" data-t="hero.langs">السؤال نفسه بسبع من اللغات التي يتحدث بها الناس في الكويت</h2>
       <ul id="tongues" class="tongues-list"></ul>
     </section>
 
     <noscript>
-      <p class="noscript" lang="ar" dir="rtl">تحتاج الأجزاء التفاعلية في هذه الصفحة إلى جافاسكربت، ويمكنك قراءة النص الكامل في الملف <a href="https://github.com/SiteQ8/Asli/blob/main/PROJECT.ar.md">PROJECT.ar.md</a> على GitHub.</p>
-      <p class="noscript" lang="en" dir="ltr">The interactive parts of this page need JavaScript. The full text is in <a href="https://github.com/SiteQ8/Asli/blob/main/PROJECT.md">PROJECT.md</a> on GitHub.</p>
+      <p class="noscript" lang="ar" dir="rtl">تحتاج بقية الصفحة إلى جافاسكربت، ونصها كاملا في الملف <a href="https://github.com/SiteQ8/Asli/blob/main/PROJECT.ar.md">PROJECT.ar.md</a> على GitHub.</p>
+      <p class="noscript" lang="en" dir="ltr">The rest of this page needs JavaScript. Its full text is in <a href="https://github.com/SiteQ8/Asli/blob/main/PROJECT.md">PROJECT.md</a> on GitHub.</p>
     </noscript>
 
     <div class="layout" id="content">
       <nav class="toc" aria-labelledby="toc-title">
-        <p id="toc-title" class="small-label" data-t="nav.index"></p>
+        <p id="toc-title" class="small-label" data-t="nav.index">في هذه الصفحة</p>
         <ol>
-          <li><a href="#problem" data-t="sec.problem"></a></li>
-          <li><a href="#idea" data-t="sec.idea"></a></li>
-          <li><a href="#demo" data-t="sec.demo"></a></li>
-          <li><a href="#how" data-t="sec.how"></a></li>
-          <li><a href="#why" data-t="sec.why"></a></li>
-          <li><a href="#roadmap" data-t="sec.roadmap"></a></li>
-          <li><a href="#reuse" data-t="sec.reuse"></a></li>
-          <li><a href="#trust" data-t="sec.trust"></a></li>
-          <li><a href="#measures" data-t="sec.measures"></a></li>
-          <li><a href="#risks" data-t="sec.risks"></a></li>
-          <li><a href="#serves" data-t="sec.serves"></a></li>
-          <li><a href="#next" data-t="sec.next"></a></li>
+          <li><a href="#problem" data-t="sec.problem">المشكلة</a></li>
+          <li><a href="#idea" data-t="sec.idea">الفكرة</a></li>
+          <li><a href="#demo" data-t="sec.demo">مثال على الفحص</a></li>
+          <li><a href="#how" data-t="sec.how">كيف يعمل</a></li>
+          <li><a href="#trust" data-t="sec.trust">قواعد النشر</a></li>
+          <li><a href="#data" data-t="sec.data">البيانات</a></li>
+          <li><a href="#related" data-t="sec.related">أدوات في الموضوع</a></li>
         </ol>
       </nav>
 
       <div class="parts">
         <section class="part" id="problem" aria-labelledby="problem-title">
-          <h2 id="problem-title" data-t="problem.title"></h2>
-          <p class="lead" data-t="problem.lead"></p>
+          <h2 id="problem-title" data-t="problem.title">يصل الاحتيال إلى كل من في الكويت وبكل لغة</h2>
+          <p class="lead" data-t="problem.lead">هذه الأرقام من بيانات رسمية وتقارير منشورة، ومع كل سطر مصدره.</p>
           <ol id="ledger" class="ledger"></ol>
-          <aside class="analysis" aria-labelledby="analysis-label">
-            <p id="analysis-label" class="analysis-label" data-t="problem.analysisLabel"></p>
-            <p data-t="problem.analysis"></p>
-          </aside>
+          <h3 class="sub" data-t="problem.analysisLabel">ما ينقصنا</h3>
+          <p class="local" data-t="problem.analysis">ينقص الكويت سجل يقرؤه البرنامج كما يقرؤه الإنسان، فيه القنوات الأصلية وروابط الاحتيال المؤكدة وما لا تطلبه منك أي جهة رسمية، فالتحذيرات تنتشر اليوم صورا في وسائل التواصل بلغة أو لغتين ولا يستفيد منها تطبيق بنك ولا متصفح.</p>
         </section>
 
         <section class="part" id="idea" aria-labelledby="idea-title">
-          <h2 id="idea-title" data-t="idea.title"></h2>
-          <p class="lead" data-t="idea.lead"></p>
+          <h2 id="idea-title" data-t="idea.title">ابدأ من الأصلي</h2>
+          <p class="lead" data-t="idea.lead">نطاقات الاحتيال لا تنتهي، أما القنوات الرسمية في الكويت فقليلة ومعروفة، لذلك يبدأ كل فحص من قائمة الأصلي ثم ينظر في قائمة المزيف.</p>
           <div class="compare">
             <div class="compare-col is-block">
-              <h3 data-t="idea.blockTitle"></h3>
+              <h3 data-t="idea.blockTitle">قائمة حجب وحدها</h3>
               <ul id="idea-block" class="marks"></ul>
             </div>
             <div class="compare-col is-registry">
-              <h3 data-t="idea.regTitle"></h3>
+              <h3 data-t="idea.regTitle">قائمة الأصلي أولا</h3>
               <ul id="idea-registry" class="marks"></ul>
             </div>
           </div>
-          <h3 class="sub" data-t="idea.openTitle"></h3>
-          <ul id="idea-open" class="reasons"></ul>
-          <h3 class="sub" data-t="idea.localTitle"></h3>
-          <p class="local" data-t="idea.local"></p>
+          <h3 class="sub" data-t="idea.localTitle">ما لا تعرفه أدوات الفحص العالمية</h3>
+          <p class="local" data-t="idea.local">لا تعرف أدوات الفحص العالمية أن وزارة الداخلية لا ترسل المخالفات في رسائل نصية، ولا أن البنوك لا تطلب رمز التحقق من أحد، ولا أي النطاقات التي تبدو كويتية هو الأصلي، وعلى هذه المعرفة المحلية يقوم أصلي.</p>
+          <h3 class="sub" data-t="idea.openTitle">لماذا ننشر الشيفرة والبيانات</h3>
+          <dl id="idea-open" class="rows"></dl>
         </section>
 
         <section class="part" id="demo" aria-labelledby="demo-title">
-          <h2 id="demo-title" data-t="demo.title"></h2>
-          <p class="lead" data-t="demo.lead"></p>
-          <p class="note" data-t="demo.notice"></p>
+          <h2 id="demo-title" data-t="demo.title">مثال على الفحص</h2>
+          <p class="lead" data-t="demo.lead">اختر رسالة ليقرأها أصلي أمامك، فيستخرج روابطها ومن تدعي أنها منه ثم يقارن ذلك بالسجل ويبين سبب الحكم.</p>
           <div class="demo">
             <div class="demo-pick" role="group" aria-labelledby="demo-pick-label">
-              <p id="demo-pick-label" class="small-label" data-t="demo.samples"></p>
+              <p id="demo-pick-label" class="small-label" data-t="demo.samples">الرسائل</p>
               <div id="demo-samples" class="chips"></div>
             </div>
             <div class="demo-body">
-              <div id="demo-message" class="phone"></div>
+              <div id="demo-message" class="message"></div>
               <div class="demo-result">
-                <p class="small-label" data-t="demo.checks"></p>
+                <p class="small-label" data-t="demo.checks">ما فحصه أصلي</p>
                 <ol id="demo-steps" class="checks"></ol>
                 <div id="demo-verdict" class="verdict" aria-live="polite"></div>
               </div>
             </div>
-            <p class="note" data-t="demo.note"></p>
+            <p class="note" data-t="demo.notice">الرسائل هنا مكتوبة للعرض وروابطها على النطاق المحجوز example عدا نطاق وزارة الداخلية في مثال سهل، أما الفحص فيجري فعلا بالمحرك والسجل اللذين تعمل بهما صفحة الفحص، والبنوك وشركات الاتصالات في السجل وهمية فأسماؤها ونطاقاتها وأرقامها مختلقة.</p>
           </div>
         </section>
 
         <section class="part" id="how" aria-labelledby="how-title">
-          <h2 id="how-title" data-t="how.title"></h2>
-          <p class="lead" data-t="how.lead"></p>
-          <div id="lanes" class="lanes"></div>
-          <div id="lane-detail" class="lane-detail" aria-live="polite"></div>
-        </section>
-
-        <section class="part" id="why" aria-labelledby="why-title">
-          <h2 id="why-title" data-t="why.title"></h2>
-          <p class="lead" data-t="why.lead"></p>
-          <div class="weights" role="group" aria-labelledby="weights-label">
-            <p id="weights-label" class="small-label" data-t="why.weights"></p>
-            <div id="weights" class="weights-grid"></div>
-          </div>
-          <div class="matrix-wrap">
-            <table id="matrix" class="matrix"></table>
-          </div>
-          <p id="matrix-result" class="matrix-result" aria-live="polite"></p>
-          <p class="note"><span data-t="why.note"></span> <button id="matrix-reset" class="text-button" type="button" data-t="why.reset"></button></p>
-        </section>
-
-        <section class="part" id="roadmap" aria-labelledby="roadmap-title">
-          <h2 id="roadmap-title" data-t="roadmap.title"></h2>
-          <p class="lead" data-t="roadmap.lead"></p>
-          <ol id="phases" class="phases"></ol>
-        </section>
-
-        <section class="part" id="reuse" aria-labelledby="reuse-title">
-          <h2 id="reuse-title" data-t="reuse.title"></h2>
-          <p class="lead" data-t="reuse.lead"></p>
-          <ul id="reuse-list" class="reuse"></ul>
+          <h2 id="how-title" data-t="how.title">كيف يعمل</h2>
+          <p class="lead" data-t="how.lead">تدخل الأسماء والبلاغات ويراجعها الناس، ثم يخرج ما اعتمد في ملفات وصفحات يستخدمها الجميع.</p>
+          <ol id="stages" class="stages"></ol>
         </section>
 
         <section class="part" id="trust" aria-labelledby="trust-title">
-          <h2 id="trust-title" data-t="trust.title"></h2>
-          <p class="lead" data-t="trust.lead"></p>
-          <ul id="trust-list" class="grid"></ul>
+          <h2 id="trust-title" data-t="trust.title">قواعد النشر</h2>
+          <p class="lead" data-t="trust.lead">قد تضر قائمة الاحتيال بريئا إن أخطأت، لذلك وضعت هذه القواعد قبل أول إدراج.</p>
+          <dl id="trust-list" class="rows"></dl>
         </section>
 
-        <section class="part" id="measures" aria-labelledby="measures-title">
-          <h2 id="measures-title" data-t="measures.title"></h2>
-          <p class="lead" data-t="measures.lead"></p>
-          <table id="measures-table" class="register"></table>
+        <section class="part" id="data" aria-labelledby="data-title">
+          <h2 id="data-title" data-t="data.title">البيانات للتنزيل</h2>
+          <p class="lead" data-t="data.lead">هذه هي الملفات التي تعمل بها صفحات أصلي، ويستطيع أي بنك أو شركة اتصالات أو مطور أن يربطها بأنظمته برخصة CC BY 4.0.</p>
+          <table id="files" class="files"></table>
+          <p class="note"><a href="https://github.com/SiteQ8/Asli/blob/main/mcp/README.md" data-t="data.mcp">وللمساعدات الذكية خادم MCP يجيب من السجل نفسه</a></p>
         </section>
 
-        <section class="part" id="risks" aria-labelledby="risks-title">
-          <h2 id="risks-title" data-t="risks.title"></h2>
-          <table id="risks-table" class="register"></table>
-        </section>
-
-        <section class="part" id="serves" aria-labelledby="serves-title">
-          <h2 id="serves-title" data-t="serves.title"></h2>
-          <p class="lead" data-t="serves.note"></p>
-          <ul id="serves-list" class="grid"></ul>
-        </section>
-
-        <section class="part" id="next" aria-labelledby="next-title">
-          <h2 id="next-title" data-t="next.title"></h2>
-          <p class="lead" data-t="next.lead"></p>
-          <ol id="next-steps" class="numbered"></ol>
+        <section class="part" id="related" aria-labelledby="related-title">
+          <h2 id="related-title" data-t="related.title">أدوات في الموضوع نفسه</h2>
+          <p class="lead" data-t="related.lead">أدوات أخرى لعلي العنزي تعالج المشكلة من جوانب أخرى.</p>
+          <ul id="related-list" class="related"></ul>
         </section>
       </div>
     </div>
@@ -209,14 +166,17 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p data-t="footer.by"></p>
+    <p data-t="footer.by">أصلي من عمل علي العنزي، شيفرته برخصة MIT وبياناته برخصة CC BY 4.0.</p>
     <p class="foot-links">
-      <a href="https://github.com/SiteQ8/Asli" data-t="footer.source"></a>
-      <a id="full-text" href="https://github.com/SiteQ8/Asli/blob/main/PROJECT.ar.md" data-t="footer.text"></a>
-      <a href="report.html" data-t="nav.report"></a>
-      <a href="help.html" data-t="nav.help"></a>
-      <a href="data/registry.json" data-t="footer.data"></a>
-      <a href="https://github.com/SiteQ8/Asli/blob/main/LISTING-POLICY.md" data-t="footer.policy"></a>
+      <a href="check.html" data-t="nav.check">افحص رسالة</a>
+      <a href="report.html" data-t="nav.report">أبلغ عن احتيال</a>
+      <a href="help.html" data-t="nav.help">تعرضت للاحتيال</a>
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن أصلي</span><span data-l="en" lang="en">About Asli</span></a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+      <a href="https://github.com/SiteQ8/Asli/blob/main/LISTING-POLICY.md" data-t="footer.policy">سياسة الإدراج</a>
+      <a href="https://github.com/SiteQ8/Asli/blob/main/PRIVACY.md" data-t="footer.privacy">الخصوصية</a>
+      <a id="full-text" href="https://github.com/SiteQ8/Asli/blob/main/PROJECT.ar.md" data-t="footer.text">نص الصفحة كاملا</a>
+      <a href="https://github.com/SiteQ8/Asli" data-t="footer.source">الشيفرة على GitHub</a>
     </p>
   </div>
 </footer>
@@ -227,5 +187,37 @@
 <script src="seal.js"></script>
 <script src="app.js"></script>
 <script src="offline.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">أصلي عمل مستقل لعلي العنزي ولا يمثل أي جهة حكومية، وحكمه على الرسالة يساعدك ولا يغني عن سؤال الجهة نفسها، فإن كنت قد دفعت أو أرسلت رمزا فاتصل ببنكك فورا.</span><span data-l="en" lang="en" dir="ltr">Asli is independent work by Ali AlEnezi and does not represent any government body. Its verdict helps you judge a message and does not replace asking the body itself. If you have already paid or sent a code, call your bank at once.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at=".cta .primary" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ابدأ من هنا</span><span data-l="en" lang="en" dir="ltr">Start here</span></h2><p><span data-l="ar" lang="ar" dir="rtl">يفتح الزر صفحة الفحص، فالصق الرسالة فيها واختر كيف وصلتك ليظهر الحكم وسببه.</span><span data-l="en" lang="en" dir="ltr">This opens the check page. Paste the message, say how it reached you, and you get a verdict with its reason.</span></p></div>
+      <div class="sq-step" data-at=".hero-already" hidden><h2><span data-l="ar" lang="ar" dir="rtl">إن كنت قد دفعت</span><span data-l="en" lang="en" dir="ltr">If you have already paid</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا خطوات الساعة الأولى بترتيبها، وأولها الاتصال بالبنك.</span><span data-l="en" lang="en" dir="ltr">The steps of the first hour in order, starting with the call to your bank.</span></p></div>
+      <div class="sq-step" data-at="#demo-samples" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أربع رسائل للتجربة</span><span data-l="en" lang="en" dir="ltr">Four messages to try</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر رسالة منها ليظهر تحتها ما فحصه أصلي وكيف وصل إلى الحكم.</span><span data-l="en" lang="en" dir="ltr">Pick one, and below it you see what Asli checked and how it reached the verdict.</span></p></div>
+      <div class="sq-step" data-at="#trust-list" hidden><h2><span data-l="ar" lang="ar" dir="rtl">قواعد النشر</span><span data-l="en" lang="en" dir="ltr">The rules for listing</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كيف يدخل رابط قائمة الاحتيال ومتى يخرج منها وكيف يعترض صاحبه.</span><span data-l="en" lang="en" dir="ltr">How a link enters the scam list, when it leaves, and how its owner can appeal.</span></p></div>
+      <div class="sq-step" data-at="#files" hidden><h2><span data-l="ar" lang="ar" dir="rtl">البيانات</span><span data-l="en" lang="en" dir="ltr">The data</span></h2><p><span data-l="ar" lang="ar" dir="rtl">نزل السجل وقائمة الاحتيال بالصيغة التي يقرؤها نظامك.</span><span data-l="en" lang="en" dir="ltr">Download the registry and the scam list in the format your system reads.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="asli-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

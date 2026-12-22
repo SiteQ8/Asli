@@ -33,6 +33,5 @@ their reasoning are published.
 
 ## Timing
 
-Target for a first response: 72 hours. Nothing is guaranteed, because this is
-volunteer work, but a missed target is reported in the monthly transparency
-report rather than hidden.
+Target for a first response: 72 hours. It is a target and not a guarantee,
+because this is volunteer work.

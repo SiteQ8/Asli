@@ -10,13 +10,10 @@
   var doc = document;
   var SVG_NS = "http://www.w3.org/2000/svg";
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var narrow = window.matchMedia ? window.matchMedia("(max-width: 640px)") : { matches: false };
 
   var lang = initialLang();
   var state = {
     sample: C.demo.samples[0].id,
-    node: C.lanes[0].nodes[0].id,
-    weights: defaultWeights(),
     bodies: null,
     bodiesFailed: false,
     stampMotion: false
@@ -48,9 +45,11 @@
 
   function P(pair) { return glue(pair[lang]); }
 
-  function num(value, decimals) { return E.formatNumber(value, lang, decimals); }
-
-  function pct(value) { return num(value) + (lang === "ar" ? "٪" : "%"); }
+  /* The name of a body inside an English sentence: the Ministry of Interior, but DHL. */
+  function named(body) {
+    var takesThe = lang === "en" && /^(Ministry|Public|General|National|Central|Communication|Kuwait Banking)\b/.test(body.name.en);
+    return (takesThe ? "the " : "") + P(body.name);
+  }
 
   function fill(template, map) {
     return template.replace(/\{(\w+)\}/g, function (whole, key) {
@@ -133,7 +132,7 @@
   function renderLedger() {
     mount("ledger", C.evidence.map(function (e) {
       return h("li", {}, [
-        h("span", { className: "yr", text: num(e.year) }),
+        h("span", { className: "yr", text: String(e.year) }),
         h("div", {}, [
           h("p", { className: "fact", text: P(e.fact) }),
           h("p", { className: "src" }, [
@@ -152,9 +151,7 @@
     mount("idea-registry", C.idea.registry.map(function (item) {
       return h("li", {}, [icon("pass"), h("span", { text: P(item) })]);
     }));
-    mount("idea-open", C.idea.open.map(function (item) {
-      return h("li", {}, [h("h4", { text: P(item.title) }), h("p", { text: P(item.body) })]);
-    }));
+    mount("idea-open", rows(C.idea.open));
   }
 
   /* Demo */
@@ -208,7 +205,7 @@
     var sender = typeof s.from === "string" ? s.from : P(s.from);
 
     mount("demo-message", [
-      h("div", { className: "phone-meta" }, [
+      h("div", { className: "message-meta" }, [
         h("span", {}, [h("span", { className: "meta-k", text: T("demo.from") }), " ", h("bdi", { text: sender })]),
         h("span", {}, [h("span", { className: "meta-k", text: T("demo.channel") }), " ", h("span", { text: P(s.channelName) })])
       ]),
@@ -224,7 +221,7 @@
     }
 
     var r = window.AsliChecker.check({ text: s.text, channel: s.channel }, { bodies: state.bodies, feed: { domains: [], numbers: [] } });
-    var claimedName = r.claimed ? P(r.claimed.name) : "";
+    var claimedName = r.claimed ? named(r.claimed) : "";
     var items = [];
 
     var readLines = [r.hosts.length ? fill(T("f.links"), { links: r.hosts.join(T("common.listSep")) }) : T("f.noLinks")];
@@ -233,9 +230,9 @@
 
     if (r.lookalike.length) {
       var imitated = r.claimed || r.lookalike[0].body;
-      items.push(checkItem("flag", T("step.registry"), [fill(T("f.regMiss"), { host: r.lookalike[0].host, entity: P(imitated.name), official: officialList(imitated) })]));
+      items.push(checkItem("flag", T("step.registry"), [fill(T("f.regMiss"), { host: r.lookalike[0].host, entity: named(imitated), official: officialList(imitated) })]));
     } else if (r.official.length) {
-      items.push(checkItem("pass", T("step.registry"), [fill(T("f.regHit"), { host: r.official[0].host, entity: P(r.official[0].body.name) })]));
+      items.push(checkItem("pass", T("step.registry"), [fill(T("f.regHit"), { host: r.official[0].host, entity: named(r.official[0].body) })]));
     } else if (r.unknown.length) {
       items.push(checkItem("info", T("step.registry"), r.unknown.map(function (host) { return fill(T("f.regUnknown"), { host: host }); })));
     } else {
@@ -244,7 +241,7 @@
 
     if (r.lookalike.length) {
       items.push(checkItem("flag", T("step.lookalike"), r.lookalike.map(function (l) {
-        return fill(T("f.look"), { host: l.host, entity: P(l.body.name) });
+        return fill(T("f.look"), { host: l.host, entity: named(l.body) });
       })));
     } else {
       items.push(checkItem(r.hosts.length ? "pass" : "none", T("step.lookalike"), [T("f.noLook")]));
@@ -296,205 +293,50 @@
       });
   }
 
-  /* Architecture */
+  /* The rest of the page */
 
-  function findNode(id) {
-    var found = null;
-    C.lanes.forEach(function (lane) {
-      lane.nodes.forEach(function (n) { if (n.id === id) found = n; });
+  function rows(list) {
+    return list.map(function (item) {
+      return h("div", { className: "row" }, [
+        h("dt", { text: P(item.title) }),
+        h("dd", {}, [h("p", { text: P(item.body) }), item.url ? sourceLink(item.url) : null])
+      ]);
     });
-    return found;
   }
 
-  function renderLanes() {
-    var detail = doc.getElementById("lane-detail");
-    var lanesEl = doc.getElementById("lanes");
-    if (detail.parentNode === lanesEl) lanesEl.parentNode.insertBefore(detail, lanesEl.nextSibling);
-    mount("lanes", C.lanes.map(function (lane, i) {
-      return h("div", { className: "lane" }, [
-        h("h3", { className: "lane-title" }, [h("span", { className: "lane-n", text: num(i + 1) }), " ", h("span", { text: P(lane.title) })]),
-        h("ul", {}, lane.nodes.map(function (n) {
-          return h("li", {}, [h("button", {
-            type: "button",
-            className: "node",
-            "aria-pressed": n.id === state.node ? "true" : "false",
-            "aria-controls": "lane-detail",
-            text: P(n.title),
-            on: {
-              click: function () {
-                state.node = n.id;
-                renderLanes();
-                renderLaneDetail();
-              }
-            }
-          })]);
-        }))
+  function renderStages() {
+    mount("stages", C.stages.map(function (stage) {
+      return h("li", {}, [
+        h("h3", { text: P(stage.title) }),
+        h("dl", { className: "rows" }, rows(stage.parts))
       ]);
     }));
   }
 
-  function renderLaneDetail() {
-    var n = findNode(state.node);
-    var reuse;
-    if (n.reuses.length) {
-      var links = [];
-      n.reuses.forEach(function (repo, i) {
-        if (i) links.push(T("common.listSep"));
-        links.push(h("a", { href: "https://github.com/SiteQ8/" + repo, rel: "noopener", dir: "ltr", text: repo }));
-      });
-      reuse = h("p", { className: "reuses" }, [h("span", { className: "meta-k", text: T("how.reuses") }), " "].concat(links));
-    } else {
-      reuse = h("p", { className: "reuses", text: T("how.newPart") });
-    }
-    var detail = mount("lane-detail", [h("h3", { text: P(n.title) }), h("p", { text: P(n.body) }), reuse]);
-    placeLaneDetail(detail);
-  }
-
-  /* On a phone the lanes stack, so the detail sits right under the lane that holds the selected part. */
-  function placeLaneDetail(detail) {
-    var lanes = doc.getElementById("lanes");
-    if (narrow.matches) {
-      var laneIndex = 0;
-      C.lanes.forEach(function (lane, i) {
-        lane.nodes.forEach(function (n) { if (n.id === state.node) laneIndex = i; });
-      });
-      var laneEl = lanes.children[laneIndex];
-      if (laneEl && laneEl.nextSibling !== detail) lanes.insertBefore(detail, laneEl.nextSibling);
-    } else if (lanes.nextSibling !== detail) {
-      lanes.parentNode.insertBefore(detail, lanes.nextSibling);
-    }
-  }
-
-  /* Selection matrix */
-
-  function defaultWeights() {
-    var w = {};
-    C.criteria.forEach(function (c) { w[c.id] = c.weight; });
-    return w;
-  }
-
-  function weightShare(id) {
-    var sum = E.weightSum(state.weights);
-    return sum > 0 ? Math.round((state.weights[id] / sum) * 100) : 0;
-  }
-
-  function renderWeights() {
-    mount("weights", C.criteria.map(function (c) {
-      var out = h("output", { className: "w-out", "data-for": c.id, text: pct(weightShare(c.id)) });
-      var input = h("input", {
-        type: "range", min: "0", max: "10", step: "1", value: String(state.weights[c.id]),
-        "aria-label": fill(T("why.weightOf"), { name: P(c.name) }),
-        on: {
-          input: function (ev) {
-            state.weights[c.id] = Number(ev.target.value);
-            updateMatrix();
-          }
-        }
-      });
-      return h("div", { className: "weight" }, [
-        h("span", { className: "c-title", text: P(c.name) }),
-        h("span", { className: "c-desc", text: P(c.desc) }),
-        h("span", { className: "w" }, [input, out])
-      ]);
-    }));
-  }
-
-  function renderMatrixHead() {
-    var table = doc.getElementById("matrix");
+  function renderFiles() {
+    var table = doc.getElementById("files");
     table.textContent = "";
-    var head = h("tr", {}, [h("th", { scope: "col", className: "c-name", text: T("why.candidate") })]);
-    C.criteria.forEach(function (c) {
-      head.appendChild(h("th", { scope: "col", className: "c-crit", text: P(c.name) }));
-    });
-    head.appendChild(h("th", { scope: "col", className: "c-total", text: T("why.total") }));
-    table.appendChild(h("thead", {}, [head]));
-    table.appendChild(h("tbody", { id: "matrix-body" }));
-    updateMatrix();
-  }
-
-  function updateMatrix() {
-    C.criteria.forEach(function (c) {
-      var out = doc.querySelector('output[data-for="' + c.id + '"]');
-      if (out) out.textContent = pct(weightShare(c.id));
-    });
-    var ranked = E.rank(C.candidates, state.weights, C.criteria);
-    var top = ranked[0].score;
-    var zero = E.weightSum(state.weights) === 0;
-    var byId = {};
-    C.candidates.forEach(function (c) { byId[c.id] = c; });
-
-    mount("matrix-body", ranked.map(function (row) {
-      var c = byId[row.id];
-      var isTop = !zero && Math.abs(row.score - top) < 1e-9;
-      var cells = [h("th", { scope: "row", className: "c-name" }, [
-        h("span", { className: "cand" }, [
-          h("span", { text: P(c.name) }),
-          c.id === C.chosen ? h("span", { className: "tag", text: T("why.chosen") }) : null
-        ]),
-        h("span", { className: "cand-why", text: P(c.why) })
-      ])];
-      C.criteria.forEach(function (k) {
-        cells.push(h("td", { className: "c-score", text: num(c.scores[k.id]) }));
-      });
-      var meter = h("span", { className: "meter", "aria-hidden": "true" }, [h("i", { style: "width:" + (row.score / 5 * 100).toFixed(1) + "%" })]);
-      cells.push(h("td", { className: "c-total" }, [h("div", { className: "total" }, [meter, h("b", { text: num(row.score, 2) })])]));
-      return h("tr", { className: isTop ? "is-top" : "" }, cells);
-    }));
-
-    var result = doc.getElementById("matrix-result");
-    if (zero) { result.textContent = T("why.zero"); return; }
-    var winners = ranked.filter(function (r) { return Math.abs(r.score - top) < 1e-9; }).map(function (r) { return P(byId[r.id].short); });
-    result.textContent = fill(T(winners.length > 1 ? "why.tie" : "why.result"), { winner: joinAnd(winners), score: num(top, 2) });
-  }
-
-  /* Remaining sections */
-
-  function renderPhases() {
-    mount("phases", C.phases.map(function (p) {
-      return h("li", { className: "phase" }, [
-        h("div", { className: "phase-when" }, [
-          h("p", { className: "phase-n", text: fill(T("roadmap.phase"), { n: num(p.n) }) }),
-          h("p", { className: "phase-weeks", text: P(p.when) }),
-          h("p", { className: "phase-dates", text: P(p.dates) })
-        ]),
-        h("div", { className: "phase-body" }, [
-          h("h3", { text: P(p.title) }),
-          h("ul", { className: "goals" }, p.goals.map(function (g) { return h("li", { text: P(g) }); })),
-          h("div", { className: "exit" }, [
-            h("p", { className: "exit-label", text: T("roadmap.exit") }),
-            h("p", { text: P(p.exit) })
-          ])
-        ])
+    table.appendChild(h("thead", {}, [h("tr", {}, [
+      h("th", { scope: "col", text: T("data.file") }),
+      h("th", { scope: "col", text: T("data.use") })
+    ])]));
+    table.appendChild(h("tbody", {}, C.files.map(function (f) {
+      return h("tr", {}, [
+        h("td", { className: "names" }, [h("div", {}, f.names.map(function (name) {
+          return h("a", { href: "data/" + name, dir: "ltr", text: name });
+        }))]),
+        h("td", { text: P(f.use) })
       ]);
-    }));
+    })));
   }
 
-  function renderReuse() {
-    mount("reuse-list", C.reuse.map(function (r) {
+  function renderRelated() {
+    mount("related-list", C.related.map(function (r) {
       return h("li", {}, [
         h("a", { href: "https://github.com/SiteQ8/" + r.repo, rel: "noopener", dir: "ltr", text: r.repo }),
         h("p", { text: P(r.role) })
       ]);
     }));
-  }
-
-  function gridItems(list) {
-    return list.map(function (item) {
-      return h("li", {}, [
-        h("h3", { text: P(item.title) }),
-        h("p", { text: P(item.body) }),
-        item.url ? sourceLink(item.url) : null
-      ]);
-    });
-  }
-
-  function renderRegister(id, headKeys, rows) {
-    var table = doc.getElementById(id);
-    table.textContent = "";
-    table.appendChild(h("thead", {}, [h("tr", {}, headKeys.map(function (k) { return h("th", { scope: "col", text: T(k) }); }))]));
-    table.appendChild(h("tbody", {}, rows.map(function (r) {
-      return h("tr", {}, [h("th", { scope: "row", text: P(r[0]) }), h("td", { text: P(r[1]) })]);
-    })));
   }
 
   function renderAll() {
@@ -503,17 +345,10 @@
     renderIdea();
     renderDemoPicker();
     renderDemo();
-    renderLanes();
-    renderLaneDetail();
-    renderWeights();
-    renderMatrixHead();
-    renderPhases();
-    renderReuse();
-    mount("trust-list", gridItems(C.trust));
-    renderRegister("measures-table", ["measures.metric", "measures.target"], C.measures.map(function (m) { return [m.metric, m.target]; }));
-    renderRegister("risks-table", ["risks.risk", "risks.response"], C.risks.map(function (r) { return [r.risk, r.response]; }));
-    mount("serves-list", gridItems(C.serves));
-    mount("next-steps", C.steps.map(function (s) { return h("li", { text: P(s) }); }));
+    renderStages();
+    mount("trust-list", rows(C.trust));
+    renderFiles();
+    renderRelated();
   }
 
   function applyLang() {
@@ -557,14 +392,6 @@
   }
 
   doc.getElementById("lang").addEventListener("click", switchLang);
-  if (narrow.addEventListener) {
-    narrow.addEventListener("change", function () { placeLaneDetail(doc.getElementById("lane-detail")); });
-  }
-  doc.getElementById("matrix-reset").addEventListener("click", function () {
-    state.weights = defaultWeights();
-    renderWeights();
-    updateMatrix();
-  });
 
   applyLang();
   loadRegistry();

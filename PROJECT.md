@@ -1,22 +1,24 @@
 # Asli | Kuwait's open scam shield
 
-Version 0.4, September 2026. The registry holds 23 official bodies and 3 fictional sample bodies, the check page works with no connection, and the scam feed stays empty until the first reviewed listing
+A checked registry of Kuwait's official channels to compare any message with, and a scam list that nothing enters before it is reviewed.
 
-> This file is generated from the site's content file. Do not edit it by hand.
+> This file is built from the site's content file, so make any change there.
 
-Interactive site: https://asli.3li.info/?lang=en
+The site: https://asli.3li.info/?lang=en
 
 Arabic version: [PROJECT.ar.md](PROJECT.ar.md)
 
 ## Is this message genuine?
 
-Asli is an open, community-reviewed shield against scams in Kuwait. It publishes a verified registry of every genuine official channel and a live feed of confirmed scam links and numbers, so anyone can check a message in seconds and any bank, telco or app can plug it in.
+A message arrives in the name of a ministry, a regulator or a courier and you cannot tell whether they sent it. Asli compares it with that body's official channels and shows you what matches and what does not.
 
-Asli means genuine in Arabic, and the same word means the same thing in Hindi and Urdu.
+The registry holds 23 official bodies today, with 3 invented ones for trying the tool. The scam list stays empty until the first listing is approved with its evidence.
+
+Asli means genuine in Arabic, and the word has the same meaning in Hindi and Urdu.
 
 ## Scams reach everyone in Kuwait, in every language
 
-The evidence below comes from official statements and published reports. Each line links to its source.
+These figures come from official statements and published reports, each with its source.
 
 - About 3,000 cybercrime cases were reported in Kuwait in 2024, and fake text messages impersonating official bodies and banks were the most common type of fraud.
 
@@ -46,326 +48,166 @@ The evidence below comes from official statements and published reports. Each li
 
   [Central Bank of Kuwait press release, 3 February 2021](https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2021/02/202102031030-diraya-campaign-launches-video-addressing-e-crimes)
 
-> **Our analysis**
->
-> What is missing is a public layer that machines can read: which channels are genuine, which links are confirmed scams, and what each official body will never ask you to do. Today warnings travel as images on social media in one or two languages, so they cannot be plugged into a bank app, a telco filter or a browser.
+### What is missing
 
-## Verify the genuine, not only chase the fake
+Kuwait lacks a record that software can read as easily as people: which channels are genuine, which links are confirmed scams, and what no official body will ever ask of you. Today warnings travel as pictures on social media in one or two languages, so neither a bank app nor a browser can use them.
 
-Scam domains never run out, but Kuwait's official channels are few and knowable. Asli publishes both lists and starts every check from the genuine one.
+## Start from the genuine
+
+Scam domains never run out, while Kuwait's official channels are few and known. So every check starts from the list of genuine channels and only then looks at the list of fakes.
 
 ### A blocklist alone
 
-- Always a step behind: a new scam domain looks clean until someone reports it.
-- It can only say “known bad” or stay silent.
+- It is always a step behind, because a new domain looks clean until someone reports it.
+- It can only say “known scam” and is silent about everything else.
 
-### Registry first
+### The genuine list first
 
-- It knows every genuine domain, sender name, app and hotline of each official body, with a source for each.
-- It knows each body's channel policy, such as “traffic fine notices come only through Sahel”.
-- It flags anything that claims to be an official body but sits outside its registry entry, even before anyone reports it.
+- It knows each official body's domains, apps and numbers, and where each one was published.
+- It knows what a body has said about how it contacts people, such as sending traffic fine notices only in the Sahel app.
+- It flags anyone who claims to be an official body from outside its channels, even if no one has reported them.
 
-### Why it must be open source
+### What global checkers do not know
 
-- **Trust**: Every listing carries its evidence, and the Git history is a public audit trail of each decision.
-- **Reuse**: Banks, telcos, schools and app makers can adopt it in standard formats without a contract.
-- **Reach**: Community translators carry it to residents in their own languages.
-- **Durability**: It outlives any single sponsor, and anyone can fork it.
-- **Cost**: It runs on free public infrastructure: GitHub Pages and GitHub Actions.
+Global checkers do not know that the Ministry of Interior never sends fines by text message, that banks never ask anyone for a one-time code, or which of the domains that look Kuwaiti is the real one. Asli is built on that local knowledge.
 
-### What global checkers miss
+### Why the code and the data are public
 
-Global scam checkers do not know that the Ministry of Interior never sends traffic fines by text message, that Kuwaiti banks never ask for your one-time code, or how a fake fine reads in Arabic, Malayalam or Tagalog. Asli is built around that local knowledge.
+- **Trust**: Every listing comes with its evidence, and the Git history records each change, when it was made and by whom.
+- **Reuse**: Any bank, telco or school can take the data in standard formats without a contract.
+- **Durability**: It does not depend on one sponsor. Anyone who wants to copy it and carry on can do so.
+- **Cost**: It runs on GitHub Pages and GitHub Actions, with no server to manage and no running cost.
 
-## See a message checked
+## A message, checked
 
-Pick a sample. Asli reads it the way the Phase 1 checker will: it pulls out links and claims, compares them with the registry and explains the verdict.
+Pick a message and watch Asli read it: the links, who it claims to be from, how that compares with the registry, and the reason for the verdict.
 
-> Demo data: the messages in this demo are hardcoded samples that only show how the tool works. The checks themselves run live on the real checker and registry. The banks and telcos in the registry are fictional sample bodies, so every brand, domain and number in them is invented.
+> Demo data: these messages were written for the page, and their links use the reserved example domain, apart from the ministry's own domain in the Sahel sample. The check itself is real and runs on the same code and the same registry as the check page. The banks and telcos in the registry are fictional, so their names, domains and numbers are invented.
 
 ### Fine by text message
 
 - **From**: Unknown number
-- **Channel**: Text message
+- **Arrived by**: Text message
 - **Message**:
 
-  > وزارة الداخلية: عليك مخالفة مرورية بقيمة ٢٠ دينارًا يجب سدادها خلال ٢٤ ساعة وإلا تُضاعف إلى ٢٠٠ دينار، ادفع الآن عبر moi-kw-fines.example
+  > وزارة الداخلية: عليك مخالفة مرورية بقيمة 20 دينارا يجب سدادها خلال 24 ساعة وإلا تضاعف إلى 200 دينار، ادفع الآن عبر moi-kw-fines.example
 
 - **Verdict**: Impersonation
 
-  It claims an official identity it cannot back up.
+  It speaks for an official body or a bank, and nothing in the registry backs it up.
 
 - **What to do**: Do not open the link. Check your fines in the Sahel app. If you already paid, call your bank now, then report the message to the Ministry of Interior.
 
 ### Parcel fee on iMessage
 
 - **From**: kwpost-help@mail.example
-- **Channel**: iMessage
+- **Arrived by**: iMessage
 - **Message**:
 
   > Kuwait Post: your parcel is on hold at customs. Pay the 0.350 KD fee within 24 hours at kwpost-delivery.example or it will be returned.
 
 - **Verdict**: Impersonation
 
-  It claims an official identity it cannot back up.
+  It speaks for an official body or a bank, and nothing in the registry backs it up.
 
-- **What to do**: Do not pay through the link. Track the parcel in the courier's official app or verified website, then report the message as junk and delete it.
+- **What to do**: Do not pay through the link. Track the parcel in the courier's own app or website, then report the message as junk and delete it.
 
 ### Notice in the Sahel app
 
 - **From**: Ministry of Interior
-- **Channel**: Inside the Sahel app
+- **Arrived by**: Inside the Sahel app
 - **Message**:
 
-  > وزارة الداخلية: سُجّلت عليك مخالفة مرورية، ويمكنك الاطلاع عليها وسدادها من خدمات الوزارة داخل التطبيق أو عبر moi.gov.kw
+  > وزارة الداخلية: سجلت عليك مخالفة مرورية، ويمكنك الاطلاع عليها وسدادها من خدمات الوزارة داخل التطبيق أو في moi.gov.kw
 
 - **Verdict**: Official channel
 
-  The registry confirms the channel. Still, never share a one-time code with anyone.
+  The registry knows this channel. Even so, never give a one-time code to anyone.
 
-- **What to do**: Pay inside the app itself, do not follow outside links, and never share a one-time code with anyone.
+- **What to do**: Pay inside the app, do not follow a link out of it, and never give a one-time code to anyone.
 
 ### Code request on WhatsApp
 
 - **From**: +965 0000 0000
-- **Channel**: WhatsApp
+- **Arrived by**: WhatsApp
 - **Message**:
 
   > Dear customer, your card will be blocked today. Reply with the verification code we just sent to keep it active.
 
 - **Verdict**: Impersonation
 
-  It claims an official identity it cannot back up.
+  It speaks for an official body or a bank, and nothing in the registry backs it up.
 
 - **What to do**: Do not send the code to anyone. Call your bank on the number printed on the back of your card.
 
-The samples are illustrative. Their links use the reserved example domain and lead nowhere, apart from the official domain in the Sahel sample. The demo runs on the same checker and the same registry as the check page.
-
 ## How it works
 
-Signals come in, machines and people review them, and signed open data goes out to every channel that reaches residents.
+Names and reports come in, people review them, and what is approved goes out in files and pages that anyone can use.
 
-### Signals
+### What comes in
 
-- **Certificate logs**: Every new TLS certificate is public. Asli watches for names that borrow Kuwaiti brands the moment a certificate is issued.
-
-  Reuses: [KWTCyberWatch](https://github.com/SiteQ8/KWTCyberWatch), [PhishWatch](https://github.com/SiteQ8/PhishWatch)
-
-- **New domains**: Newly registered domains are scored for Kuwaiti brand words, their Latin spellings and lookalike characters.
-
-  Reuses: [PhishWatch](https://github.com/SiteQ8/PhishWatch)
-
-- **Community reports**: Residents forward suspicious messages. Personal details are removed on the device before anything is sent.
-
-  Reuses: [Kashif](https://github.com/SiteQ8/Kashif), [Ghirbal](https://github.com/SiteQ8/Ghirbal)
-
-- **Partner signals**: Banks and telcos can share confirmed indicators through a simple, documented format.
+- **Certificate logs**: Every TLS certificate is written to a public log. Asli reads those logs every six hours and picks out names that borrow the name of a Kuwaiti body.
+- **Reports from people**: The person reporting pastes the message into the report page, which strips their own details on their device before anything is sent.
 
 ### Review
 
-- **Detection engine**: Scores each candidate on brand words, lookalike characters, domain age, hosting and the fingerprints of known fake payment pages.
+- **Scoring**: Each name scores points for its signs, such as a swapped letter, a payment word or free hosting. It scores nothing unless it carries a name the registry knows.
+- **Two approvals**: Nothing enters the list without the approval of two reviewers, and both approvals are kept with the evidence.
 
-  Reuses: [PhishBOT](https://github.com/SiteQ8/PhishBOT), [PhishHunter](https://github.com/SiteQ8/PhishHunter)
+### What goes out
 
-- **Triage agent**: An AI agent gathers evidence, captures the page, drafts the verdict and prepares a takedown packet. It cannot publish anything on its own.
+- **Registry of official channels**: Each body's domains, apps, numbers and what it has said about how it contacts people. Every entry has its source and the date it was checked.
+- **The scam list**: Links, numbers and sender names once approved, in 8 formats that blocking systems and threat platforms read.
 
-  Reuses: [Ghirbal](https://github.com/SiteQ8/Ghirbal)
+### Where it is used
 
-- **Two reviewers**: Every listing needs two independent human approvals, and each approval is recorded in the public history.
+- **The check page**: Paste the message and get a verdict with its reason. The whole check happens in your browser and works offline after the first visit.
+- **The page for someone already scammed**: The steps of the first hour in order, from calling the bank to keeping the evidence.
 
-### Open data
+## The rules for listing
 
-- **Official registry**: Genuine domains, sender names, apps, hotlines and channel policies of Kuwaiti official bodies, each with a source and a verification date.
-- **Scam feed**: Confirmed scam links, numbers and sender names, updated every hour in 8 formats: JSON, CSV, plain text, hosts, AdGuard, DNS RPZ, STIX 2.1 and MISP.
+A scam list can hurt an innocent owner when it is wrong, so these rules were set before the first listing.
 
-  Reuses: [Ghirbal](https://github.com/SiteQ8/Ghirbal)
-
-- **Signed releases**: Every release is signed and versioned, so anyone who consumes it can prove what they received and roll back.
-
-### Reach
-
-- **Check page**: Paste a link, number or message and get a verdict with its reason. The check runs in your browser and works offline.
-
-  Reuses: [Ghirbal](https://github.com/SiteQ8/Ghirbal)
-
-- **Browser extension**: Warns before a scam page loads and marks genuine official sites.
-- **Messaging bot**: Forward a message and get the verdict in your language. Telegram comes first, and WhatsApp follows when a sponsor covers its cost.
-- **MCP server**: Lets AI assistants check links and numbers against Kuwait's registry and feed.
-
-  Reuses: [KaliMCP](https://github.com/SiteQ8/KaliMCP)
-
-- **Bank and telco API**: Static, cacheable endpoints that fraud teams and SMS filters can poll.
-- **Awareness kit**: A monthly brief of new scam patterns in 7 languages, free to reuse in campaigns such as Diraya.
-
-  Reuses: [Wa3i](https://github.com/SiteQ8/Wa3i)
-
-## Why this project was chosen
-
-Six candidates were scored against five criteria. Move the weights to test the choice yourself.
-
-Scores are the maintainer's editorial judgment, not measured data.
-
-**Default weights**: Reach 25%, Harm reduced 25%, Open-source fit 20%, Feasibility 15%, Builds on existing work 15%
-
-| Candidate | Reach | Harm reduced | Open-source fit | Feasibility | Builds on existing work | Score |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Asli, the open scam shield** (Chosen) | 5 | 5 | 5 | 4 | 5 | 4.85 |
-| **Cyber baseline scanner for small businesses** | 2 | 3 | 4 | 4 | 5 | 3.40 |
-| **Kuwait developer kit for civil ID, IBAN, address and holiday checks** | 2 | 2 | 5 | 5 | 3 | 3.20 |
-| **Open corpus of Kuwaiti legislation** | 3 | 2 | 4 | 3 | 4 | 3.10 |
-| **Heat and power resilience dashboard** | 4 | 3 | 3 | 3 | 1 | 2.95 |
-| **Open Kuwaiti Arabic language data and models** | 3 | 2 | 5 | 2 | 2 | 2.85 |
-
-With these weights, Asli ranks first with 4.85 out of 5.
-
-- **Asli, the open scam shield**: Touches every resident, turns openness into trust and reuses nine SiteQ8 projects.
-- **Cyber baseline scanner for small businesses**: Strong fit with existing tools, but it reaches businesses rather than residents.
-- **Kuwait developer kit for civil ID, IBAN, address and holiday checks**: Quick to build, but it helps people only indirectly.
-- **Open corpus of Kuwaiti legislation**: Valuable to lawyers and researchers, but collecting and consolidating texts is slow.
-- **Heat and power resilience dashboard**: A real need, but it depends on data that is not published.
-- **Open Kuwaiti Arabic language data and models**: High value, but it needs large licensed datasets and years of work.
-
-## Roadmap
-
-Five phases over twelve months. A phase ends only when its exit test passes.
-
-### Phase 0: Foundations
-
-Weeks 1 and 2 (4 to 15 October 2026)
-
-- Approve the name, scope and licences
-- Publish the listing policy and the privacy notice
-- Registry schema version 1, enforced by tests
-- Seed the first 25 official bodies with sources
-
-**Exit test**: Schema tests pass, and every seeded entry has a source and a verification date.
-
-### Phase 1: Feed and check page
-
-Weeks 3 to 8 (18 October to 26 November 2026)
-
-- Hourly detection from certificate logs and new domains
-- A review queue with two approvals per listing
-- The feed published and signed in 8 formats
-- The check page in Arabic and English
-
-**Exit test**: Median time from detection to listing is under 6 hours, and reviewed false positives are under 1%.
-
-### Phase 2: Reach
-
-Weeks 9 to 16 (29 November 2026 to 21 January 2027)
-
-- A browser extension for Chromium and Firefox
-- A Telegram bot
-- 7 languages, with completeness enforced by tests
-- A report form that puts privacy first
-
-**Exit test**: All seven languages pass the completeness tests, and the extension is live in both stores.
-
-### Phase 3: Agents and integrations
-
-Months 5 to 9 (February to June 2027)
-
-- A triage agent with human sign-off
-- The MCP server and the bank and telco API
-- Takedown packets for registrars and hosting providers
-- Readiness for charity scams before Ramadan 2027
-
-**Exit test**: At least two institutions consume the feed in production.
-
-### Phase 4: Stewardship
-
-Months 10 to 12 (July to September 2027)
-
-- A governance charter and a neutral steward
-- A sponsorship model that cannot buy listings or removals
-- The first annual transparency report
-
-**Exit test**: The transparency report is published, and the project runs for a full month without its founder.
-
-## Built on nine SiteQ8 projects
-
-Asli is new, but most of its engine already exists in public repositories.
-
-- [KWTCyberWatch](https://github.com/SiteQ8/KWTCyberWatch): Certificate Transparency monitoring and lookalike domain detection
-- [PhishWatch](https://github.com/SiteQ8/PhishWatch): Lookalike candidates from CertStream and OpenSquat
-- [PhishBOT](https://github.com/SiteQ8/PhishBOT): Page analysis engine with a REST API
-- [PhishHunter](https://github.com/SiteQ8/PhishHunter): Phishing site detection from multiple signals
-- [Ghirbal](https://github.com/SiteQ8/Ghirbal): Indicator extraction from messages, with STIX 2.1 export
-- [Kashif](https://github.com/SiteQ8/Kashif): In-browser detection of sensitive data, reused to redact reports
-- [Wa3i](https://github.com/SiteQ8/Wa3i): Arabic awareness content
-- [KaliMCP](https://github.com/SiteQ8/KaliMCP): Experience building MCP servers, for the assistant integration
-- [KW-OS](https://github.com/SiteQ8/KW-OS): Kuwait's open-source directory, for listing and community
-
-## Trust and governance
-
-A scam list is only as good as it is fair, so these rules come before the first listing.
-
-- **Evidence**: Every listing stores the link, the capture time, a screenshot hash and the reason.
-- **Two keys**: No single person or agent can list or delist. Two reviewers must agree.
-- **Expiry**: Entries expire after 90 days unless confirmed again, because domains change hands.
-- **Appeals**: Anyone can appeal a listing. The target is a decision within 72 hours, and every delisting is logged.
-- **Privacy**: No personal data enters the feed. Reports are anonymous by default and redacted on the device, following the principles of CITRA's Data Privacy Protection Regulation, Resolution No. 26 of 2024.
+- **Evidence**: Each listing is stored with its reason and its evidence, such as a screenshot and the time it was taken, or the certificate record.
+- **Two approvals**: No one can list anything alone. Every listing needs the approval of two reviewers.
+- **Expiry**: A listing expires after 90 days unless it is confirmed again, because domains change hands.
+- **Appeals**: Anyone can appeal a listing. The target is a decision within 72 hours, and every removal is recorded with its reason.
+- **Privacy**: No personal data enters the list, and the reporter's own details are removed on their device, following the principles of CITRA's Data Privacy Protection Regulation, Resolution No. 26 of 2024.
 
   [Source](https://www.tamimi.com/news/kuwait-data-privacy-protection-regulations)
 
-- **Licences**: Code is released under the MIT licence. The registry, the feed and the awareness content are released under CC BY 4.0.
-- **Neutrality**: No ads, no tracking and no paid placement. Sponsors fund the work, never a listing or a removal.
-- **Security**: Releases are signed, branches are protected, and at least two maintainers use hardware security keys.
-- **Its place**: Asli complements official work such as the Ministry of Interior's takedown unit and the Aman virtual room that links banks, the Public Prosecution and the financial crimes unit. It routes victims to their bank and to the ministry, and it never replaces any of them.
+- **Neutrality**: No ads, no tracking and no paid listing. Supporting the work buys neither a listing nor a removal.
+- **Alongside the official bodies**: Asli complements official work such as the Ministry of Interior's takedown unit and the Aman virtual room that links banks, the Public Prosecution and the financial crimes unit. It sends victims to their bank and to the ministry, and replaces neither.
 
   [Source](https://meatechwatch.com/?p=26822)
 
-## Measures of success
+## The data, to download
 
-First-year targets, with progress reported every month on a public dashboard.
+These are the files Asli's own pages run on. Any bank, telco or developer can connect them to their systems under CC BY 4.0.
 
-| Measure | Target |
+| File | What it holds |
 | --- | --- |
-| Median time from detection to listing | Under 6 hours in Phase 1 and under an hour in Phase 3 |
-| Reviewed false positive rate | Under 1% |
-| Official bodies in the registry | 25 in Phase 0 and 100 by the end of Phase 2 |
-| Languages | 7 by the end of Phase 2 |
-| Institutions consuming the feed | 5 by the end of the first year |
-| Check page weight | Under 100 KB compressed, usable on a weak connection |
-| Open metrics | Published every month |
+| [registry.json](https://asli.3li.info/data/registry.json) | Official channels, their sources and the dates they were checked |
+| [feed.json](https://asli.3li.info/data/feed.json) [feed.csv](https://asli.3li.info/data/feed.csv) [feed.txt](https://asli.3li.info/data/feed.txt) | The scam list in full with its evidence, then as a table and as plain text |
+| [hosts.txt](https://asli.3li.info/data/hosts.txt) [adguard.txt](https://asli.3li.info/data/adguard.txt) [rpz.zone](https://asli.3li.info/data/rpz.zone) | Blocking lists for a device, a browser and a DNS server |
+| [feed.stix2.json](https://asli.3li.info/data/feed.stix2.json) [feed.misp.json](https://asli.3li.info/data/feed.misp.json) | For platforms that exchange threat indicators |
+| [meta.json](https://asli.3li.info/data/meta.json) | Counts, the date of the last build and how reading the logs went |
 
-## Risks and how we handle them
+[For AI assistants there is an MCP server that answers from the same registry](mcp/README.md)
 
-| Risk | Response |
-| --- | --- |
-| A legitimate site is listed by mistake | Two reviewers, stored evidence, a 90-day expiry and a public appeal path. |
-| Scammers study the open code to evade it | The method is open, but watch terms and unconfirmed candidates stay private until a listing is confirmed. |
-| Fake copies of Asli itself | Asli lists its own genuine channels in the registry, signs every release and never asks for money or personal data. |
-| Official bodies feel exposed | The registry lists only public channels with their sources and makes no claim about any body's security. |
-| Maintainer burnout | Automation first, rotating reviewers, and the Phase 4 test of a month without the founder. |
-| Legal exposure | Counsel reviews the listing policy in Phase 0, and every listing states facts with evidence, not opinions. |
+## Related tools
 
-## Who it serves
+Other tools by Ali AlEnezi that work on other sides of the problem.
 
-These audiences and partners are proposals. No partnership exists yet, and outreach starts in Phase 1.
-
-- **Residents**: A clear answer in their own language, with nothing to install.
-- **Banks**: A feed their fraud teams can plug in, and content that fits the Diraya campaign.
-- **Telcos**: Lists ready for SMS and DNS filtering.
-- **Regulators and law enforcement**: Early warning and ready takedown packets for the National Cyber Security Center, CITRA and the Ministry of Interior.
-- **Developers**: Static endpoints and an MCP server to build on.
-- **Educators**: A monthly brief of real patterns for schools and workplaces.
-
-## The first two weeks
-
-What happens next, in order.
-
-1. Approve the name Asli, the scope and the licences.
-2. Publish the listing policy, the appeal process and the privacy notice.
-3. Define registry schema version 1 and the tests that enforce it.
-4. Seed the first 25 official bodies, with a source and a date for every field.
-5. Move the KWTCyberWatch certificate watcher into a scheduled GitHub Actions job.
-6. Open the review queue with GitHub issue forms and invite two reviewers.
-7. Ask counsel to review the listing policy.
+- [KWTCyberWatch](https://github.com/SiteQ8/KWTCyberWatch): Watches the certificate logs for domains that imitate Kuwaiti bodies
+- [PhishHunter](https://github.com/SiteQ8/PhishHunter): Examines a suspicious site from its link, its certificate and its registration
+- [Ghirbal](https://github.com/SiteQ8/Ghirbal): Pulls links, addresses and hashes out of messy text
+- [Kashif](https://github.com/SiteQ8/Kashif): Finds sensitive data in your files without them leaving the browser
+- [Wa3i](https://github.com/SiteQ8/Wa3i): Awareness guides in Arabic for people and organisations
+- [scam-game](https://github.com/SiteQ8/scam-game): A game that trains people to spot scam messages
 
 ---
 
-An open-source project by Ali AlEnezi. Version 0.4, September 2026, released under the MIT licence. The registry and the feed are released under CC BY 4.0.
+Asli is by Ali AlEnezi. The code is under the MIT licence and the data under CC BY 4.0.
 
-[Source code](https://github.com/SiteQ8/Asli)
+[Code on GitHub](https://github.com/SiteQ8/Asli)

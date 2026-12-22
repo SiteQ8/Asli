@@ -30,18 +30,9 @@
     font-family: var(--text);
     overflow: hidden;
   }
-  body::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: 0.55;
-    background:
-      repeating-linear-gradient(118deg, transparent 0 8px, rgba(35, 107, 104, 0.07) 8px 9px),
-      repeating-linear-gradient(-118deg, transparent 0 8px, rgba(35, 107, 104, 0.05) 8px 9px);
-  }
   .text { position: relative; }
-  .kicker { font-size: 26px; color: var(--ink-2); padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
-  h1 { font-size: 78px; line-height: 1.25; margin-top: 22px; }
+  .tagline { margin-top: 16px; font-size: 40px; line-height: 1.4; color: var(--line); }
+  h1 { font-size: 78px; line-height: 1.25; }
   .en { font-size: 34px; line-height: 1.3; color: var(--ink-2); margin-top: 18px; direction: ltr; text-align: start; }
   .foot { position: absolute; inset-inline-start: 72px; inset-block-end: 40px; font-size: 24px; color: var(--foil); direction: ltr; }
   figure { position: relative; margin: 0; }
@@ -59,9 +50,9 @@
 </head>
 <body>
   <div class="text">
-    <p class="kicker">درع الكويت المفتوح ضد الاحتيال</p>
     <h1>هل هذه الرسالة أصلية؟</h1>
-    <p class="en">Kuwait's open scam shield: a verified registry of genuine official channels and a reviewed feed of scam links and numbers.</p>
+    <p class="tagline">درع الكويت في وجه الاحتيال</p>
+    <p class="en">Kuwait's open scam shield: a registry of genuine official channels and a reviewed list of scam links and numbers.</p>
   </div>
   <figure><svg id="seal" viewBox="-212 -212 424 424" role="img" aria-label="Asli seal"></svg></figure>
   <p class="foot">asli.3li.info</p>

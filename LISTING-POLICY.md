@@ -45,11 +45,10 @@ recorded in the public history with its reason, exactly like a listing.
 
 ## Mistakes
 
-Asli will get some listings wrong. When that happens: remove it first, then
-publish what went wrong and what changed, in the monthly report. No quiet edits.
+Asli will get some listings wrong. When that happens the listing is removed
+first, and the commit that removes it says what went wrong.
 
 ## Who decides
 
-Until the governance charter in Phase 4, the maintainer plus one reviewer form
-the two approvals, and the maintainer is Ali AlEnezi. Reviewers are named in the
-repository, and each approval is recorded against the entry.
+The maintainer, Ali AlEnezi, and one other reviewer give the two approvals.
+Each approval is recorded against the entry.

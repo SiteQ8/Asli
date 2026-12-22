@@ -1,7 +1,7 @@
 {
-  "name": "أَصْلي | Asli",
-  "short_name": "أَصْلي",
-  "description": "افحص أي رسالة أمام سجل القنوات الرسمية الكويتية، ويعمل الفحص دون اتصال. Check any message against Kuwait's registry of genuine official channels, offline.",
+  "name": "أصلي | Asli",
+  "short_name": "أصلي",
+  "description": "قارن أي رسالة بسجل القنوات الرسمية في الكويت، ويعمل الفحص بلا اتصال | Compare any message with the registry of Kuwait's official channels, with or without a connection",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./check.html",

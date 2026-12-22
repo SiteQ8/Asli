@@ -1,9 +1,8 @@
 /*
   Offline and weight tests. Run with: node --test
 
-  The project promises two things a person on a weak connection can feel: the
-  check works without a connection, and the page is small enough to arrive on a
-  bad one. Both are measured here rather than hoped for.
+  A person on a weak connection needs two things: the check works offline, and the
+  page is small enough to arrive in the first place.
 */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -16,7 +15,7 @@ const docs = (name) => join(ROOT, "docs", name);
 const sw = read("docs/sw.js");
 const manifest = JSON.parse(read("docs/manifest.webmanifest"));
 
-/* The plan's own number: under 100 KB compressed, usable on a weak connection. */
+/* The page has to open on a weak connection, so it stays under 100 KB compressed. */
 const BUDGET = 100 * 1024;
 
 function gzipped(files) {

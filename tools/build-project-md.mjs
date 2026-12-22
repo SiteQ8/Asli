@@ -13,85 +13,68 @@ import { readRegistry } from "./build-data.mjs";
 export const FILES = { en: "PROJECT.md", ar: "PROJECT.ar.md" };
 
 export function buildText(lang) {
-  const { C, E } = loadContent();
+  const { C } = loadContent();
   const T = (key) => {
     const pair = C.t[key];
     if (!pair) throw new Error("Missing text key: " + key);
     return pair[lang];
   };
   const P = (pair) => pair[lang];
-  const num = (v, d) => E.formatNumber(v, lang, d);
-  const pct = (v) => num(v) + (lang === "ar" ? "٪" : "%");
-  const fill = (tpl, map) => tpl.replace(/\{(\w+)\}/g, (w, k) => (k in map ? map[k] : w));
-  const joinAnd = (items) => {
-    if (items.length < 2) return items.join("");
-    if (lang === "ar") return items.join(T("common.and"));
-    return items.slice(0, -1).join(T("common.listSep")) + T("common.and") + items[items.length - 1];
-  };
   const other = lang === "ar" ? "en" : "ar";
   const out = [];
   const line = (s = "") => out.push(s);
+  const heading = (level, text) => { line(`${"#".repeat(level)} ${text}`); line(); };
+  const paragraph = (text) => { line(text); line(); };
+  const rows = (list) => {
+    for (const item of list) {
+      line(`- **${P(item.title)}**: ${P(item.body)}`);
+      if (item.url) {
+        line();
+        line(`  [${T("common.source")}](${item.url})`);
+        line();
+      }
+    }
+    line();
+  };
 
-  line(`# ${T("meta.title")}`);
-  line();
-  line(T("hero.kicker"));
-  line();
-  line(`> ${T("md.generated")}`);
-  line();
-  line(`${T("md.live")}: ${C.site}?lang=${lang}`);
-  line();
-  line(`${T("md.otherLang")}: [${FILES[other]}](${FILES[other]})`);
-  line();
+  heading(1, T("meta.title"));
+  paragraph(T("meta.description"));
+  paragraph(`> ${T("md.built")}`);
+  paragraph(`${T("md.live")}: ${C.site}?lang=${lang}`);
+  paragraph(`${T("md.otherLang")}: [${FILES[other]}](${FILES[other]})`);
 
-  line(`## ${T("hero.title")}`);
-  line();
-  line(T("hero.lead"));
-  line();
-  line(T("hero.name"));
-  line();
+  heading(2, T("hero.title"));
+  paragraph(T("hero.lead"));
+  paragraph(T("hero.status"));
+  paragraph(T("hero.name"));
 
-  line(`## ${T("problem.title")}`);
-  line();
-  line(T("problem.lead"));
-  line();
+  heading(2, T("problem.title"));
+  paragraph(T("problem.lead"));
   for (const e of C.evidence) {
     line(`- ${P(e.fact)}`);
     line();
     line(`  [${P(e.source)}](${e.url})`);
     line();
   }
-  line(`> **${T("problem.analysisLabel")}**`);
-  line(">");
-  line(`> ${T("problem.analysis")}`);
-  line();
+  heading(3, T("problem.analysisLabel"));
+  paragraph(T("problem.analysis"));
 
-  line(`## ${T("idea.title")}`);
-  line();
-  line(T("idea.lead"));
-  line();
-  line(`### ${T("idea.blockTitle")}`);
-  line();
+  heading(2, T("idea.title"));
+  paragraph(T("idea.lead"));
+  heading(3, T("idea.blockTitle"));
   for (const item of C.idea.block) line(`- ${P(item)}`);
   line();
-  line(`### ${T("idea.regTitle")}`);
-  line();
+  heading(3, T("idea.regTitle"));
   for (const item of C.idea.registry) line(`- ${P(item)}`);
   line();
-  line(`### ${T("idea.openTitle")}`);
-  line();
-  for (const item of C.idea.open) line(`- **${P(item.title)}**: ${P(item.body)}`);
-  line();
-  line(`### ${T("idea.localTitle")}`);
-  line();
-  line(T("idea.local"));
-  line();
+  heading(3, T("idea.localTitle"));
+  paragraph(T("idea.local"));
+  heading(3, T("idea.openTitle"));
+  rows(C.idea.open);
 
-  line(`## ${T("demo.title")}`);
-  line();
-  line(T("demo.lead"));
-  line();
-  line(`> ${T("demo.notice")}`);
-  line();
+  heading(2, T("demo.title"));
+  paragraph(T("demo.lead"));
+  paragraph(`> ${T("demo.notice")}`);
   const verdicts = {
     impersonation: [T("v.impersonation"), T("v.impersonationWhy")],
     official: [T("v.official"), T("v.officialWhy")],
@@ -103,8 +86,7 @@ export function buildText(lang) {
     const r = Checker.check({ text: s.text, channel: s.channel }, { bodies, feed: { domains: [], numbers: [] } });
     const [label, why] = verdicts[r.verdict === "listed" ? "impersonation" : r.verdict];
     const sender = typeof s.from === "string" ? s.from : P(s.from);
-    line(`### ${P(s.label)}`);
-    line();
+    heading(3, P(s.label));
     line(`- **${T("demo.from")}**: ${sender}`);
     line(`- **${T("demo.channel")}**: ${P(s.channelName)}`);
     line(`- **${T("md.message")}**:`);
@@ -118,127 +100,33 @@ export function buildText(lang) {
     line(`- **${T("demo.todo")}**: ${P(s.advice)}`);
     line();
   }
-  line(T("demo.note"));
-  line();
 
-  line(`## ${T("how.title")}`);
-  line();
-  line(T("how.lead"));
-  line();
-  for (const lane of C.lanes) {
-    line(`### ${P(lane.title)}`);
-    line();
-    for (const n of lane.nodes) {
-      line(`- **${P(n.title)}**: ${P(n.body)}`);
-      if (n.reuses.length) {
-        line();
-        line(`  ${T("how.reuses")}: ${n.reuses.map((r) => `[${r}](https://github.com/SiteQ8/${r})`).join(T("common.listSep"))}`);
-        line();
-      }
-    }
-    line();
+  heading(2, T("how.title"));
+  paragraph(T("how.lead"));
+  for (const stage of C.stages) {
+    heading(3, P(stage.title));
+    rows(stage.parts);
   }
 
-  line(`## ${T("why.title")}`);
-  line();
-  line(T("why.lead"));
-  line();
-  line(T("why.note"));
-  line();
-  const weights = {};
-  let sum = 0;
-  for (const c of C.criteria) { weights[c.id] = c.weight; sum += c.weight; }
-  line(`**${T("md.defaultWeights")}**: ${C.criteria.map((c) => `${P(c.name)} ${pct(Math.round((c.weight / sum) * 100))}`).join(T("common.listSep"))}`);
-  line();
-  const ranked = E.rank(C.candidates, weights, C.criteria);
-  const byId = Object.fromEntries(C.candidates.map((c) => [c.id, c]));
-  line(`| ${T("why.candidate")} | ${C.criteria.map((c) => P(c.name)).join(" | ")} | ${T("why.total")} |`);
-  line(`| --- | ${C.criteria.map(() => "---").join(" | ")} | --- |`);
-  for (const row of ranked) {
-    const c = byId[row.id];
-    const tag = c.id === C.chosen ? ` (${T("why.chosen")})` : "";
-    line(`| **${P(c.name)}**${tag} | ${C.criteria.map((k) => num(c.scores[k.id])).join(" | ")} | ${num(row.score, 2)} |`);
-  }
-  line();
-  const top = ranked[0].score;
-  const winners = ranked.filter((r) => Math.abs(r.score - top) < 1e-9).map((r) => P(byId[r.id].short));
-  line(fill(T(winners.length > 1 ? "why.tie" : "why.result"), { winner: joinAnd(winners), score: num(top, 2) }));
-  line();
-  for (const row of ranked) {
-    const c = byId[row.id];
-    line(`- **${P(c.name)}**: ${P(c.why)}`);
-  }
-  line();
+  heading(2, T("trust.title"));
+  paragraph(T("trust.lead"));
+  rows(C.trust);
 
-  line(`## ${T("roadmap.title")}`);
-  line();
-  line(T("roadmap.lead"));
-  line();
-  for (const p of C.phases) {
-    line(`### ${fill(T("roadmap.phase"), { n: num(p.n) })}: ${P(p.title)}`);
-    line();
-    line(`${P(p.when)} (${P(p.dates)})`);
-    line();
-    for (const g of p.goals) line(`- ${P(g)}`);
-    line();
-    line(`**${T("roadmap.exit")}**: ${P(p.exit)}`);
-    line();
-  }
-
-  line(`## ${T("reuse.title")}`);
-  line();
-  line(T("reuse.lead"));
-  line();
-  for (const r of C.reuse) line(`- [${r.repo}](https://github.com/SiteQ8/${r.repo}): ${P(r.role)}`);
-  line();
-
-  line(`## ${T("trust.title")}`);
-  line();
-  line(T("trust.lead"));
-  line();
-  for (const item of C.trust) {
-    line(`- **${P(item.title)}**: ${P(item.body)}`);
-    if (item.url) {
-      line();
-      line(`  [${T("common.source")}](${item.url})`);
-      line();
-    }
-  }
-  line();
-
-  line(`## ${T("measures.title")}`);
-  line();
-  line(T("measures.lead"));
-  line();
-  line(`| ${T("measures.metric")} | ${T("measures.target")} |`);
+  heading(2, T("data.title"));
+  paragraph(T("data.lead"));
+  line(`| ${T("data.file")} | ${T("data.use")} |`);
   line("| --- | --- |");
-  for (const m of C.measures) line(`| ${P(m.metric)} | ${P(m.target)} |`);
+  for (const f of C.files) line(`| ${f.names.map((n) => `[${n}](${C.site}data/${n})`).join(" ")} | ${P(f.use)} |`);
   line();
+  paragraph(`[${T("data.mcp")}](mcp/README.md)`);
 
-  line(`## ${T("risks.title")}`);
-  line();
-  line(`| ${T("risks.risk")} | ${T("risks.response")} |`);
-  line("| --- | --- |");
-  for (const r of C.risks) line(`| ${P(r.risk)} | ${P(r.response)} |`);
-  line();
-
-  line(`## ${T("serves.title")}`);
-  line();
-  line(T("serves.note"));
-  line();
-  for (const s of C.serves) line(`- **${P(s.title)}**: ${P(s.body)}`);
-  line();
-
-  line(`## ${T("next.title")}`);
-  line();
-  line(T("next.lead"));
-  line();
-  C.steps.forEach((s, i) => line(`${i + 1}. ${P(s)}`));
+  heading(2, T("related.title"));
+  paragraph(T("related.lead"));
+  for (const r of C.related) line(`- [${r.repo}](https://github.com/SiteQ8/${r.repo}): ${P(r.role)}`);
   line();
   line("---");
   line();
-  line(T("footer.by"));
-  line();
+  paragraph(T("footer.by"));
   line(`[${T("footer.source")}](${C.repo})`);
 
   let body = out.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";

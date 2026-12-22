@@ -1,9 +1,8 @@
 /*
   Keeps the site usable with no connection.
 
-  Registering the worker is all that is needed on the page side. Everything else
-  lives in sw.js. If service workers are unavailable, or registration fails, the
-  site carries on exactly as before, because nothing here is load bearing.
+  Registering the worker is all the page has to do, the rest is in sw.js. If
+  service workers are unavailable or registration fails, the site works as before.
 */
 (function () {
   "use strict";

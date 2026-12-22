@@ -14,8 +14,8 @@
   "use strict";
 
   var MARK = {
-    civilId: { ar: "[رقم مدني محذوف]", en: "[civil id removed]" },
-    iban: { ar: "[آيبان محذوف]", en: "[iban removed]" },
+    civilId: { ar: "[رقم مدني محذوف]", en: "[civil ID removed]" },
+    iban: { ar: "[آيبان محذوف]", en: "[IBAN removed]" },
     card: { ar: "[رقم بطاقة محذوف]", en: "[card number removed]" },
     account: { ar: "[رقم حساب محذوف]", en: "[account number removed]" },
     email: { ar: "[بريد إلكتروني محذوف]", en: "[email removed]" }
