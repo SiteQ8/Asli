@@ -61,6 +61,12 @@ test("the worker leaves other origins alone", () => {
   assert.ok(sw.includes("url.origin !== self.location.origin"), "third party requests must pass through untouched");
 });
 
+test("no page asks another site for its typefaces", () => {
+  for (const page of ["index.html", "check.html", "help.html", "report.html", "style.css", "check.css"]) {
+    assert.doesNotMatch(read("docs/" + page), /fonts\.(googleapis|gstatic)\.com/, `${page} asks Google for a typeface`);
+  }
+});
+
 test("every page registers the worker and links the manifest", () => {
   for (const page of ["index.html", "check.html", "report.html"]) {
     const html = read("docs/" + page);

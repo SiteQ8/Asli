@@ -9,13 +9,13 @@
 
     pages and code   cache first, refreshed in the background
     data files       network first, falling back to the copy already held
-    anything else    left alone, including the fonts
+    anything else    left alone
 
   The data rule matters. A registry that is a day old is still right about which
   domains belong to the Ministry of Interior, and a stale answer beats no answer
   when someone is deciding whether to pay.
 */
-const VERSION = "asli-v0.6.0";
+const VERSION = "asli-v0.6.1";
 const SHELL = VERSION + "-shell";
 const DATA = VERSION + "-data";
 
@@ -27,6 +27,9 @@ const PRECACHE = [
   "help.html",
   "style.css",
   "check.css",
+  "fonts/markazi-text-arabic-wght-normal.woff2",
+  "fonts/markazi-text-latin-wght-normal.woff2",
+  "fonts/aref-ruqaa-arabic-700-normal.woff2",
   "content.js",
   "engine.js",
   "seal.js",

@@ -7,8 +7,8 @@ In short: Asli collects almost nothing, so there is almost nothing to protect.
 - The check page runs entirely in your browser. The message you paste is never
   sent anywhere, and Asli has no server that could receive it.
 - There are no analytics, no advertising and no tracking scripts on any page.
-- The only outside request the pages make is to Google Fonts for two typefaces.
-  If you block it, everything still works with your system fonts.
+- The pages ask no other site for anything. Their typefaces and data come from the
+  same address as the page.
 - Two things are stored on your own device: your language choice, under the key
   `asli.lang`, and a note that you have seen the disclaimer, under `asli-notice`.
   Clearing site data removes both.
