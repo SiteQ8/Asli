@@ -95,11 +95,11 @@ Corrections to the registry are the most useful contribution. [CONTRIBUTING.md](
 
 Asli is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When an official body announces a new way of contacting people, or a new kind of scam spreads, it goes into Asli first with its source, and the example in the book is updated from there. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Asli’s registry grows with every official announcement about how a body contacts people and with every new scam that spreads. The scam examples in the book are taken from it, with their sources. It adds:
 
 - Local scam messages explained sign by sign: the traffic fine, the parcel fee, the request for a code (chapter 2, Threat Actors and Landmark Incidents)
 - What official bodies have announced about how they contact people, each with its source (chapter 21, People, Culture and Workforce)
-- The first hour for someone who has paid or sent a code, with the numbers the bodies publish themselves (chapter 21, People, Culture and Workforce)
+- The first hour for someone who has paid or sent a code, with the phone numbers the bodies publish themselves (chapter 21, People, Culture and Workforce)
 - An MCP server that lets an AI assistant answer from a checked registry and not from a guess (chapter 22, Emerging Technologies)
 
 The [About page](https://asli.3li.info/about/en/) shows where each of these lands in the book.
@@ -112,17 +112,17 @@ The [About page](https://asli.3li.info/about/en/) shows where each of these land
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-يقارن أصلي الرسالة التي تصلك بالقنوات الرسمية في الكويت، ليعرف كل من يعيش فيها إن كانت من الجهة التي تذكرها.
+يقارن أصلي الرسالة التي تصلك بالقنوات الرسمية في الكويت، ليعرف كل من يعيش فيها إن كانت الرسالة من الجهة التي تذكرها.
 
-أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين تعلن جهة رسمية طريقة تواصل جديدة أو ينتشر أسلوب احتيال جديد يسجل في أصلي بمصدره أولا، ثم يحدث مثاله في الكتاب.
+يزيد سجل أصلي مع كل إعلان رسمي عن طريقة تواصل وكل حيلة جديدة تنتشر، ومنه تؤخذ أمثلة الاحتيال في الكتاب بمصادرها.
 
 - رسائل احتيال محلية مشروحة علامة علامة، كالمخالفة المرورية ورسوم الشحنة وطلب رمز التحقق (الفصل 2، التهديدات والمهاجمون)
 - ما أعلنته الجهات الرسمية عن طريقة تواصلها مع الناس، ومصدر كل إعلان (الفصل 17، العنصر البشري والتوعية الأمنية)
-- خطوات الساعة الأولى لمن دفع أو أرسل رمزا، بالأرقام التي نشرتها الجهات نفسها (الفصل 18، الذكاء الاصطناعي وأمن المعلومات)
+- خطوات الساعة الأولى لمن دفع أو أرسل رمزا، بأرقام الهاتف التي نشرتها الجهات نفسها (الفصل 18، الذكاء الاصطناعي وأمن المعلومات)
 - خادم MCP يجيب المساعد الذكي من سجل موثق فلا يخمن (الفصل 18، الذكاء الاصطناعي وأمن المعلومات)
 
 في [صفحة عن الأداة](https://asli.3li.info/about/) موضع كل إضافة من فصول الكتاب.
