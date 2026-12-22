@@ -30,8 +30,8 @@
       "date": "2026-12-22",
       "source": "crt.sh",
       "health": "degraded",
-      "queriesRun": 16,
-      "queriesFailed": 10,
+      "queriesRun": 28,
+      "queriesFailed": 3,
       "namesRead": 0
     }
   },
