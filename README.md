@@ -67,14 +67,14 @@ Candidate names are never published. The public state file keeps a hash for each
 Every word on the home page comes from `docs/content.js`, as an Arabic and English pair, and [PROJECT.md](PROJECT.md) and [PROJECT.ar.md](PROJECT.ar.md) are built from the same file. The data under `docs/data/` is built from `registry/` and `feed/`, so it is never edited by hand.
 
 ```sh
-node --test                             # all the tests
-node tools/build-data.mjs               # rebuild docs/data after editing registry/ or feed/
-node tools/build-project-md.mjs         # rebuild PROJECT.md and PROJECT.ar.md after editing content.js
-node tools/ct-watch.mjs --days 2        # read the certificate logs and score what is new
-node mcp/asli-mcp.mjs --local           # run the MCP server against the local data
-node tools/verify-domains.mjs           # confirm that every listed official domain still answers
-node tools/find-contacts.mjs            # collect numbers that bodies publish, as proposals to review
-node tools/check-links.mjs              # confirm that every cited source is still reachable
+node --test                        # all the tests
+node tools/build-data.mjs          # rebuild docs/data after editing registry/ or feed/
+node tools/build-project-md.mjs    # rebuild both PROJECT files after editing content.js
+node tools/ct-watch.mjs --days 2   # read the certificate logs and score what is new
+node mcp/asli-mcp.mjs --local      # run the MCP server against the local data
+node tools/verify-domains.mjs      # check that every listed official domain still answers
+node tools/find-contacts.mjs       # collect numbers that bodies publish, to be reviewed
+node tools/check-links.mjs         # check that every cited source is still reachable
 ```
 
 The site is plain HTML, CSS and JavaScript with no build step and no dependencies. Rendering the share picture needs a headless browser: `npm i playwright && node tools/render-og.mjs`.
