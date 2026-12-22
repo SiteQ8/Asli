@@ -85,7 +85,9 @@ export function buildText(lang) {
   for (const s of C.demo.samples) {
     const r = Checker.check({ text: s.text, channel: s.channel }, { bodies, feed: { domains: [], numbers: [] } });
     const [label, why] = verdicts[r.verdict === "listed" ? "impersonation" : r.verdict];
-    const sender = typeof s.from === "string" ? s.from : P(s.from);
+    const name = typeof s.from === "string" ? s.from : P(s.from);
+    // a phone number keeps its order inside an Arabic line
+    const sender = lang === "ar" && /^\+?[\d ]+$/.test(name) ? `<span dir="ltr">${name}</span>` : name;
     heading(3, P(s.label));
     line(`- **${T("demo.from")}**: ${sender}`);
     line(`- **${T("demo.channel")}**: ${P(s.channelName)}`);
