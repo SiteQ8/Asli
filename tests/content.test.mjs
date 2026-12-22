@@ -64,7 +64,7 @@ function trackedFiles(dir = ROOT) {
     if (name === ".git" || name === "node_modules") continue;
     const full = join(dir, name);
     if (statSync(full).isDirectory()) out.push(...trackedFiles(full));
-    else if (!/\.(png|jpg|jpeg|gif|webp|ico|woff2?)$/i.test(name)) out.push(full);
+    else if (!/\.(png|jpg|jpeg|gif|webp|ico|woff2?|mp4)$/i.test(name)) out.push(full);
   }
   return out;
 }
@@ -151,6 +151,15 @@ test("no tool attribution, co-author trailers or credentials in the repository",
     for (const re of banned) {
       assert.doesNotMatch(text, re, `${relative(ROOT, file)} matches ${re}`);
     }
+  }
+});
+
+test("no page tells a visitor that the scam list is empty", () => {
+  const check = read("docs/check.js");
+  assert.match(check, /state\.meta\.feed \? "readyWithList" : "ready"/, "the list is named only when it has entries");
+  assert.match(check, /ready: \{ ar: "في السجل \{bodies\} جهة رسمية", en: "\{bodies\} official bodies in the registry" \}/);
+  for (const text of [check, C.t["hero.status"].ar, C.t["hero.status"].en]) {
+    assert.doesNotMatch(text, /فارغة|list is empty|stays empty/);
   }
 });
 

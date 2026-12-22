@@ -49,8 +49,8 @@
         en: "If you have already paid or sent a code, start with the steps for the first hour"
       },
       "hero.status": {
-        ar: "في السجل اليوم 23 جهة رسمية ومعها 3 جهات وهمية للتجربة، أما قائمة الاحتيال فتبقى فارغة إلى أن يعتمد أول إدراج بأدلته.",
-        en: "The registry holds 23 official bodies today, with 3 invented ones for trying the tool. The scam list stays empty until the first listing is approved with its evidence."
+        ar: "في السجل اليوم 23 جهة رسمية، من الوزارات والهيئات إلى البريد والجمارك وشركات التوصيل، ومعها 3 جهات وهمية للتجربة.",
+        en: "The registry holds 23 official bodies today, from ministries and regulators to the post, customs and the couriers, with 3 invented ones for trying the tool."
       },
       "hero.langs": {
         ar: "السؤال نفسه بسبع من اللغات التي يتحدث بها الناس في الكويت",

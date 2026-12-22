@@ -12,7 +12,7 @@ Arabic version: [PROJECT.ar.md](PROJECT.ar.md)
 
 A message arrives in the name of a ministry, a regulator or a courier and you cannot tell whether they sent it. Asli compares it with that body's official channels and shows you what matches and what does not.
 
-The registry holds 23 official bodies today, with 3 invented ones for trying the tool. The scam list stays empty until the first listing is approved with its evidence.
+The registry holds 23 official bodies today, from ministries and regulators to the post, customs and the couriers, with 3 invented ones for trying the tool.
 
 Asli means genuine in Arabic, and the word has the same meaning in Hindi and Urdu.
 

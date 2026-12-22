@@ -31,13 +31,10 @@
     clear: { ar: "امسح", en: "Clear" },
     empty: { ar: "الصق الرسالة أولا.", en: "Paste a message first." },
     loading: { ar: "يجري تحميل البيانات", en: "Loading data" },
-    ready: {
+    ready: { ar: "في السجل {bodies} جهة رسمية", en: "{bodies} official bodies in the registry" },
+    readyWithList: {
       ar: "في السجل {bodies} جهة رسمية، وعدد المدرج في قائمة الاحتيال {feed}",
       en: "{bodies} official bodies in the registry, {feed} listed in the scam list"
-    },
-    readyEmpty: {
-      ar: "في السجل {bodies} جهة رسمية، وقائمة الاحتيال فارغة",
-      en: "{bodies} official bodies in the registry, and the scam list is empty"
     },
     offline: {
       ar: "تعذر تحميل السجل، لذلك يعمل الفحص بالقواعد العامة وحدها.",
@@ -217,7 +214,8 @@
     var node = doc.getElementById("dataState");
     if (!state.meta) { node.textContent = t("offline"); node.classList.add("is-warn"); return; }
     node.classList.remove("is-warn");
-    node.textContent = t(state.meta.feed ? "ready" : "readyEmpty", { bodies: state.meta.bodies, feed: state.meta.feed });
+    /* The list is mentioned only once it has something in it. */
+    node.textContent = t(state.meta.feed ? "readyWithList" : "ready", { bodies: state.meta.bodies, feed: state.meta.feed });
   }
 
   /* Rendering */
