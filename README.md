@@ -16,8 +16,8 @@ Asli helps people in Kuwait tell whether a message is genuine. It compares the m
 - Check a message: [asli.3li.info/check.html](https://asli.3li.info/check.html). It runs in the browser and works offline after the first visit.
 - Report a scam: [asli.3li.info/report.html](https://asli.3li.info/report.html). Your own details are removed on your device before anything leaves it.
 - Already scammed: [asli.3li.info/help.html](https://asli.3li.info/help.html). The first hour in order, with each number taken from the body that published it.
-- The data: [registry.json](https://asli.3li.info/data/registry.json), [feed.json](https://asli.3li.info/data/feed.json), [meta.json](https://asli.3li.info/data/meta.json)
-- The rules: [listing policy](LISTING-POLICY.md), [appeals](APPEALS.md), [privacy](PRIVACY.md), [security](SECURITY.md)
+- The data: [registry.json](https://asli.3li.info/data/registry.json), [feed.json](https://asli.3li.info/data/feed.json), [meta.json](https://asli.3li.info/data/meta.json).
+- The rules: [listing policy](LISTING-POLICY.md), [appeals](APPEALS.md), [privacy](PRIVACY.md), [security](SECURITY.md).
 
 ## Where it stands
 
