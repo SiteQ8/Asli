@@ -1,6 +1,6 @@
 {
   "schema": "asli.meta.v1",
-  "generated": "2026-12-22T00:00:00Z",
+  "generated": "2026-12-23T00:00:00Z",
   "site": "https://asli.3li.info",
   "registry": {
     "bodies": 23,
@@ -25,9 +25,9 @@
   },
   "watch": {
     "namesChecked": 120,
-    "updated": "2026-12-22",
+    "updated": "2026-12-23",
     "lastRun": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "source": "crt.sh",
       "health": "degraded",
       "queriesRun": 22,
