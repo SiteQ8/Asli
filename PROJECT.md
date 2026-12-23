@@ -140,7 +140,7 @@ Pick a message and watch Asli read it: the links, who it claims to be from, how 
 
 - **What to do**: Do not send the code to anyone. Call your bank on the number printed on the back of your card.
 
-## How it works
+## Where the data comes from
 
 Names and reports come in, people review them, and what is approved goes out in files and pages that anyone can use.
 

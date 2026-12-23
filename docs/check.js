@@ -327,7 +327,7 @@
     mount(box, [
       h("div", { className: "verdict-head" }, [
         h("p", { className: "small-label", text: t("verdict") }),
-        h("p", { className: "stamp stamp-in v-" + result.verdict, text: t(verdictMap[0]) })
+        h("p", { className: "verdict-word v-" + result.verdict, text: t(verdictMap[0]) })
       ]),
       h("p", { className: "verdict-why", text: t(verdictMap[1]) }),
       h("p", { className: "small-label", text: t("checks") }),

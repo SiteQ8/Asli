@@ -15,8 +15,7 @@
   var state = {
     sample: C.demo.samples[0].id,
     bodies: null,
-    bodiesFailed: false,
-    stampMotion: false
+    bodiesFailed: false
   };
 
   /* Language */
@@ -171,7 +170,6 @@
           click: function () {
             if (state.sample === s.id) return;
             state.sample = s.id;
-            state.stampMotion = !reduceMotion;
             renderDemoPicker();
             renderDemo();
           }
@@ -269,11 +267,10 @@
       unverified: [T("v.unverified"), T("v.unverifiedWhy")]
     }[verdict];
 
-    var stamp = h("p", { className: "stamp v-" + verdict + (state.stampMotion ? " stamp-in" : ""), text: verdictText[0] });
     mount("demo-verdict", [
       h("div", { className: "verdict-head" }, [
         h("p", { className: "small-label", text: T("demo.verdict") }),
-        stamp
+        h("p", { className: "verdict-word v-" + verdict, text: verdictText[0] })
       ]),
       h("div", { className: "verdict-body" }, [
         h("p", { className: "verdict-why", text: verdictText[1] }),
@@ -281,7 +278,6 @@
         h("p", { className: "todo", text: P(s.advice) })
       ])
     ]);
-    state.stampMotion = false;
   }
 
   function loadRegistry() {

@@ -1,17 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Asli">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Asli | أصلي
 
-# Asli | أصلي
+<!-- film -->
+![Ten seconds of Asli: a message in the name of the Ministry of Interior is pasted, and the verdict Impersonation appears with its reasons and what to do](docs/about/flow-en.gif)
 
-Asli helps people in Kuwait tell whether a message is genuine. It compares the message with a registry of the channels official bodies really use, and with a list of confirmed scam links and numbers. The site works in Arabic and English.
+A message in the name of a ministry or a courier? Paste it and see whether it really came from them.
 
-<a href="https://asli.3li.info/?lang=en"><img src="docs/about/shot-en.webp" width="760" alt="The home page of Asli, asking whether a message is genuine, beside its seal"></a>
+**[Open it](https://asli.3li.info/)** | [How it works](https://asli.3li.info/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
+
+Asli compares the message with a registry of the channels that official bodies in Kuwait really use, and with a list of confirmed scam links and numbers. The site works in Arabic and English.
 
 - Check a message: [asli.3li.info/check.html](https://asli.3li.info/check.html). It runs in the browser and works offline after the first visit.
 - Report a scam: [asli.3li.info/report.html](https://asli.3li.info/report.html). Your own details are removed on your device before anything leaves it.
@@ -89,43 +86,33 @@ The site is plain HTML, CSS and JavaScript with no build step and no dependencie
 Corrections to the registry are the most useful contribution. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Asli is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The fine, the parcel and the one-time code are the examples of chapter 2 in my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a ministry announces how it contacts people, the announcement goes into the registry first, and I check the chapter against it.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Asli’s registry grows with every official announcement about how a body contacts people and with every new scam that spreads. The scam examples in the book are taken from it, with their sources. It adds:
-
-- Local scam messages explained sign by sign: the traffic fine, the parcel fee, the request for a code (chapter 2, Threat Actors and Landmark Incidents)
-- What official bodies have announced about how they contact people, each with its source (chapter 21, People, Culture and Workforce)
-- The first hour for someone who has paid or sent a code, with the phone numbers the bodies publish themselves (chapter 21, People, Culture and Workforce)
-- An MCP server that lets an AI assistant answer from a checked registry and not from a guess (chapter 22, Emerging Technologies)
-
-The [About page](https://asli.3li.info/about/en/) shows where each of these lands in the book.
+Asli is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+![عشر ثوان من أصلي، رسالة باسم وزارة الداخلية تلصق في صفحة الفحص فيظهر الحكم «انتحال صفة» ومعه أسبابه وما تفعله](docs/about/flow.gif)
 
-يقارن أصلي الرسالة التي تصلك بالقنوات الرسمية في الكويت، ليعرف كل من يعيش فيها إن كانت الرسالة من الجهة التي تذكرها.
+وصلتك رسالة باسم وزارة أو شركة توصيل؟ الصقها لتعرف هل هي من الجهة نفسها.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+**[افتحها](https://asli.3li.info/)** | [شرحها](https://asli.3li.info/about/)
+<!-- /film-ar -->
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-يزيد سجل أصلي مع كل إعلان رسمي عن طريقة تواصل وكل حيلة جديدة تنتشر، ومنه تؤخذ أمثلة الاحتيال في الكتاب بمصادرها.
+رسالة الطرد ومكالمة رمز التحقق والبوابة المقلدة من أمثلة الفصل الثاني في كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، وإذا أعلنت جهة كيف تتواصل مع الناس دخل إعلانها السجل أولا ثم راجعت عليه الفصل.
 
-- رسائل احتيال محلية مشروحة علامة علامة، كالمخالفة المرورية ورسوم الشحنة وطلب رمز التحقق (الفصل 2، التهديدات والمهاجمون)
-- ما أعلنته الجهات الرسمية عن طريقة تواصلها مع الناس، ومصدر كل إعلان (الفصل 17، العنصر البشري والتوعية الأمنية)
-- خطوات الساعة الأولى لمن دفع أو أرسل رمزا، بأرقام الهاتف التي نشرتها الجهات نفسها (الفصل 18، الذكاء الاصطناعي وأمن المعلومات)
-- خادم MCP يجيب المساعد الذكي من سجل موثق فلا يخمن (الفصل 18، الذكاء الاصطناعي وأمن المعلومات)
-
-في [صفحة عن الأداة](https://asli.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+أصلي من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

@@ -1,82 +1,51 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Asli</title>
-<meta name="description" content="Asli compares a message with the official channels of Kuwait’s public bodies, so that anyone living in the country can tell whether it came from the name it carries.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Asli | How to tell whether a message is genuine</title>
+<meta name="description" content="A message in the name of a ministry or a courier? Paste it and see whether it really came from them.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://asli.3li.info/about/en/">
-<link rel="alternate" hreflang="en" href="https://asli.3li.info/about/en/">
 <link rel="alternate" hreflang="ar" href="https://asli.3li.info/about/">
+<link rel="alternate" hreflang="en" href="https://asli.3li.info/about/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Asli">
-<meta property="og:description" content="Asli compares a message with the official channels of Kuwait’s public bodies, so that anyone living in the country can tell whether it came from the name it carries.">
+<meta property="og:title" content="Asli | How to tell whether a message is genuine">
+<meta property="og:description" content="A message in the name of a ministry or a courier? Paste it and see whether it really came from them.">
 <meta property="og:url" content="https://asli.3li.info/about/en/">
-<meta property="og:image" content="https://asli.3li.info/about/share.jpg">
+<meta property="og:image" content="https://asli.3li.info/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17493f">
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
-<link rel="stylesheet" href="../about.css">
+<link rel="stylesheet" href="../page.css">
+<script src="../film.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../../"><img src="../mark.svg" width="44" height="44" alt=""><span>Asli</span></a>
-    <div class="ends">
-      <a class="lang" href="../" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../../">Open the tool</a>
-    </div>
+<body class="f-text">
+<a class="skip" href="#message">Skip to the message</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/Asli">Code</a><a href="../" lang="ar" hreflang="ar">العربية</a><a class="go" href="../../check.html?lang=en">Check a message</a></nav></div></header>
+<main>
+  <div class="hero wrap"><h1>Asli</h1><p class="ask">Paste a message that came in the name of a ministry, the post or a courier. Asli compares it with that body’s official channels in Kuwait and gives you a verdict, the reason for it and what to do now.</p><figure class="film"><video src="../flow-en.mp4" poster="../flow-en.jpg" data-phone="../flow-en-phone" width="1504" height="992" loop muted playsinline preload="metadata" aria-label="Ten seconds of Asli: a message in the name of the Ministry of Interior is pasted, and the verdict Impersonation appears with its reasons and what to do"></video><button type="button" hidden></button><figcaption>An invented text about a traffic fine is pasted, with how it arrived. The verdict appears, and under it what it rests on.</figcaption></figure></div>
+  <section class="s wrap" id="message"><h2>The message, phrase by phrase, against the registry</h2><p>A blocklist is not enough, because a link registered this morning is on no list yet. The channels that official bodies really use are few and known, so Asli measures the message against those.</p><div class="sheet"><p class="heads"><span class="on">A text message from an unknown number, invented for this page</span><span>Asli’s reading</span></p><ol class="read">
+<li><div class="bit on"><p class="t"><em class="who">Ministry of Interior</em>:</p><p class="w who">The name it goes by</p></div><div class="say"><p>Asli starts with the name. For the Ministry of Interior the registry holds one domain, two phone numbers and one announcement about how it contacts people. The rest of the message is measured against these.</p></div></li>
+<li><div class="bit on"><p class="t">you have a traffic <em class="bad">fine</em> of 20 KD.</p><p class="w bad">Enough, together with the name</p></div><div class="say"><p>The ministry has announced that it sends fines in the Sahel app and nowhere else. A fine that arrives as a text message is not from the ministry.</p><p class="src">Source: <a href="https://kuwaittimes.com/article/39064/kuwait/other-news/moi-warns-against-scammers/">Kuwait Times, 27 January 2026</a></p></div></li>
+<li><div class="bit on"><p class="t">Pay it <em class="warn">within 24 hours</em> <em class="warn">or it will be</em> 200 KD. Pay <em class="warn">now</em> at</p><p class="w warn">Suspicious, not enough on its own</p></div><div class="say"><p>The deadline and the threat are there so that you pay before you ask anyone. Asli names them among its reasons and never decides on them alone.</p></div></li>
+<li><div class="bit on"><p class="t"><bdi dir="ltr"><em class="bad">moi</em>-kw-<wbr>fines<wbr>.example</bdi></p><p class="w bad">Enough on its own</p></div><div class="say"><p>The link carries the ministry’s initials. The registry has one domain for the ministry, and nothing else is its own, whatever name it carries.</p><p class="src"><span>In the registry</span> <b dir="ltr">moi.gov.kw</b></p></div></li>
+<li class="end"><div class="bit on"><p class="w who">The verdict</p><p class="word impersonation">Impersonation</p></div><div class="say"><p>Do not open the link and do not pay. Look up your fines in the Sahel app.</p><p>If you have already paid, call your bank now, then follow <a href="../../help.html?lang=en">the steps for the first hour</a>.</p></div></li></ol></div></section>
+  <div class="on">
+    <section class="s wrap"><h2>How the verdict is reached</h2><p>Asli asks these questions in this order and stops at the first yes. None of its four verdicts says that a message is safe.</p><ol class="steps">
+<li><div class="q"><h3>Is a link or a number on the scam list?</h3><span class="y">yes</span><strong class="word listed">Confirmed scam</strong></div><p>Nothing enters the list before two reviewers have approved it with evidence. So far it is empty.</p><span class="no">no</span></li>
+<li><div class="q"><h3>Does it borrow a name or go against an announcement?</h3><span class="y">yes</span><strong class="word impersonation">Impersonation</strong></div><p>A link that carries a body’s name and is not its domain, a request the body has announced it never sends, such as a fine by text or a fee for a parcel, a request for a one-time code from anyone at all, or pressure together with a number the body does not publish.</p><span class="no">no</span></li>
+<li><div class="q"><h3>Is its link on a domain in the registry?</h3><span class="y">yes</span><strong class="word official">Official channel</strong></div><p>Even so, never give a one-time code to anyone.</p><p class="msg">Such as: Ministry of Interior: a traffic violation has been recorded against you. View and pay it in the ministry’s services inside the app, or at <bdi dir="ltr">moi.gov.kw</bdi></p><span class="no">no</span></li>
+<li><div class="q"><h3>None of these</h3><span class="y"></span><strong class="word unverified">Unverified</strong></div><p>The registry does not know the sender. Check in a way you already trust, such as the clinic’s number in your phone.</p><p class="msg">Such as: Your appointment is tomorrow at five. Please confirm at <bdi dir="ltr">clinic-visit.example</bdi></p></li>
+</ol></section>
+    <section class="s wrap two rest"><h2>What Asli does not know</h2><ul class="limits"><li>The registry holds 23 bodies, from ministries and regulators to the post, customs and the couriers. Your bank and your phone company are not among them. A message in their name comes back unverified, unless it asks for a one-time code.</li><li>It never opens a link and does not see the page behind it. The verdict comes from the text and from how it reached you.</li><li>The sender’s name shown above a message does not count, because the official sender names are not in the registry yet.</li><li>It reads Arabic and English. In any other language it checks the links and the numbers only.</li></ul></section>
+    <section class="s wrap two rest"><h2>Where the message you paste goes</h2><div><p>It stays in your browser. The whole check runs there and nothing is sent. After the first visit it works without a connection.</p><a class="btn" href="../../check.html?lang=en">Check a message</a><p>If you want to build on it, <a href="../../data/registry.json">the registry is one JSON file</a>, and an <a href="https://github.com/SiteQ8/Asli/blob/main/mcp/README.md">MCP server</a> answers from it.</p></div></section>
+    <section class="s wrap two rest"><h2>In my textbook</h2><p>The fine, the parcel and the one-time code are the examples of chapter 2 in my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>. When a ministry announces how it contacts people, the announcement goes into the registry first, and I check the chapter against it.</p></section>
   </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">Asli</span></h1>
-        <p class="lead">Asli compares a message with the official channels of Kuwait’s public bodies, so that anyone living in the country can tell whether it came from the name it carries.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../../" tabindex="-1" aria-hidden="true"><img src="../shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="../books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="../author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>Asli’s registry grows with every official announcement about how a body contacts people and with every new scam that spreads. The scam examples in the book are taken from it, with their sources.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>Local scam messages explained sign by sign: the traffic fine, the parcel fee, the request for a code</li><li>What official bodies have announced about how they contact people, each with its source</li><li>The first hour for someone who has paid or sent a code, with the phone numbers the bodies publish themselves</li><li>An MCP server that lets an AI assistant answer from a checked registry and not from a guess</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 2.88C48 2.88 52 1.5 100 1.5"/><path d="M0 8.62C48 8.62 52 20.5 100 20.5"/><path d="M0 14.38C48 14.38 52 20.5 100 20.5"/><path d="M0 20.12C48 20.12 52 21.5 100 21.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li class="on"><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span><ul class="own"><li>Local scam messages explained sign by sign: the traffic fine, the parcel fee, the request for a code</li></ul></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span></li><li><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span></li><li><span class="n">9</span> <span class="t">Application Security and Open Banking</span></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span></li><li><span class="n">20</span> <span class="t">Offensive Security and Assurance</span></li><li class="on"><span class="n">21</span> <span class="t">People, Culture and Workforce</span><ul class="own"><li>What official bodies have announced about how they contact people, each with its source</li><li>The first hour for someone who has paid or sent a code, with the phone numbers the bodies publish themselves</li></ul></li><li class="on"><span class="n">22</span> <span class="t">Emerging Technologies</span><ul class="own"><li>An MCP server that lets an AI assistant answer from a checked registry and not from a guess</li></ul></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Asli is independent work by Ali AlEnezi and does not represent any government body. Its verdict helps you judge a message and does not replace asking the body itself. If you have already paid or sent a code, call your bank at once.</p></div>
-    <ul>
-      <li><a href="../../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/Asli">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>Asli is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait.</p><p>It is independent and represents no government body. Its verdict helps you judge a message and does not replace asking the body itself.</p></div><ul><li><a href="https://github.com/SiteQ8/Asli">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li><li><a href="../../?lang=en">Home page</a></li></ul></div></footer>
 </body>
 </html>

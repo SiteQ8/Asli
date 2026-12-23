@@ -64,7 +64,7 @@
       "sec.problem": { ar: "المشكلة", en: "The problem" },
       "sec.idea": { ar: "الفكرة", en: "The idea" },
       "sec.demo": { ar: "مثال على الفحص", en: "An example" },
-      "sec.how": { ar: "كيف يعمل", en: "How it works" },
+      "sec.how": { ar: "من أين تأتي البيانات", en: "Where the data comes from" },
       "sec.trust": { ar: "قواعد النشر", en: "Rules for listing" },
       "sec.data": { ar: "البيانات", en: "The data" },
       "sec.related": { ar: "أدوات في الموضوع", en: "Related tools" },
@@ -174,7 +174,7 @@
         en: "The registry does not know this sender, and that does not mean it is safe."
       },
 
-      "how.title": { ar: "كيف يعمل", en: "How it works" },
+      "how.title": { ar: "من أين تأتي البيانات", en: "Where the data comes from" },
       "how.lead": {
         ar: "تدخل الأسماء والبلاغات ويراجعها الناس، ثم يخرج ما اعتمد في ملفات وصفحات يستخدمها الجميع.",
         en: "Names and reports come in, people review them, and what is approved goes out in files and pages that anyone can use."

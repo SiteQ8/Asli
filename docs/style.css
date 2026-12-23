@@ -1,7 +1,7 @@
 /*
   Asli site styles.
-  Direction: security printing. Cool security paper, teal intaglio line work,
-  a touch of gold foil, and verdicts that land like an official stamp.
+  Direction: security printing. Cool security paper, teal intaglio line work and
+  a touch of gold foil. A verdict is one word in a straight frame of one line.
   Layout uses logical properties so Arabic (default) and English share one sheet.
 */
 
@@ -21,11 +21,8 @@
   --line-soft: rgba(35, 107, 104, 0.12);
   --foil: #9C7A2E;
   --fake: #B42318;
-  --fake-bg: #FBE9E7;
   --genuine: #146B3F;
-  --genuine-bg: #E1F2E8;
   --unknown: #8F5200;
-  --unknown-bg: #FAEFD9;
 
   --text: "Markazi Text", "Noto Naskh Arabic", "Amiri", Georgia, serif;
   --mark: "Aref Ruqaa", "Markazi Text", serif;
@@ -46,12 +43,9 @@
     --line: #5DB3AD;
     --line-soft: rgba(93, 179, 173, 0.14);
     --foil: #CDA650;
-    --fake: #FF7A6B;
-    --fake-bg: #3A1512;
+    --fake: #F0914A;
     --genuine: #52C48D;
-    --genuine-bg: #10301F;
-    --unknown: #F0B45A;
-    --unknown-bg: #33240C;
+    --unknown: #DCB665;
   }
 }
 
@@ -653,35 +647,20 @@ html[lang="ar"] h1 {
   border-top: 1px solid var(--rule);
 }
 
-.stamp {
+.verdict-word {
   display: inline-block;
   margin-top: 8px;
-  padding: 4px 20px;
-  border: 4px double currentColor;
-  border-radius: 4px;
+  padding: 4px 18px;
+  border: 2px solid currentColor;
   font-size: 26px;
   font-weight: 700;
-  line-height: 1.3;
-  transform: rotate(-3deg);
+  line-height: 1.4;
 }
 
-html[dir="rtl"] .stamp { transform: rotate(3deg); }
-
-.v-impersonation { color: var(--fake); background: var(--fake-bg); }
-.v-official { color: var(--genuine); background: var(--genuine-bg); }
-.v-unverified { color: var(--unknown); background: var(--unknown-bg); }
-
-.stamp-in { animation: stamp-in 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
-
-@keyframes stamp-in {
-  from { opacity: 0; transform: scale(1.35) rotate(-8deg); }
-}
-
-html[dir="rtl"] .stamp-in { animation-name: stamp-in-rtl; }
-
-@keyframes stamp-in-rtl {
-  from { opacity: 0; transform: scale(1.35) rotate(8deg); }
-}
+.v-listed,
+.v-impersonation { color: var(--fake); }
+.v-official { color: var(--genuine); }
+.v-unverified { color: var(--unknown); }
 
 .verdict-why { font-weight: 600; }
 .verdict-body .small-label { margin-top: 12px; }

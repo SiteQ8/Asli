@@ -239,7 +239,7 @@
     mount(box, [
       h("div", { className: "verdict-head" }, [
         h("p", { className: "small-label", text: t("verdict") }),
-        h("p", { className: "stamp stamp-in v-" + result.verdict, text: verdictLabel(result.verdict) })
+        h("p", { className: "verdict-word v-" + result.verdict, text: verdictLabel(result.verdict) })
       ]),
       result.verdict === "impersonation" || result.verdict === "listed"
         ? h("p", { className: "todo", text: t("urgent") })
