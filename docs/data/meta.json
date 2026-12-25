@@ -31,7 +31,7 @@
       "source": "crt.sh",
       "health": "degraded",
       "queriesRun": 24,
-      "queriesFailed": 9,
+      "queriesFailed": 8,
       "namesRead": 0
     }
   },
