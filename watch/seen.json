@@ -1,13 +1,13 @@
 {
   "schema": "asli.seen.v1",
   "note": "Hashes only. A name that has been looked at once is not looked at again, and no name is published here before it is reviewed.",
-  "updated": "2027-01-01",
-  "cursor": 30,
+  "updated": "2027-01-02",
+  "cursor": 28,
   "lastRun": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "source": "crt.sh",
     "health": "ok",
-    "queriesRun": 35,
+    "queriesRun": 33,
     "queriesFailed": 0,
     "namesRead": 0
   },
